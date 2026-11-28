@@ -1,15 +1,17 @@
 <!DOCTYPE html>
 
 <!-- 
- _              _  _      
-| |_ _ _ ___ __| || |_  _ 
-|  _| '_/ -_)_ / __ | || |
- \__|_| \___/__|_||_|\_, |
-                     |__/ 
- [-] server 06
- [-] version : 0.0.1 / 1.0.0
- <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
 
+  ___ ___         __                                  _____  .__ __          
+ /   |   \_____ _/  |_  ________ __  ____   ____     /     \ |__|  | ____ __ 
+/    ~    \__  \\   __\/  ___/  |  \/    \_/ __ \   /  \ /  \|  |  |/ /  |  \
+\    Y    // __ \|  |  \___ \|  |  /   |  \  ___/  /    Y    \  |    <|  |  /
+ \___|_  /(____  /__| /____  >____/|___|  /\___  > \____|__  /__|__|_ \____/ 
+       \/      \/          \/           \/     \/          \/        \/      
+                    
+ [-] server 06
+ [-] version : 0.0.1 / 1.0.0 2026
+ <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
 -->
 <html>
 <head>
@@ -38,9 +40,329 @@
 <script src="https://cdn.jsdelivr.net/npm/figlet@1.8.0/dist/figlet.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/figlet@1.8.0/dist/figlet.min.js"></script>
   <link rel="manifest" href="manifest.json">
+ <script src="https://unpkg.com/boxicons@2.1.4/dist/boxicons.js"></script>
   <title>SECTION 01</title>
 </head>
 <body>
+    <div class="carre">
+    <br><br><br><br><br><br><br>
+    <br><br><br>
+    <br><br><br>
+
+    <div class="loading">
+  <span></span>
+  <span></span>
+  <span></span>
+</div>
+
+<style>
+.loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background:;
+  height:100vh;
+  position:fixed;
+  top:0;
+  left:0;
+  right:0;
+  z-index:9999999;
+  gap: 7px;
+}
+
+.carre{
+  position: fixed;
+  background-color: #000;
+  left: 0;
+  right: 0;
+  height: 100vh;
+  z-index: 9999999999;
+}
+
+
+.loading span {
+  width: 10px;
+  height: 10px;
+  background: #fff;
+  border-radius: 50%;
+  animation: pular 1.2s infinite ease-in-out;
+}
+
+.loading span:nth-child(1) {
+  animation-delay: 0s;
+}
+
+.loading span:nth-child(2) {
+  animation-delay: 0.15s;
+}
+
+.loading span:nth-child(3) {
+  animation-delay: 0.3s;
+}
+
+@keyframes pular {
+  0%, 60%, 100% {
+    transform: translateY(0);
+    opacity: 0.5;
+  }
+
+  30% {
+    transform: translateY(-10px);
+    opacity: 1;
+  }
+}
+</style>
+  </div>
+  <style>
+.uaifi {
+position: fixed;
+bottom: 5px;
+left: 5px;
+right: 5px;
+height: 67px;
+padding: 10px;
+display: flex;
+justify-content: space-around;
+align-items: center;
+box-shadow: 1px 1px 30px 5px #000;
+
+background: #7C5CFF;
+border-radius: 50px;
+overflow: visible;
+backdrop-filter: blur(10px);
+z-index:99998;
+}
+
+.uaifi div {
+position: relative;
+display: flex;
+flex-direction: column;
+align-items: center;
+justify-content: center;
+flex: 1;
+opacity: .6;
+cursor: pointer;
+z-index: 2;
+}
+
+.uaifi div::before {
+content: "";
+position: absolute;
+width: 55px;
+height: 55px;
+left: 50%;
+top: 50%;
+border-radius: 50%;
+background: #7c5cff;
+transform: translate(-50%, -50%);
+opacity: 0;
+z-index: -1;
+}
+
+.uaifi div.ativo {
+opacity: 1;
+}
+
+/* Ícone dentro da bolinha */
+.uaifi div box-icon {
+position: relative;
+z-index: 2;
+transform: translateY(0);
+fill: #fff;
+}
+
+/* Texto */
+.uaifi div p {
+position: relative;
+z-index: 2;
+margin: 3px 0 0;
+font-size: 11px;
+transition: transform .7s cubic-bezier(.22, 1, .36, 1);
+}
+
+.uaifi div.ativo p {
+transform: translateY(-5px);
+}
+
+/* Bolinha selecionada */
+.uaifi div.ativo::before {
+opacity: 1;
+}
+
+/* Salto da gota */
+.uaifi div.pulando::before {
+animation: gota .95s cubic-bezier(.22, 1, .36, 1) forwards;
+}
+
+.uaifi div.pulando box-icon {
+animation: iconeGota .95s cubic-bezier(.22, 1, .36, 1) forwards;
+}
+
+/* Movimento da gota */
+@keyframes gota {
+0% {
+transform: translate(-50%, -50%) scale(1);
+}
+
+28% {
+transform: translate(-50%, -190%) scale(1.04);
+}
+
+45% {
+transform: translate(-50%, -205%) scale(1.08);
+}
+
+70% {
+transform: translate(-50%, -85%) scale(.96);
+}
+
+86% {
+transform: translate(-50%, -42%) scale(1.04);
+}
+
+100% {
+transform: translate(-50%, -50%) scale(1);
+}
+}
+
+/* Ícone acompanha a bolinha */
+@keyframes iconeGota {
+0% {
+transform: translateY(0);
+}
+
+28% {
+transform: translateY(-30px);
+}
+
+45% {
+transform: translateY(-34px);
+}
+
+70% {
+transform: translateY(-8px);
+}
+
+86% {
+transform: translateY(-2px);
+}
+
+100% {
+transform: translateY(0);
+}
+}
+
+/* Onda nos outros ícones */
+.uaifi div.ondulando {
+animation: ondaIcones .65s cubic-bezier(.22, 1, .36, 1);
+}
+
+@keyframes ondaIcones {
+0% {
+transform: translateY(0);
+}
+
+45% {
+transform: translateY(-9px);
+}
+
+100% {
+transform: translateY(0);
+}
+}
+
+
+</style>
+<div class="uaifi">
+  <div class="ativo" onclick="casal()">
+    <box-icon name="castle" type="solid"></box-icon>
+    <p>Home</p>
+  </div>
+
+  <div onclick="gamexoxoxta()">
+    <box-icon name="ghost"></box-icon>
+    <p>Game</p>
+  </div>
+
+  <div onclick="chatbRicha()">
+    <box-icon type="solid" name="message-alt-dots"></box-icon>
+    <p>Chats</p>
+  </div>
+
+  <div onclick="youProf()">
+    <box-icon name="baby-carriage" type="solid"></box-icon>
+    <p>You</p>
+  </div>
+
+</div>
+
+<script>
+
+const barra = document.querySelector(".uaifi");
+const itens = [...barra.querySelectorAll("div")];
+
+let temporizadores = [];
+
+function limparOnda() {
+  temporizadores.forEach(clearTimeout);
+  temporizadores = [];
+  
+  itens.forEach(item => {
+    item.classList.remove("ondulando");
+  });
+}
+
+function iniciarOnda(itemSelecionado) {
+  limparOnda();
+  
+  const indice = itens.indexOf(itemSelecionado);
+  
+  // A onda se espalha para os lados
+  const ordem = itens
+    .map((item, i) => ({
+      item,
+      distancia: Math.abs(i - indice)
+    }))
+    .filter(obj => obj.distancia > 0)
+    .sort((a, b) => a.distancia - b.distancia);
+  
+  ordem.forEach(({ item, distancia }) => {
+    const tempo = distancia * 100;
+    
+    const timer = setTimeout(() => {
+      item.classList.remove("ondulando");
+      void item.offsetWidth;
+      item.classList.add("ondulando");
+    }, tempo);
+    
+    temporizadores.push(timer);
+  });
+}
+
+itens.forEach(item => {
+  item.addEventListener("click", () => {
+    
+    limparOnda();
+    
+    itens.forEach(el => {
+      el.classList.remove("ativo", "pulando");
+    });
+    
+    item.classList.add("ativo", "pulando");
+    
+    void item.offsetWidth;
+    
+    setTimeout(() => {
+      item.classList.remove("pulando");
+      
+      // Onda acontece quando a bolinha retorna
+      iniciarOnda(item);
+      
+    }, 700);
+  });
+});
+
+</script>
 <style>
 *{
 box-sizing:border-box;
@@ -114,7 +436,6 @@ background:#0A0A0A;
     color:#fff;
     padding:5px 7px;
     font-size:19px;
-    font-family:mine;
     border:1px solid #232323;
     font-weight:800;
 
@@ -174,30 +495,34 @@ background:#0A0A0A;
     
     .plan{
       position:fixed;
-      text-align:center;
+      padding-top: 20px;
       left:0;
       right:0;
     overflow-y:auto;
-      top:20px;
+      top:0;
       transition:0.5s;
       background:#0C0C0C80;
       backdrop-filter:blur(10px);
       transform:translateY(2950px);
       height:100vh;
       padding-bottom:50px;
-      border-top-left-radius:50px;
-      border-top-right-radius:50px;
-      border-top:1px solid #676767A1;
-      padding:20px;
+     /* border-top-left-radius:50px;
+      border-top-right-radius:50px;*/
+      z-index:9999999;
+  
+    }
+    
+    .emcimadacasa{
+     display:none;
       z-index:9999999;
     }
     
+    
         
-    .plan.ativo{
+    .plan.ativo, .emcimadacasa.ativo{
       transition:0.5s;
       transform:translateY(0);
     }
-
     
     
     .coladin.ativo{
@@ -205,10 +530,10 @@ background:#0A0A0A;
       transform:translateY(0);
     }
     
-    .mdekd{
-      display:flex;
-      justify-content: space-between;
-    }
+    
+
+    
+    
     .lseld{
       margin:5px;
     }
@@ -287,14 +612,14 @@ background:#0A0A0A;
  
  .initgames{
    position: fixed;
-   background:linear-gradient(#000, #4C4877, #4C4877);
+   background:linear-gradient(#000000, #000000, #000000);
    top: 0;
    left: 0;
    right: 0;
    height: 100vh;
    overflow: auto;
    padding: 10px;
-   z-index: 999999;
+   z-index: 9999;
    display: none;
  }
  
@@ -598,6 +923,2143 @@ background:#0A0A0A;
 
 
 </style>
+  <div class="atualizacoemsmen" id="">
+    <style>
+    .tabzmendj{
+      border: 2px solid #232323;
+      border-radius:100px;
+      padding: 2px;
+    }
+    .nsnekjjj{
+      padding: 10px;
+      display: flex;
+      justify-content: space-between;
+    }
+      .atualizacoemsmen{
+        height: 100vh;
+        text-align: left;
+        z-index: 9999999;
+        display:none;
+      }
+    </style>
+    <div class="star"></div>
+    <div style="text-align: center;">
+      <div class="kik" style="" >
+          <div class="" onclick="elxmrl()" style="display: flex; position: fixed; top: 0;
+    left: 0; right: 0; background: #0A0A0A; height: 55px; z-index: 999999999;
+    font-size: 35px;" >
+      <div style="font-size:35px;">
+        <ion-icon name="chevron-back-outline"></ion-icon>
+      </div>
+      <div style="margin-left:10px; margin-top:5px; font-size: 20px;">
+        back
+      </div>
+    </div>
+
+            <div class="nsnekjjj" style="display:none;">
+      <div style="font-size: 35px;" onclick="">
+        <
+      </div>
+       <div style="margin-right:20px; display:none; margin-top:5px; color: #3193e4;">
+        <h2>Updates</h2>
+      </div>
+    </div>
+        <script>
+        function elxmrl(){
+          document.querySelector(".atualizacoemsmen").style.display = "none"
+          document.querySelector(".painel").style.display = "block";
+          document.querySelector(".uaifi").style.display = "flex";
+        }
+      </script>
+
+         <!--div class="" id="estrelasF"> </div>
+         <img src="./IMG_7336.gif" width="60" class="shapa" id="shala" />-->
+           <br>
+      <br>
+      </div>
+      <br>
+      
+<section class="update">
+  <header class="update-header">
+    <span class="update-tag">NEW UPDATE</span>
+    <h1>🚀 T7 — A New Update Has Arrived!</h1>
+    <p>
+      We're working to make T7 better and better.
+      This update brings important changes to several
+      parts of the website, from the visual experience
+      to the way its features work.
+    </p>
+  </header>
+
+  <div class="update-content">
+
+    <article class="update-card">
+      <h2>💬 Chats</h2>
+      <ul>
+        <li>Improvements to the messaging system.</li>
+        <li>New visual details for chat bubbles.</li>
+        <li>Better message sending and receiving.</li>
+        <li>More features to make conversations dynamic.</li>
+      </ul>
+    </article>
+
+    <article class="update-card">
+      <h2>🤖 Bots</h2>
+      <ul>
+        <li>Improvements to bot responses and features.</li>
+        <li>New commands and interactions.</li>
+        <li>Adjustments to functionality and user experience.</li>
+      </ul>
+    </article>
+
+    <article class="update-card">
+      <h2>🎨 New Look</h2>
+      <ul>
+        <li>Redesigned interface.</li>
+        <li>Better organization of elements.</li>
+        <li>New visual details and finishing touches.</li>
+        <li>Improved mobile responsiveness.</li>
+      </ul>
+    </article>
+
+    <article class="update-card">
+      <h2>✨ Animations & Effects</h2>
+      <ul>
+        <li>New navigation animations.</li>
+        <li>Smoother transitions.</li>
+        <li>Visual effects on buttons and interactive elements.</li>
+        <li>More fluid interactions throughout the website.</li>
+      </ul>
+    </article>
+
+    <article class="update-card">
+      <h2>⚙️ General Improvements</h2>
+      <ul>
+        <li>Bug fixes.</li>
+        <li>Performance optimizations.</li>
+        <li>Compatibility adjustments.</li>
+        <li>Overall user experience improvements.</li>
+      </ul>
+    </article>
+
+  </div>
+
+  <footer class="update-footer">
+    <h2>❤️ We're Just Getting Started!</h2>
+    <p>
+      This update is another step forward in T7's evolution.
+      We'll continue working to bring you new features,
+      exciting additions, and improvements.
+    </p>
+    <strong>Thank you for being part of this journey!</strong>
+    <span>— T7 Team</span>
+  </footer>
+</section>
+
+<style>
+.update {
+  width: 100%;
+  max-width: 750px;
+  margin: auto;
+  padding: 20px;
+  box-sizing: border-box;
+  color: #fff;
+  font-family: Arial, sans-serif;
+}
+
+.update-header {
+  padding: 25px 5px;
+}
+
+.update-tag {
+  display: inline-block;
+  padding: 7px 13px;
+  border-radius: 30px;
+  background: #252525;
+  color: #aaa;
+  font-size: 11px;
+  letter-spacing: 2px;
+  margin-bottom: 15px;
+}
+
+.update-header h1 {
+  font-size: 27px;
+  line-height: 1.3;
+  margin: 0 0 15px;
+}
+
+.update-header p,
+.update-footer p {
+  color: #aaa;
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+.update-content {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 13px;
+}
+
+.update-card {
+  background: #151515;
+  border: 1px solid #292929;
+  border-radius: 13px;
+  text-align: left;
+  padding: 20px;
+  transition: .3s ease;
+  animation: appear .7s ease both;
+}
+
+.update-card:hover {
+  border-color: #555;
+  transform: translateY(-3px);
+}
+
+.update-card h2 {
+  font-size: 17px;
+  margin: 0 0 15px;
+}
+
+.update-card ul {
+  padding-left: 19px;
+  margin: 0;
+}
+
+.update-card li {
+  color: #aaa;
+  font-size: 13px;
+  line-height: 1.9;
+  margin-bottom: 5px;
+}
+
+.update-footer {
+  margin-top: 25px;
+  padding: 25px 20px;
+  background: #151515;
+  border: 1px solid #292929;
+  border-radius: 13px;
+  text-align: center;
+}
+
+.update-footer h2 {
+  font-size: 20px;
+}
+
+.update-footer strong {
+  display: block;
+  font-size: 13px;
+  margin-top: 20px;
+}
+
+.update-footer span {
+  display: block;
+  color: #888;
+  font-size: 12px;
+  margin-top: 12px;
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+</style>
+     <br>
+     <br>
+     <br>
+     <br>
+
+     <p style="font-size: 13px;">Version: 1.00.1.0</p>
+    </div>
+    <div class="" style="position: fixed; display: flex; bottom: 10px;
+    justify-content: space-between;
+    left: 0; right: 0;
+    padding: 10px;">
+      </div>
+  </div>
+  <div class="sale">
+    <style>
+    .licenseee{
+            height: 100vh;
+      background: #000;
+      overflow: auto;
+      position: fixed;
+      left:0;
+      top: 0;
+      right: 0;
+      padding: 10px;
+      display: none;
+      z-index:9999999;
+
+    }
+    .sale{
+      position: fixed;
+      height: 100vh;
+      background: #000;
+      left:0;
+      top: 0;
+      right: 0;
+      z-index: 9999999;
+    }
+.nyan {
+  position: relative;
+  width: 120px;
+  min-width: 120px;
+  height: 90px;
+  background: transparent;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  isolation: isolate;
+}
+
+.rainbow {
+  position: absolute;
+  left: -5px;
+  top: 50%;
+  width: 120px;
+  height: 60px;
+  transform: translateY(-50%);
+  overflow: hidden;
+  animation: flagShake .5s ease-in-out infinite;
+
+  -webkit-mask-image: linear-gradient(
+    to right, transparent, black 15%, black 75%, transparent
+  );
+  mask-image: linear-gradient(
+    to right, transparent, black 15%, black 75%, transparent
+  );
+}
+
+.rainbow span {
+  position: absolute;
+  left: 0;
+  width: 200%;
+  height: 10px;
+  animation: flagStripe .5s steps(5) infinite;
+}
+
+.rainbow span:nth-child(1) {
+  top: 0;
+  background: #ff0000;
+}
+.rainbow span:nth-child(2) {
+  top: 10px;
+  background: #ff9900;
+}
+.rainbow span:nth-child(3) {
+  top: 20px;
+  background: #ffff00;
+}
+.rainbow span:nth-child(4) {
+  top: 30px;
+  background: #33dd00;
+}
+.rainbow span:nth-child(5) {
+  top: 40px;
+  background: #0099ff;
+}
+.rainbow span:nth-child(6) {
+  top: 50px;
+  background: #6633ff;
+}
+
+@keyframes flagShake {
+  0%, 100% {
+    transform: translateY(-50%) skewY(0deg) scaleY(1);
+  }
+  25% {
+    transform: translateY(-48%) skewY(6deg) scaleY(.8);
+  }
+  50% {
+    transform: translateY(-53%) skewY(-8deg) scaleY(1.2);
+  }
+  75% {
+    transform: translateY(-48%) skewY(5deg) scaleY(.9);
+  }
+}
+
+@keyframes flagStripe {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50px); }
+}
+
+.cat {
+  position: absolute;
+  right: 0;
+  width: 110px !important;
+  height: auto !important;
+  max-width: none;
+  z-index: 2;
+  image-rendering: pixelated;
+  animation: catFloat .35s steps(2) infinite;
+}
+
+@keyframes catFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-2px); }
+}
+
+
+.imagemsnxnne{
+margin-top:10px;
+  overflow-y: scroll;
+  height:100vh;
+}
+
+.msmeuyu{
+  position: absolute;
+  margin-top:-20px;
+background-image:url('./toq/cinza.png');
+ /* background:linear-gradient(#000, transparent);*/
+background-size:contain;
+  height:80px;
+  width:100%;
+  z-index:999999;
+}
+
+.fancinhaf{
+  position:fixed;
+  bottom:0;
+  left:0;
+  right:0;
+  background-image:url('./toq/cinza-bottom.png');
+  background-size:contain;
+  height:120px;
+  z-index:999999;
+}
+
+.damcinhaf {
+  position: fixed;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 120px;
+  overflow: hidden;
+  z-index: 999999;
+  display: flex;
+}
+
+.damcinha-faixaf {
+  flex: 0 0 100%;
+  height: 100%;
+  
+  background-image: url('./toq/cinza-bottom.png');
+  background-repeat: repeat-x;
+  background-position: left top;
+  background-size: auto 120px;
+  
+  animation: damcinhaMove 15s linear infinite;
+}
+
+</style>
+    <div style="display: flex; position: fixed; left: 0; right: 0; top: 0;
+    justify-content: space-between; background:#4E386A;
+    border-bottom: ;">
+           <div class="" onclick="meufan()" style="display: flex; position:; top: 0;
+    left: 0; right: 0; background:; height: 55px; z-index: 999999999;
+    font-size: 35px;" >
+      <div style="font-size:35px;">
+        <ion-icon name="chevron-back-outline"></ion-icon>
+      </div>
+      <div style="margin-left:10px; margin-top:5px; font-size: 20px;">
+        back
+      </div>
+    </div>
+
+            <!--div style="font-size: 35px; margin-top:-2px; margin-left:15px;" onclick="">
+      <
+    </div-->
+    <div>
+
+        <!--h2 style="font-size: 16px;">Nyan cat store</h2-->
+      </div>
+      <div style="display: flex; margin-top: 10px;">
+        <p></p>
+        <p style="margin-left: 10px; opacity:; color:#fff; margin-right:15px;" class="salegrana" id="mostraDinheiro">$ 0,00</p>
+      </div>
+    </div>
+    <br>
+    <div style="text-align: center;">
+    </div>
+<div style="display:flex; background:#4E386A;
+justify-content:space-around; margin:0; padding:10px; height:160px; overflow:hidden;
+align-items:center; gap:10px;">
+  
+  <div class="nyan">
+    <div class="rainbow">
+      <span></span>
+      <span></span>
+      <span></span>
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
+    
+    <img src="./img/IMG_0927.gif" class="cat" id="imagemTopo">
+  </div>
+  
+  <div style="text-align:left;">
+    <span style="opacity:0.6;" id="btnPreco" class="btnPreco">Value: $ 00,00</span>
+    <br>
+    <img class="def" src="./cmc/3be3b176-c533-e3f6-571a-4f1477546316.png" id="derbut" height="" width="150"/>
+    <!--button class="def" id="derbut" type="button" style="background:#fff;
+color:#000; width: 150px;">Select</button-->
+    <p id="mensagemP" style="display:none;">...</p>
+  </div>
+  
+</div> 
+    <div class="nzjeyxeudn" style="background:#443B58">
+   <div style="margin-left:20px;">
+     <p style="">Characters:</p> 
+     <p style="font-size: 11px;opacity: 0.6; ">20 nyan characters to play</p>
+   </div>
+   <div class="imagemsnxnne">
+       <div class="damcinhaf">
+  <div class="damcinha-faixaf"></div>
+  <div class="damcinha-faixaf"></div>
+</div>
+     <div class="msmeuyu">     </div>
+     <div class="miniaturas" style="">
+  <div class="MwkenQQ">
+    <img src="./sale/IMG_7326.gif" 
+         data-texto="compre esse personagem para usar"
+         data-tipo="preco"
+         data-preco="$ 20.000,00"
+         onclick="trocarConteudo(this)">
+         <br>
+        <span style="font-size:12px; opacity:0.6;">Player ( 01 ) <br>Value: $ 20.000,00</span>
+         <p id="Fejdnd" style="font-size:10px; z-index: 9999; margin-top:;"></p>
+         <br>
+         <br>
+         <br>
+  </div>
+    <div class="MwkenQQ">
+    <img src="./sale/IMG_7325.gif" 
+         data-texto="selecione para ser mostrado em alguns lugares"
+         data-tipo="preco"
+         data-preco="$ 20.000,00"
+         onclick="trocarConteudo(this)">
+            <br>
+        <span style="font-size:12px; opacity:0.6;">Player ( 02 ) <br>Value: $ 20.000,00</span>
+         <p id="Fejdnd" style="font-size:10px; z-index: 9999; margin-top:;"></p>
+
+  </div>
+      <div class="MwkenQQ">
+    <img src="./img/IMG_0939.gif" 
+         data-texto="selecione para ser mostrado em alguns lugares"
+         data-tipo="preco"
+  data-preco="$ 20.000,00"
+         onclick="trocarConteudo(this)">
+             <br>
+        <span style="font-size:12px; opacity:0.6;">Player ( 03 ) <br>Value: $ 20.000,00</span>
+         <p id="Fejdnd" style="font-size:10px; z-index: 9999; margin-top:;"></p>
+
+  </div>
+        <div class="MwkenQQ">
+    <img src="./sale/IMG_7329.gif" 
+         data-texto="selecione para ser mostrado em alguns lugares"
+         data-tipo="preco"
+         data-preco="$ 20.000,00"
+         onclick="trocarConteudo(this)">
+              <br>
+        <span style="font-size:12px; opacity:0.6;">Player ( 04 ) <br>Value: $ 20.000,00</span>
+         <p id="Fejdnd" style="font-size:10px; z-index: 9999; margin-top:;"></p>
+
+  </div>
+        <div class="MwkenQQ">
+    <img src="./sale/IMG_7331.gif" 
+         data-texto="selecione para ser mostrado em alguns lugares"
+         data-tipo="preco"
+data-preco="$ 40.000,00"
+         onclick="trocarConteudo(this)">
+             <br>
+        <span style="font-size:12px; opacity:0.6;">Player ( 05 ) <br>Value: $ 40.000,00</span>
+         <p id="Fejdnd" style="font-size:10px; z-index: 9999; margin-top:;"></p>
+</div>
+      <div class="MwkenQQ">
+    <img src="./sale/IMG_7330.gif" 
+         data-texto="selecione para ser mostrado em alguns lugares"
+         data-tipo="preco"
+data-preco="$ 40.000,00"
+         onclick="trocarConteudo(this)">
+      <br>
+        <span style="font-size:12px; opacity:0.6;">Player ( 06 ) <br>Value: $ 40.000,00</span>
+         <p id="Fejdnd" style="font-size:10px; z-index: 9999; margin-top:;"></p>
+
+  </div>
+        <div class="MwkenQQ">
+    <img src="./sale/IMG_7332.gif" 
+         data-texto="selecione para ser mostrado em alguns lugares"
+         data-tipo="preco"
+data-preco="$ 40.000,00"
+         onclick="trocarConteudo(this)">
+         <br>
+        <span style="font-size:12px; opacity:0.6;">Player ( 07 ) <br>Value: $ 40.000,00</span>
+         <p id="Fejdnd" style="font-size:10px; z-index: 9999; margin-top:;"></p>
+
+  </div>
+
+      <div class="MwkenQQ">
+    <img src="./sale/IMG_7424.gif" 
+         data-texto="selecione para ser mostrado em alguns lugares"
+         data-tipo="preco"
+data-preco="$ 40.000,00"
+         onclick="trocarConteudo(this)">
+         <br>
+        <span style="font-size:12px; opacity:0.6;">Player ( 08 ) <br>Value: $ 40.000,00</span>
+         <p id="Fejdnd" style="font-size:10px; z-index: 9999; margin-top:;"></p>
+
+  </div>
+      <div class="MwkenQQ">
+    <img src="./sale/IMG_7333.gif" 
+         data-texto="selecione para ser mostrado em alguns lugares"
+         data-tipo="preco"
+         data-preco="$ 55.000,00"
+         onclick="trocarConteudo(this)">
+        <br>
+        <span style="font-size:12px; opacity:0.6;">Player ( 09 ) <br>Value: $ 55.000,00</span>
+         <p id="Fejdnd" style="font-size:10px; z-index: 9999; margin-top:;"></p>
+
+  </div>
+      <div class="MwkenQQ">
+    <img src="./sale/IMG_7337.gif" 
+         data-texto="selecione para ser mostrado em alguns lugares"
+         data-tipo="preco"
+data-preco="$ 55.000,00"
+         onclick="trocarConteudo(this)">
+         <br>
+        <span style="font-size:12px; opacity:0.6;">Player ( 10 ) <br>Value: $ 55.000,00</span>
+         <p id="Fejdnd" style="font-size:10px; z-index: 9999; margin-top:;"></p>
+
+  </div>
+     <div class="MwkenQQ">
+    <img src="./sale/IMG_7405.gif" 
+         data-texto="selecione para ser mostrado em alguns lugares"
+         data-tipo="preco"
+       data-preco="$ 55.000,00"
+         onclick="trocarConteudo(this)">
+          <br>
+        <span style="font-size:12px; opacity:0.6;">Player ( 11 ) <br>Value: $ 55.000,00</span>
+         <p id="Fejdnd" style="font-size:10px; z-index: 9999; margin-top:;"></p>
+
+  </div>
+   <div class="MwkenQQ">
+    <img src="./sale/IMG_7342.gif" 
+         data-texto="selecione para ser mostrado em alguns lugares"
+         data-tipo="preco"
+data-preco="$ 55.000,00"
+         onclick="trocarConteudo(this)">
+           <br>
+        <span style="font-size:12px; opacity:0.6;">Player ( 12 ) <br>Value: $ 55.000,00</span>
+         <p id="Fejdnd" style="font-size:10px; z-index: 9999; margin-top:;"></p>
+
+  </div>
+   <div class="MwkenQQ">
+    <img src="./sale/IMG_7340.gif" 
+         data-texto="selecione para ser mostrado em alguns lugares"
+         data-tipo="preco"
+         data-preco="$ 55.500,00"
+         onclick="trocarConteudo(this)">
+          <br>
+        <span style="font-size:12px; opacity:0.6;">Player ( 13 ) <br>Value: $ 55.500,00</span>
+         <p id="Fejdnd" style="font-size:10px; z-index: 9999; margin-top:;"></p>
+  </div>
+   <div class="MwkenQQ">
+    <img src="./sale/IMG_7341.gif" 
+         data-texto="selecione para ser mostrado em alguns lugares"
+         data-tipo="preco"
+         data-preco="$ 55.500,00"
+         onclick="trocarConteudo(this)">
+            <br>
+        <span style="font-size:12px; opacity:0.6;">Player ( 14 ) <br>Value: $ 55.500,00</span>
+         <p id="Fejdnd" style="font-size:10px; z-index: 9999; margin-top:;"></p>
+
+  </div>
+   <div class="MwkenQQ">
+    <img src="./sale/IMG_7339.gif" 
+         data-texto="selecione para ser mostrado em alguns lugares"
+         data-tipo="preco"
+         data-preco="$ 55.500,00"
+         onclick="trocarConteudo(this)">
+           <br>
+        <span style="font-size:12px; opacity:0.6;">Player ( 15 ) <br>Value: $ 55.500,00</span>
+         <p id="Fejdnd" style="font-size:10px; z-index: 9999; margin-top:;"></p>
+
+  </div>
+     <div class="MwkenQQ">
+    <img src="./sale/IMG_7335.gif" 
+         data-texto="selecione para ser mostrado em alguns lugares"
+         data-tipo="preco"
+         data-preco="$ 55.500,00"
+         onclick="trocarConteudo(this)">
+           <br>
+        <span style="font-size:12px; opacity:0.6;">Player ( 16 ) <br>Value: $ 55.500,00</span>
+         <p id="Fejdnd" style="font-size:10px; z-index: 9999; margin-top:;"></p>
+
+  </div>
+  
+     <div class="MwkenQQ">
+    <img src="./img/IMG_0936.gif" 
+         data-texto="selecione para ser mostrado em alguns lugares"
+         data-tipo="preco"
+         data-preco="$ 100.000,00"
+         onclick="trocarConteudo(this)">
+            <br>
+        <span style="font-size:12px; opacity:0.6;">Player ( 17 ) <br>Value: $ 100.000,00</span>
+         <p id="Fejdnd" style="font-size:10px; z-index: 9999; margin-top:;"></p>
+
+  </div>
+     <div class="MwkenQQ">
+    <img src="./sale/cat.gif" 
+    width="120"
+         data-texto="selecione para ser mostrado em alguns lugares"
+         data-tipo="preco"
+         data-preco="$ 100.000,00"
+         onclick="trocarConteudo(this)">
+             <br>
+        <span style="font-size:12px; opacity:0.6;">Player ( 18 ) <br>Value: $ 100.000,00</span>
+         <p id="Fejdnd" style="font-size:10px; z-index: 9999; margin-top:;"></p>
+
+  </div>
+     <div class="MwkenQQ">
+    <img src="./img/IMG_0938.gif" 
+         data-texto="selecione para ser mostrado em alguns lugares"
+         data-tipo="preco"
+         data-preco="$ 100.000,00"
+         onclick="trocarConteudo(this)">
+            <br>
+        <span style="font-size:12px; opacity:0.6;">Player ( 19 ) <br>Value: $ 100.000,00</span>
+         <p id="Fejdnd" style="font-size:10px; z-index: 9999; margin-top:;"></p>
+
+  </div>
+     <div class="MwkenQQ">
+    <img src="./sale/IMG_7327.gif" 
+         data-texto="selecione para ser mostrado em alguns lugares"
+         data-tipo="preco"
+         data-preco="$ 100.500,00"
+         onclick="trocarConteudo(this)">
+         <br>
+        <span style="font-size:12px; opacity:0.6;">Player ( 20 ) <br>Value: $ 100.500,00</span>
+         <p id="Fejdnd" style="font-size:10px; z-index: 9999; margin-top:;"></p>
+  </div>
+
+
+<!--
+      <img class="mig s" src="./img/IMG_0938.gif" data-nome="file-4" data-width="40" onclick="cip(this)" width="50" alt="" /><br> 
+           <img class="mig d" src="./img/IMG_0939.gif" data-nome="file-5" data-width="40" onclick="cip(this)" width="50" alt="" /><br> 
+           <img class="mig a" src="./img/IMG_0935.gif" data-nome="file-1" data-width="40" onclick="cip(this)" width="50" alt="" /> <br>
+           <img class="mig i" src="./img/IMG_0936.gif" data-nome="file-3" data-width="40" width="50" alt="" onclick="cip(this)" /> <br>
+
+
+-->
+
+</div>
+     <div class="msmeuyuo">     </div>
+   </div>
+    </div>
+    <script>
+    
+//let dinheiroAtual = Number(localStorage.getItem("dinheiroWhmer")) || 0;
+
+// ESSA FUNÇÃO É A QUE TIRA O BUG - ela atualiza tudo na hora
+</script>
+  </div>
+  <style>
+    .youProf{
+      justify-content: center;
+      text-align: center;
+      display: none;
+    }
+    
+    .msmendjrjj{
+      background: #1C1C1C;
+      display: flex;
+      border: none;
+      margin: 0 auto 10px;
+      font-size:17px;
+      text-align: left;
+      border-radius: 50px;
+      color: #7655dc;
+      width:95%;
+      padding: 10px;
+    }
+    
+    .urlbotar{
+      font-size: 14px;
+      color: #7655dc;
+      text-align: left;
+      margin-left: 5px;
+      margin-top:3px;
+    }
+    .parislinksg{
+            width: 95%;
+      margin: 0 auto 10px;
+      text-align:left;
+      background: #1C1C1C;
+      border-radius: 20px;
+      padding: 10px;
+    }
+    .parislinks{
+      width: 95%;
+      margin: 0 auto 10px;
+      text-align:left;
+      background: #1C1C1C;
+      border-radius: 20px;
+      padding: 10px;
+    }
+    
+    .parislinks div{
+    }
+    
+    .rudo{
+      display: flex;
+    }
+    
+.perfil-container {
+position: relative;
+display: inline-flex;
+flex-direction: column;
+align-items: center;
+}
+
+
+
+.buceta {
+background: linear-gradient(
+to bottom,
+#7655dc 0%,
+#987bf0 50%,
+#7655dc 100%
+);
+
+border-top-left-radius: 50px;
+border-top-right-radius: 50px;
+}
+
+.ckeidiiii{
+  position: sticky;
+  display: flex;
+  justify-content: space-between;
+padding:10px;
+  top: 10px;
+  width: 90%;
+  right: 20px;
+  left: 20px;
+  height: 25px;
+  backdrop-filter:blur(2px)()
+}
+
+.cofee{
+  padding:20px 15px;
+  backdrop-filter: blur(10px);
+  background: #F6F6F636;
+  border-radius: 100px;
+  align-items: center;
+  justify-items: center;
+  font-size: 16px;
+  border: 1px solid #00000054;
+}
+
+.cofee p{
+  margin-top: -10px;
+  opacity: 0.6;
+}
+
+.mdkejdiii{
+  padding: 10px;
+}
+
+.mdkejdiii div {
+  margin-top: 5px;
+  font-size: 15px;
+}
+
+.sobre{
+  width: 95%;
+  padding: 1px 10px;
+}
+</style>
+      <div class="select">
+                    <style>
+             .a{
+   
+           </style>
+          </div>
+         <!--div class="mudar" style="display:;">
+      <br>
+      <br>
+        <label for="faiva">
+      <img src="" class="oud" onclick="" height="120" width="120"/>
+      </label>
+      <input type="file" id="faiva" accept="image/*,.gif" hidden/>
+      <br>
+      <input class="eraeu" type="text" id="inputNome"
+        inputmode="text"
+  enterkeyhint="send"
+      maxlength="20"/>
+      <br>
+      <p class="id" style="font-size:13px; opacity: 0.6;">id: ...</p>
+    </div-->
+    <div class="mudar">
+      <div class="buceta">
+  <div class="ckeidiiii">
+        <div class="cofee" onclick="perfiD()">
+      <p>back</p>
+    </div>
+    <!--div onclick="perfiD()">
+      <box-icon style="fill:#fff; width: 34px; height: 34px; opacity: 0.6;" name='qr'></box-icon>
+    </div-->
+    <div class="cofee" onclick="server()">
+      <p>Cofre</p>
+    </div>
+  </div>
+  <br>
+  <br>
+  <label for="faiva">
+  <img src="" class="oud" width="95" height="95"
+    style="border-radius:100px; border:3px solid #9331e4; padding:2px;"/>
+<br>
+<p style="opacity: 0.6;">Trocar Foto</p>
+  </label>
+  <input type="file" id="faiva" accept="image/*,.gif" hidden/>
+<div style="display:flex; margin: 0 auto 10px; justify-content: center;">
+  <div>
+         <span class="elsalbador" style="font-size:25px; font-weight: 600; margin-top:20px;">Username</span>
+  </div>
+  <div style="margin-top: 6px;">
+    <img src="./img/IMG_0927.gif" class="qik" width="30" height="20"/>
+  </div>  
+</div>
+<div style="display:flex; margin-top:-10px; text-align: center; justify-content: center;">
+  <div>
+    <box-icon style="fill: #fff; width: 18px; opacity: 0.6;" type='solid' name='stopwatch'></box-icon>
+  </div>
+  <div style="margin-top: 2px;">
+   <p style="font-size: 14px; color:#fff; opacity: 0.6;">Responde Rapidamente.</p>
+  </div>
+</div>
+</div>
+  <br>
+  <div class="parislinksg" style="padding:; border-radius: 100px;">
+       <input class="eraeu"
+          style="font-size:17px; width: 100%; margin-top: 10px; font-weight: 600;"
+          type="text" id="inputNome"
+        inputmode="text"
+  enterkeyhint="send"
+      maxlength="20"/>
+      <div style="text-align:end;">
+     <p id="contadornatosN" style="font-size: 11px; opacity:0.6;">0/20</p>
+      </div>
+
+  </div>
+       <div style="margin-left: 30px; text-align: left;">
+      <p style="color: #888; font-size: 12px;">Digite seu nome e adicione uma foto de perfil opcional.</p>
+    </div>
+    <br>
+    <br>
+        <div style="margin-left: 30px; text-align: left;">
+      <p style="color: #fff; font-size: 17px;"> • Sobre está empresa</p>
+    </div>
+
+  <div class="parislinksg">
+    <div class="mdkejdiii" style="display:flex; justify-content: space-between;">
+  <div style="color:#6DE180;">
+    Aberto Agora
+  </div>
+  <div style="opacity: 0.6;">
+    Abeta 24 horas
+  </div>
+  </div>
+  <div class="sobre">
+    <style>
+      #sobre{
+   background: transparent;
+  color: #fff;
+  width:100%;
+  text-align: left;
+  border-radius: 2px;
+  border: none;
+  outline: none;
+  font-size: 17px;
+      }
+    </style>
+    <textarea type="text" name="" id="sobre" maxlength="200" value="tudo aobre está empresa do T7"></textarea>
+  </div>
+  <br>
+  <br>
+  <div style="text-align: end;">
+  <p id="contadornatos" style="font-size: 11px; opacity:0.6;">0/200</p>
+  </div>
+</div>
+      <div style="margin-left: 30px; text-align: left;">
+      <p style="color: #888; font-size: 12px;"> Algumas palavras sobre você.</p>
+    </div>
+    <br>
+    <br>
+      <div style="margin-left: 30px; text-align: left;">
+      <p style="color: #888; font-size: 12px;">Digite sua localização</p>
+    </div>
+<!-- Div que recebe os dados -->
+<!--div class="parislinks">
+  
+  <div class="rudo">
+    <div>
+      <box-icon style="fill: #888;" type="logo" name="instagram"></box-icon>
+    </div>
+    <div class="urlbotar">
+      <p>https://www.instagram.com/</p>
+    </div>
+  </div>
+  
+  <div class="rudo">
+    <div>
+      <box-icon style="fill: #888;" type="logo" name="whatsapp"></box-icon>
+    </div>
+    <div class="urlbotar">
+      <p>https://wa.me/</p>
+    </div>
+  </div>
+  
+</div-->
+
+
+<div class="t7-location">
+
+  <div class="t7-search">
+    <textarea
+      id="t7-endereco"
+      placeholder="Digite o endereço aqui..."
+      rows="3"
+      autocomplete="off"
+    ></textarea>
+    <span id="t7-status">Aguardando endereço</span>
+  </div>
+
+  <div id="t7-mapa"></div>
+
+  <div class="t7-info">
+    <div id="t7-nome">Nenhum endereço pesquisado</div>
+    <div id="t7-coordenadas"></div>
+  </div>
+
+</div>
+
+<link
+  rel="stylesheet"
+  href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+<style>
+.t7-location {
+  width: 100%;
+}
+
+.t7-search {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+#t7-endereco {
+  width: 95%;
+  margin: 0 auto 10px;
+  min-height: 75px;
+  max-height: 180px;
+  padding: 12px 14px;
+  box-sizing: border-box;
+
+  border:none;
+  border-radius: 12px;
+  outline: none;
+
+  background: #1C1C1C;
+  color: white;
+
+  font-size: 17px;
+  line-height: 1.5;
+
+  resize: vertical;
+  overflow-y: auto;
+}
+
+#t7-endereco:focus {
+  border-color: #8055ff;
+}
+
+#t7-status {
+  color: #999;
+  font-size: 12px;
+}
+
+#t7-mapa {
+  width: 95%;
+  margin: 0 auto 10px;
+  height: 300px;
+  overflow: hidden;
+  border-radius: 14px;
+  background: #1C1C1C;
+}
+
+.t7-info {
+  margin-top: 12px;
+  color: white;
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+
+#t7-nome {
+  font-weight: bold;
+}
+
+#t7-coordenadas {
+  margin-top: 5px;
+  color: #999;
+  font-size: 11px;
+}
+
+/* Marcador personalizado */
+.t7-marker {
+  background: none;
+  border: none;
+}
+
+.t7-marker-foto {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid white;
+  box-shadow: 0 2px 10px #0006;
+}
+</style>
+
+<script>
+(() => {
+
+  const input = document.getElementById("t7-endereco");
+  const status = document.getElementById("t7-status");
+  const nome = document.getElementById("t7-nome");
+  const coordenadas = document.getElementById("t7-coordenadas");
+
+  const STORAGE_KEY = "t7_ultima_localizacao";
+      const fotoSalva = localStorage.getItem("minhaFotoSalva");
+
+  const FOTO_MARCADOR = fotoSalva;
+
+  let mapa = null;
+  let marcador = null;
+  let temporizador = null;
+  let controller = null;
+  let consultaAtual = 0;
+
+  // Inicializa mapa
+  mapa = L.map("t7-mapa").setView([20, 0], 2);
+
+  L.tileLayer(
+    "https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",
+    {
+      attribution: "&copy; OpenStreetMap"
+    }
+  ).addTo(mapa);
+
+  // Ícone personalizado com foto
+  const iconeFoto = L.divIcon({
+    className: "t7-marker",
+    html: `
+      <img
+        src="${FOTO_MARCADOR}"
+        class="t7-marker-foto"
+        alt="Localização"
+      >
+    `,
+    iconSize: [52, 52],
+    iconAnchor: [26, 26]
+  });
+
+  // Atualiza mapa
+  function atualizarMapa(local) {
+
+    const lat = Number(local.lat);
+    const lon = Number(local.lon);
+
+    if (!Number.isFinite(lat) || !Number.isFinite(lon)) return;
+
+    if (marcador) {
+      mapa.removeLayer(marcador);
+    }
+
+    marcador = L.marker([lat, lon], {
+      icon: iconeFoto
+    }).addTo(mapa);
+
+    marcador.bindPopup(`
+      <strong>${local.nome || "Localização encontrada"}</strong>
+      <br>
+      ${local.endereco || ""}
+    `).openPopup();
+
+    mapa.flyTo([lat, lon], 16);
+
+    nome.textContent = local.endereco || local.nome;
+
+    coordenadas.textContent =
+      `Latitude: ${lat} | Longitude: ${lon}`;
+
+    status.textContent = "Localização encontrada";
+
+    // Salva localização
+    localStorage.setItem(
+      STORAGE_KEY,
+      JSON.stringify(local)
+    );
+  }
+
+  // Pesquisa endereço
+  async function pesquisar(endereco) {
+
+    endereco = endereco.trim();
+
+    if (!endereco || endereco.length < 4) return;
+
+    const id = ++consultaAtual;
+
+    if (controller) controller.abort();
+
+    controller = new AbortController();
+
+    status.textContent = "Pesquisando endereço...";
+
+    try {
+
+      const url =
+        "https://nominatim.openstreetmap.org/search?" +
+        new URLSearchParams({
+          format: "jsonv2",
+          limit: "1",
+          q: endereco
+        });
+
+      const resposta = await fetch(url, {
+        signal: controller.signal
+      });
+
+      if (!resposta.ok) {
+        throw new Error("Falha na pesquisa.");
+      }
+
+      const dados = await resposta.json();
+
+      if (id !== consultaAtual) return;
+
+      if (!dados.length) {
+        status.textContent = "Endereço não encontrado";
+        return;
+      }
+
+      const local = dados[0];
+
+      atualizarMapa({
+        nome: local.name || endereco,
+        endereco: local.display_name,
+        lat: local.lat,
+        lon: local.lon
+      });
+
+    } catch (erro) {
+
+      if (erro.name === "AbortError") return;
+
+      status.textContent = "Erro ao pesquisar. Tente novamente.";
+
+      console.error("T7 Mapa:", erro);
+    }
+  }
+
+  // Pesquisa automaticamente enquanto digita
+  input.addEventListener("input", () => {
+
+    clearTimeout(temporizador);
+
+    const endereco = input.value.trim();
+
+    if (!endereco) {
+      status.textContent = "Digite um endereço";
+      return;
+    }
+
+    status.textContent = "Aguardando pesquisa...";
+
+    temporizador = setTimeout(() => {
+      pesquisar(endereco);
+    }, 1500);
+
+  });
+
+  // Restaura última localização
+  function restaurar() {
+
+    try {
+
+      const salvo = localStorage.getItem(STORAGE_KEY);
+
+      if (!salvo) return;
+
+      const local = JSON.parse(salvo);
+
+      input.value = local.endereco || "";
+
+      if (
+        local.lat !== undefined &&
+        local.lon !== undefined
+      ) {
+        atualizarMapa(local);
+      }
+
+    } catch (erro) {
+
+      console.error("Erro ao restaurar mapa:", erro);
+
+    }
+  }
+
+  restaurar();
+
+  // Ajusta mapa
+  setTimeout(() => {
+    mapa.invalidateSize();
+  }, 300);
+
+})();
+</script>
+
+<br>
+<br>
+    <div style="margin-left: 30px; text-align: left;">
+      <p style="color: #fff; font-size: 17px;">• Conexões</p>
+    </div>
+<div class="campos-links">
+  <input type="url" id="instagramInput" placeholder="Link do Instagram">
+  <input type="url" id="whatsappInput" placeholder="Link do WhatsApp">
+  <input type="url" id="telegramInput" placeholder="Link do Telegram">
+  <input type="url" id="githubInput" placeholder="Link do GitHub">
+  <input type="url" id="youtubeInput" placeholder="Link do YouTube">
+  <input type="url" id="facebookInput" placeholder="Link do Facebook">
+</div><!-- Div que só aparece se houver link -->
+    <div style="margin-left: 30px; text-align: left;">
+      <p style="color: #888; font-size: 12px;">Preencha os campos com links de outras plataformas.</p>
+    </div>
+    <br>
+    <br>
+    <div class="bandidag">
+      <p>Esses dados não são compartilhados com outros usuários, na próxima atualização talvez. Fique ligado em atualizações do T7</p>
+    </div>
+    <style>
+    .bandidag{
+      margin: 18px auto 10px;
+  padding: 13px;
+  width: 95%;
+  justify-content: center;
+  border-radius: 10px;
+  background: #252014;
+  color: #d9bd79;
+  font-size: 12px;
+  line-height: 1.5;
+    }
+    </style>
+<br>
+<br>
+    </div>
+<div class="youProf">
+<!--div class="perfil-container">
+
+  <div class="pensamento" contenteditable="true"
+       data-placeholder="O que você está pensando?">
+    O que você está pensando?
+  </div>
+
+  <div class="bolinhas">
+    <span></span>
+    <span></span>
+  </div>
+</div-->
+<div class="buceta">
+  <div class="ckeidiiii">
+    <div>
+      <box-icon style="fill:#fff; width: 34px; height: 34px; opacity: 0.6;" name='qr'></box-icon>
+    </div>
+    <div class="cofee" onclick="server()">
+      <p>Cofre</p>
+    </div>
+  </div>
+  <br>
+  <br>
+  <img src="" id="profo" width="95" height="95"
+    style="border-radius:100px; border:3px solid #9331e4; padding:2px;"/>
+<br>
+<div style="display:flex; margin: 0 auto 10px; justify-content: center;">
+  <div>
+    <span class="profoname" style="font-size:25px; font-weight: 600; margin-top:20px;">Username</span>
+  </div>
+  <div style="margin-top: 6px;">
+    <img src="./img/IMG_0927.gif" class="qik" width="30" height="20"/>
+  </div>  
+</div>
+<div style="display:flex; margin-top:-10px; text-align: center; justify-content: center;">
+  <div>
+    <box-icon style="fill: #fff; width: 18px; opacity: 0.6;" type='solid' name='stopwatch'></box-icon>
+  </div>
+  <div style="margin-top: 2px;">
+   <p style="font-size: 14px; color:#fff; opacity: 0.6;">Responde Rapidamente.</p>
+  </div>
+</div>
+</div>
+  <br>
+  <br>
+<div type="button" class="msmendjrjj" onclick="perfi()">
+  <box-icon style="fill:#7655dc;" type='solid' name='vial'></box-icon>
+ <div style="margin: 1px 20px;">Editar Perfil Comercial</div>
+  </div>
+  <br>
+        <div style="margin-left: 30px; text-align: left;">
+      <p style="color: #fff; font-size: 17px;"> • Sobre está empresa</p>
+    </div>
+
+  <div class="parislinksg">
+    <div class="mdkejdiii" style="display:flex; justify-content: space-between;">
+  <div style="color:#6DE180;">
+    Aberto Agora
+  </div>
+  <div style="opacity: 0.6;">
+    Abeta 24 horas
+  </div>
+  </div>
+  <div class="sobre">
+   <p class="breu"></p> 
+  </div>
+  </div>
+  <br>
+  <br>
+      <div style="margin-left: 30px; text-align: left;">
+      <p style="color: #fff; font-size: 17px;">• Conexões</p>
+    </div>
+<!--div class="campos-links">
+  <input type="url" id="instagramInput" placeholder="Link do Instagram">
+  <input type="url" id="whatsappInput" placeholder="Link do WhatsApp">
+</div-->
+<!-- Inputs para cadastrar -->
+
+<!-- Área que só aparece quando houver cadastro -->
+<div id="linksVisiveis" style="display:none;">
+  <div class="parislinks">
+    
+    <div class="rudo" id="instagramCard" style="display:none;">
+      <img class="foto-preview" alt="">
+      <div class="urlbotar">
+        <strong class="nome-preview"></strong>
+        <p class="link-preview"></p>
+        <span class="status-preview"></span>
+      </div>
+      <box-icon type="logo" name="instagram"></box-icon>
+    </div>
+    
+    <div class="rudo" id="whatsappCard" style="display:none;">
+      <img class="foto-preview" alt="">
+      <div class="urlbotar">
+        <strong class="nome-preview"></strong>
+        <p class="link-preview"></p>
+        <span class="status-preview"></span>
+      </div>
+      <box-icon type="logo" name="whatsapp"></box-icon>
+    </div>
+    
+    <div class="rudo" id="telegramCard" style="display:none;">
+      <img class="foto-preview" alt="">
+      <div class="urlbotar">
+        <strong class="nome-preview"></strong>
+        <p class="link-preview"></p>
+        <span class="status-preview"></span>
+      </div>
+      <box-icon type="logo" name="telegram"></box-icon>
+    </div>
+    
+    <div class="rudo" id="githubCard" style="display:none;">
+      <img class="foto-preview" alt="">
+      <div class="urlbotar">
+        <strong class="nome-preview"></strong>
+        <p class="link-preview"></p>
+        <span class="status-preview"></span>
+      </div>
+      <box-icon type="logo" name="github"></box-icon>
+    </div>
+    
+    <div class="rudo" id="youtubeCard" style="display:none;">
+      <img class="foto-preview" alt="">
+      <div class="urlbotar">
+        <strong class="nome-preview"></strong>
+        <p class="link-preview"></p>
+        <span class="status-preview"></span>
+      </div>
+      <box-icon type="logo" name="youtube"></box-icon>
+    </div>
+    
+    <div class="rudo" id="facebookCard" style="display:none;">
+      <img class="foto-preview" alt="">
+      <div class="urlbotar">
+        <strong class="nome-preview"></strong>
+        <p class="link-preview"></p>
+        <span class="status-preview"></span>
+      </div>
+      <box-icon type="logo" name="facebook"></box-icon>
+    </div>
+    
+  </div>
+</div>
+<br>
+<br>
+<br>
+  <br>
+  <br>
+  <br>
+
+<style>
+  .parislinks {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.campos-links{
+  text-align: left;
+  width: 95%;
+  margin: 0 auto 10px;
+  background:#1C1C1C;
+  padding: 10px;
+  border-radius: 20px;
+
+}
+
+.campos-links input{
+  background: #1616168C;
+  border-radius: 5px;
+  color: #7655dc;
+  width: 100%;
+  margin: 2px;
+  outline: none;
+  border: none;
+  padding: 10px;
+}
+
+.rudo {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 10px;
+  background: #252525;
+  border-radius: 13px;
+  cursor: pointer;
+  min-width: 0;
+}
+
+.foto-preview {
+  width: 44px;
+  height: 44px;
+  min-width: 44px;
+  border-radius: 50%;
+  object-fit: cover;
+  background: #383838;
+}
+
+.urlbotar {
+  flex: 1;
+  min-width: 0;
+}
+
+.urlbotar strong {
+  display: block;
+  color: white;
+  font-size: 13px;
+  font-weight: 600;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.urlbotar p {
+  color: #999;
+  font-size: 11px;
+  margin: 4px 0 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.urlbotar .status-preview {
+  display: block;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+}
+
+.rudo box-icon {
+  width: 22px;
+  height: 22px;
+  min-width: 22px;
+  fill: #888;
+}
+</style>
+<!-- Só aparece quando existir algum link >
+<div id="linksVisiveis" style="display:none;"-->
+  <!-- Sua outra div aqui -->
+</div></div>
+<script>
+
+
+const API_PREVIEW = "https://hash-evsl.onrender.com/preview?url=";
+
+const linksVisiveis = document.getElementById("linksVisiveis");
+
+const perfis = {
+  instagram: {
+    input: "instagramInput",
+    card: "instagramCard",
+    storage: "instagramT7",
+    dados: "instagramDadosT7",
+    dominios: ["instagram.com"]
+  },
+
+  whatsapp: {
+    input: "whatsappInput",
+    card: "whatsappCard",
+    storage: "whatsappT7",
+    dados: "whatsappDadosT7",
+    dominios: ["wa.me", "whatsapp.com"]
+  },
+
+  telegram: {
+    input: "telegramInput",
+    card: "telegramCard",
+    storage: "telegramT7",
+    dados: "telegramDadosT7",
+    dominios: ["t.me", "telegram.me", "telegram.org"]
+  },
+
+  github: {
+    input: "githubInput",
+    card: "githubCard",
+    storage: "githubT7",
+    dados: "githubDadosT7",
+    dominios: ["github.com"]
+  },
+
+  youtube: {
+    input: "youtubeInput",
+    card: "youtubeCard",
+    storage: "youtubeT7",
+    dados: "youtubeDadosT7",
+    dominios: ["youtube.com", "youtu.be"]
+  },
+
+  facebook: {
+    input: "facebookInput",
+    card: "facebookCard",
+    storage: "facebookT7",
+    dados: "facebookDadosT7",
+    dominios: ["facebook.com", "fb.com", "fb.watch"]
+  }
+};
+
+
+// Inicialização
+Object.values(perfis).forEach(perfil => {
+  perfil.input = document.getElementById(perfil.input);
+  perfil.card = document.getElementById(perfil.card);
+  perfil.timer = null;
+  perfil.requisicao = 0;
+
+  if (!perfil.input || !perfil.card) {
+    console.error("Input ou cartão não encontrado:", perfil);
+    return;
+  }
+
+  perfil.input.value = localStorage.getItem(perfil.storage) || "";
+});
+
+
+// Validar endereço
+function validarLink(valor, dominios) {
+  try {
+    const url = new URL(valor);
+
+    if (!["https:", "http:"].includes(url.protocol)) {
+      return null;
+    }
+
+    const host = url.hostname.replace(/^www\./, "").toLowerCase();
+
+    if (!dominios.includes(host)) {
+      return null;
+    }
+
+    return url.href;
+
+  } catch {
+    return null;
+  }
+}
+
+
+// Atualizar visibilidade do container
+function atualizarVisibilidade() {
+  if (!linksVisiveis) return;
+
+  const existe = Object.values(perfis).some(perfil =>
+    perfil.card && perfil.card.style.display !== "none"
+  );
+
+  linksVisiveis.style.display = existe ? "block" : "none";
+}
+
+
+// Mostrar carregamento
+function mostrarCarregando(perfil, url) {
+  const card = perfil.card;
+
+  card.style.display = "flex";
+  card.classList.add("carregando");
+
+  card.querySelector(".nome-preview").textContent = "Carregando perfil...";
+  card.querySelector(".link-preview").textContent = url;
+  card.querySelector(".status-preview").textContent = "Buscando informações...";
+
+  const foto = card.querySelector(".foto-preview");
+  foto.removeAttribute("src");
+
+  atualizarVisibilidade();
+}
+
+
+// Mostrar dados recebidos da API
+function mostrarDados(perfil, dados) {
+  const card = perfil.card;
+
+  card.classList.remove("carregando");
+
+  card.querySelector(".nome-preview").textContent =
+    dados.title || dados.url;
+
+  card.querySelector(".link-preview").textContent = dados.url;
+
+  card.querySelector(".status-preview").textContent =
+    dados.description || "Perfil disponível";
+
+  const foto = card.querySelector(".foto-preview");
+
+  if (dados.image) {
+    foto.src = dados.image;
+    foto.alt = dados.title || "Imagem do perfil";
+    foto.style.display = "block";
+
+    foto.onerror = () => {
+      foto.style.display = "none";
+    };
+  } else {
+    foto.style.display = "none";
+  }
+
+  card.onclick = () => {
+    window.open(dados.url, "_blank", "noopener,noreferrer");
+  };
+
+  card.style.display = "flex";
+
+  atualizarVisibilidade();
+}
+
+
+// Buscar informações na API
+async function buscarPreview(perfil, url, id) {
+  while (perfil.requisicao === id) {
+    try {
+      const enderecoAPI =
+        API_PREVIEW + encodeURIComponent(url);
+      
+      console.log("URL enviada:", enderecoAPI);
+      
+      const resposta = await fetch(enderecoAPI);
+      
+      if (!resposta.ok) {
+        throw new Error("Erro HTTP: " + resposta.status);
+      }
+      
+      const dados = await resposta.json();
+      
+      console.log("Resposta da API:", dados);
+      
+      if (perfil.requisicao !== id) return;
+      
+      const dadosFinais = {
+        title: dados.title || "Perfil social",
+        description: dados.description || "Acessar perfil",
+        image: dados.image || "",
+        url: url
+      };
+      
+      if (dados.error) {
+        dadosFinais.title = "Perfil social";
+        dadosFinais.description = "Prévia não disponível";
+      }
+      
+      localStorage.setItem(
+        perfil.dados,
+        JSON.stringify(dadosFinais)
+      );
+      
+      mostrarDados(perfil, dadosFinais);
+      
+      return;
+      
+    } catch (erro) {
+      console.error("Erro ao buscar preview:", erro);
+      
+      if (perfil.requisicao !== id) return;
+      
+      perfil.card.querySelector(".status-preview").textContent =
+        "Tentando carregar novamente...";
+      
+      await new Promise(resolve => setTimeout(resolve, 3000));
+    }
+  }
+}
+
+// Carregar perfil
+function carregarPerfil(perfil) {
+
+  const url = validarLink(
+    perfil.input.value.trim(),
+    perfil.dominios
+  );
+
+  clearTimeout(perfil.timer);
+
+  const id = ++perfil.requisicao;
+
+  if (!url) {
+
+    perfil.card.style.display = "none";
+    perfil.card.classList.remove("carregando");
+
+    localStorage.removeItem(perfil.storage);
+    localStorage.removeItem(perfil.dados);
+
+    atualizarVisibilidade();
+
+    return;
+  }
+
+  localStorage.setItem(perfil.storage, url);
+
+  mostrarCarregando(perfil, url);
+
+  buscarPreview(perfil, url, id);
+}
+
+
+// Detectar alterações nos inputs
+Object.values(perfis).forEach(perfil => {
+
+  if (!perfil.input || !perfil.card) return;
+
+  perfil.input.addEventListener("input", () => {
+
+    clearTimeout(perfil.timer);
+
+    if (!perfil.input.value.trim()) {
+      carregarPerfil(perfil);
+      return;
+    }
+
+    perfil.timer = setTimeout(() => {
+      carregarPerfil(perfil);
+    }, 700);
+
+  });
+
+});
+
+
+// Restaurar perfis salvos
+Object.values(perfis).forEach(perfil => {
+
+  if (!perfil.input || !perfil.card) return;
+
+  const url = validarLink(
+    perfil.input.value.trim(),
+    perfil.dominios
+  );
+
+  if (!url) return;
+
+  const salvo = localStorage.getItem(perfil.dados);
+
+  if (salvo) {
+
+    try {
+      const dados = JSON.parse(salvo);
+
+      if (dados.url === url && dados.title) {
+        mostrarDados(perfil, dados);
+        return;
+      }
+
+    } catch (erro) {
+      localStorage.removeItem(perfil.dados);
+    }
+  }
+
+  carregarPerfil(perfil);
+});
+
+atualizarVisibilidade();
+
+</script>
+
+
+
+
+<script>
+  const inputU = document.getElementById("sobre");
+  const contadornatos = document.getElementById("contadornatos");
+  const breu = document.querySelector(".breu");
+  
+  // Recupera os dados salvos
+  inputU.value = localStorage.getItem("sobreT7") ?? "tudo sobre esta empressa T7";
+  breu.textContent = localStorage.getItem("breuT7") ?? "";
+  
+  // Contador inicial
+  contadornatos.textContent = `${inputU.value.length}/200`;
+  
+  // Salva o input e atualiza o contador
+  inputU.addEventListener("input", () => {
+    localStorage.setItem("sobreT7", inputU.value);
+    contadornatos.textContent = `${inputU.value.length}/200`;
+  });
+  
+  // Salva o conteúdo do input também no localStorage do p
+  inputU.addEventListener("input", () => {
+    localStorage.setItem("breuT7", inputU.value);
+    breu.textContent = inputU.value;
+  });
+</script>
+
+<style>
+.pagamento-t7 {
+  width: 100%;
+  max-width: 420px;
+  margin: auto;
+  padding: 22px;
+  color: #fff;
+  box-sizing: border-box;
+  display: none;
+}
+
+.pagamento-t7 * {
+  box-sizing: border-box;
+}
+
+.pagamento-t7 .titulo {
+  text-align: center;
+  font-size: 19px;
+  font-weight: bold;
+}
+
+.pagamento-t7 .preco {
+  text-align: center;
+  margin: 25px 0;
+}
+
+.pagamento-t7 .preco strong {
+  display: block;
+  font-size: 38px;
+}
+
+.pagamento-t7 .preco span {
+  color: #888;
+  font-size: 12px;
+}
+
+.pagamento-t7 .campo {
+  background: #222;
+  border: 1px solid #303030;
+  border-radius: 11px;
+  padding: 13px;
+  margin-top: 10px;
+}
+
+.pagamento-t7 .campo small {
+  display: block;
+  color: #888;
+  font-size: 11px;
+  margin-bottom: 7px;
+}
+
+.pagamento-t7 .linha {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.pagamento-t7 .valor {
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+
+.pagamento-t7 button {
+  flex-shrink: 0;
+  background: #353535;
+  color: white;
+  border: none;
+  border-radius: 7px;
+  padding: 7px 10px;
+  font-size: 11px;
+  cursor: pointer;
+}
+
+.pagamento-t7 button:active {
+  transform: scale(.95);
+}
+
+.pagamento-t7 .aviso {
+  margin-top: 18px;
+  padding: 13px;
+  border-radius: 10px;
+  background: #252014;
+  color: #d9bd79;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.pagamento-t7 .rodape {
+  text-align: center;
+  color: #666;
+  font-size: 10px;
+  margin-top: 20px;
+}
+</style>
+
+<div class="pagamento-t7">
+         <div class="" onclick="buotnfn()" style="display: flex; position:fixed; top: 5px;
+    left: 0; right: 0; background:; height: 55px; z-index: 999999999;
+    font-size: 35px;" >
+      <div style="font-size:35px;">
+        <ion-icon name="chevron-back-outline"></ion-icon>
+      </div>
+      <div style="margin-left:10px; margin-top:5px; font-size: 20px;">
+        back
+      </div>
+    </div>
+<br>
+<br>
+<script>
+  function buotnfn(){
+        document.querySelector(".pagamento-t7").style.display = "none"
+        document.querySelector(".painel").style.display = "block";
+        document.querySelector(".uaifi").style.display = "flex";
+             //   setTimeout( () => {
+//document.querySelector(".solana").classList.toggle("ativo");
+     //   }, 100 );
+
+      }
+
+</script>
+  <div class="titulo">T7 PREMIUM</div>
+
+  <div class="preco">
+    <strong>$5.00</strong>
+    <span>USD / MONTH</span>
+  </div>
+
+  <div class="campo">
+    <small>Account Holder</small>
+    <div class="linha">
+      <span class="valor">YOUR FULL NAME</span>
+      <button onclick="copiarT7(this)">Copy</button>
+    </div>
+  </div>
+
+  <div class="campo">
+    <small>Bank</small>
+    <div class="linha">
+      <span class="valor">Revolut</span>
+      <button onclick="copiarT7(this)">Copy</button>
+    </div>
+  </div>
+
+  <div class="campo">
+    <small>IBAN / Account Number</small>
+    <div class="linha">
+      <span class="valor">YOUR IBAN</span>
+      <button onclick="copiarT7(this)">Copy</button>
+    </div>
+  </div>
+
+  <div class="campo">
+    <small>SWIFT / BIC</small>
+    <div class="linha">
+      <span class="valor">YOUR SWIFT</span>
+      <button onclick="copiarT7(this)">Copy</button>
+    </div>
+  </div>
+
+  <div class="campo">
+    <small>Bank Address</small>
+    <div class="linha">
+      <span class="valor">BANK ADDRESS</span>
+      <button onclick="copiarT7(this)">Copy</button>
+    </div>
+  </div>
+
+  <div class="aviso">
+    Send exactly $5.00 in USD. Please check any
+    transfer fees to ensure the full amount reaches
+    the recipient.
+
+    After completing the transfer, send your payment
+    receipt for subscription verification.
+  </div>
+
+  <div class="rodape">
+    T7 © 2026 — Premium Membership
+  </div>
+
+</div>
+
+<script>
+function copiarT7(button) {
+  const text = button.parentElement
+    .querySelector(".valor").textContent.trim();
+
+  navigator.clipboard.writeText(text)
+    .then(() => {
+      const original = button.textContent;
+      button.textContent = "Copied!";
+      setTimeout(() => button.textContent = original, 1500);
+    })
+    .catch(() => alert("Unable to copy."));
+}
+</script>
+
+
 <div class="iframemdmChat">
   <div class="bokyandnd" onclick="abrirChathlobalVoltar()">
     VOLTAR
@@ -1638,26 +4100,26 @@ obstaculo.x -= velocidadeAtual * delta;
   </div>
   <div class="initgames">
     <div style="display: flex; position:fixed; top:0; left:0; right:0; height:65px;
-    background:#0c0c0c;
+    background:#000;
     justify-content: space-between; z-index:999999;
     width:; padding: 10px;">
-      <div style="font-size: 40px;" onclick="bomdia()">
-        <ion-icon name="chevron-back-outline"></ion-icon>
-
-      </div>
-         <div style="display:flex;">
-                  <div style="margin-top:15px;  width:60px; height: 40px; background:; overflow:;">
-    </div>
-        <img src="" id="gamesinits" width="45" height="45" onclick="" style="border-radius: 100px; border: 2px solid #00ED4C; padding: 2px;"/>
-      </div>
-    </div>
-    <br>
-    <br>
-    <div style="padding: 10px;">
+      <div style="font-size: 40px;" onclick="">
+            <div style="padding: 10px;">
     <h2 style="font-size:35px;">Games</h2>
     <p style="opacity: 0.6; font-size: 12px;">Play and have fun to the fullest with our games.</p>
     </div>
 
+        <!--ion-icon name="chevron-back-outline"></ion-icon-->
+
+      </div>
+         <div style="display:flex;">
+                  <div style="margin-top:20px;  width:60px; height: 40px; background:; overflow:;">
+    </div>
+        <img src="" id="gamesinits" width="45" height="45" onclick="" style="border-radius: 100px; border: 2px solid #9331e4; margin:10px; margin-right:; padding: 2px;"/>
+      </div>
+    </div>
+    <br>
+    <br>
   <br>
   <br>
       <!--div style="text-align: center;">
@@ -1684,7 +4146,7 @@ obstaculo.x -= velocidadeAtual * delta;
     <p style="opacity: 0.6; font-size: 11px;">Get more points, climb higher, have fun in this starry world.</p>
 <br>
   </div>
-  <div style="text-align: center; opacity:0.4;">
+  <div style="text-align: center; display:none; opacity:0.4;">
     <div >
       <img src="./trs/IMG_7489.png" width="150" height="160" style=""/>
     </div>
@@ -1727,8 +4189,12 @@ obstaculo.x -= velocidadeAtual * delta;
          background:#000000; height: 80px;
     justify-content: space-between; top: 0; font-size:; padding: 10px;">
       <div style="margin:10px; display:flex;">
-            <div class="" style="font-size: 40px; maegin-top:5px;" onclick="casal()">
-        <ion-icon name="chevron-back-outline"></ion-icon>
+            <div class="" style="font-size: 40px; maegin-top:5px;" onclick="">
+          <div style="margin-left:; padding: 10px;">
+        <h2 style="font-size:30px;">Chats</h2>
+        <p style="opacity: 0.6; font-size: 12px;">Chat with other users.</p>
+     </div>
+        <!--ion-icon name="chevron-back-outline"></ion-icon-->
       </div>
 
       </div>
@@ -1739,11 +4205,8 @@ obstaculo.x -= velocidadeAtual * delta;
     <br>
     <br>
     <br>
-         <div style="margin-left:; padding: 10px;">
-        <h2 style="font-size:30px;">Chats</h2>
-        <p style="opacity: 0.6; font-size: 12px;">Chat with other users.</p>
-     </div>
-    <input type="search" placeholder="Search"
+    <br>
+        <input type="search" placeholder="Search"
     id="busfc" oninput="buscarUsuario(this.value)"/>
     <br>
     <div style="padding: 10px; display: none;" class="mzkenfm">
@@ -1889,9 +4352,14 @@ obstaculo.x -= velocidadeAtual * delta;
       
       function casal(){
         document.querySelector(".chatsT").style.display = "none";
+   document.querySelector(".slider").style.display = "block";
        document.querySelector(".painel").style.display = "block";
         document.querySelector(".Servidores").style.display = "none";
-
+document.querySelector(".timeB").style.display = "none"
+  document.querySelector(".painel").style.display = "block";
+//document.querySelector(".joguin").style.display = "nne";
+document.querySelector(".initgames").style.display = "none";
+document.querySelector(".youProf").style.display = "none";
       }
     </script>
     <br>
@@ -2047,86 +4515,245 @@ carregarUsuarioGitHub();
 </script>
 
   </div>
-  <div class="carre">
-    <br><br><br><br><br><br><br>
-    <br><br><br>
+<div class="emcimadacasa">
+  <style>
+  .t7-pix-container {
+    width: 100%;
+    max-width: 420px;
+    margin: 20px auto;
+    padding: 24px;
+    box-sizing: border-box;
+    border-radius: 22px;
+    color: #fff;
+    font-family: Arial, sans-serif;
+    text-align: center;
+  }
+  
+  .t7-pix-title {
+    font-size: 21px;
+    font-weight: 700;
+    margin-bottom: 7px;
+  }
+  
+  .t7-pix-subtitle {
+    color: #999;
+    font-size: 13px;
+    line-height: 1.5;
+    margin-bottom: 22px;
+  }
+  
+  .t7-pix-qr {
+    width: 210px;
+    height: 210px;
+    max-width: 100%;
+    padding: 10px;
+    margin: 0 auto 20px;
+    background: #fff;
+    border-radius: 15px;
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  
+  .t7-pix-qr img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+  
+  .t7-pix-value {
+    font-size: 30px;
+    font-weight: 700;
+    margin-bottom: 5px;
+  }
+  
+  .t7-pix-period {
+    color: #999;
+    font-size: 12px;
+    margin-bottom: 22px;
+  }
+  
+  .t7-pix-divider {
+    height: 1px;
+    background: #303030;
+    margin: 20px 0;
+  }
+  
+  .t7-pix-label {
+    display: block;
+    text-align: left;
+    color: #aaa;
+    font-size: 12px;
+    margin-bottom: 9px;
+  }
+  
+  .t7-pix-key-area {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding: 10px;
+    background: #202020;
+    border: 1px solid #333;
+    border-radius: 12px;
+  }
+  
+  .t7-pix-key {
+    flex: 1;
+    min-width: 0;
+    color: #fff;
+    font-size: 13px;
+    text-align: left;
+    overflow-wrap: anywhere;
+  }
+  
+  .t7-pix-copy {
+    border: none;
+    border-radius: 9px;
+    padding: 11px 14px;
+    background: #7655dc;
+    color: #fff;
+    font-weight: 600;
+    font-size: 12px;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: .2s;
+  }
+  
+  .t7-pix-copy:active {
+    transform: scale(.96);
+    opacity: .8;
+  }
+  
+  .t7-pix-instructions {
+    margin-top: 22px;
+    padding: 15px;
+    background: #1d1d1d;
+    border-radius: 12px;
+    text-align: left;
+  }
+  
+  .t7-pix-instructions-title {
+    font-size: 13px;
+    font-weight: 700;
+    margin-bottom: 10px;
+  }
+  
+  .t7-pix-instructions p {
+    color: #aaa;
+    font-size: 12px;
+    line-height: 1.7;
+    margin: 5px 0;
+  }
+  
+  .t7-pix-warning {
+    color: #888;
+    font-size: 11px;
+    line-height: 1.6;
+    margin-top: 18px;
+  }
+  
+  .t7-pix-footer {
+    color: #666;
+    font-size: 11px;
+    margin-top: 20px;
+  }
+</style>
 
-    <br><br><br><br><br><br>
-
-    <div class="loading">
-  <span></span>
-  <span></span>
-  <span></span>
+<div class="t7-pix-container">
+           <div class="" onclick="pixR()" style="display: flex; position:fixed; top: 5px;
+    left: 0; right: 0; background:; height: 55px; z-index: 999999999;
+    font-size: 35px;">
+           <div style="font-size:35px;">
+             <ion-icon name="chevron-back-outline"></ion-icon>
+           </div>
+           <div style="margin-left:10px; margin-top:5px; font-size: 20px;">
+             back
+           </div>
+         </div>
+         <br>
+  
+  <div class="t7-pix-title">
+    Pagamento via PIX
+  </div>
+  
+  <div class="t7-pix-subtitle">
+    Escaneie o QR Code abaixo usando o aplicativo do seu banco.
+  </div>
+  
+  <div class="t7-pix-qr">
+    <img src="./img/qrcode.png" alt="QR Code para pagamento via PIX">
+  </div>
+  
+  <div class="t7-pix-value">
+    R$ 5,50
+  </div>
+  
+  <div class="t7-pix-period">
+    Assinatura T7 Premium · Mensal
+  </div>
+  
+  <div class="t7-pix-divider"></div>
+  
+  <span class="t7-pix-label">
+    Ou copie a chave PIX
+  </span>
+  
+  <div class="t7-pix-key-area">
+    <div class="t7-pix-key" id="t7PixKey">
+      00020126580014br.gov.bcb.pix01360259b107-06d6-4ada-9319-0e6005494bc452040000530398654045.505802BR5923Alane Feitosa Castorino6009Sao Paulo62240520daqr374030339931185963045585
+    </div>
+    
+    <button class="t7-pix-copy" onclick="copiarChaveT7()">
+      Copiar chave
+    </button>
+  </div>
+  
+  <div class="t7-pix-instructions">
+    <div class="t7-pix-instructions-title">
+      Como realizar o pagamento
+    </div>
+    
+    <p>1. Abra o aplicativo do seu banco.</p>
+    <p>2. Escolha a opção de pagamento via PIX.</p>
+    <p>3. Escaneie o QR Code ou cole a chave PIX.</p>
+    <p>4. Confira o valor de R$ 5,50 antes de confirmar.</p>
+    <p>5. Finalize o pagamento e guarde o comprovante.</p>
+  </div>
+  
+  <div class="t7-pix-warning">
+    Após o pagamento, a confirmação da assinatura poderá
+    depender da verificação do recebimento.
+  </div>
+  
+  <div class="t7-pix-footer">
+    T7 © 2026 — Todos os direitos reservados.
+  </div>
+  
 </div>
 
-<style>
-.loading {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background:;
-  height:100vh;
-  position:fixed;
-  top:0;
-  left:0;
-  right:0;
-  z-index:9999999;
-  gap: 7px;
-}
+<script>
+  function copiarChaveT7() {
+    //const chave = document .getElementById("t7PixKey").textContent.trim();
+    
+    const botao = document.querySelector(".t7-pix-copy");
+    
+    const chave = "00020126580014br.gov.bcb.pix01360259b107-06d6-4ada-9319-0e6005494bc452040000530398654045.505802BR5923Alane Feitosa Castorino6009Sao Paulo62240520daqr374030339931185963045585";
 
-.carre{
-}
-
-
-.loading span {
-  width: 10px;
-  height: 10px;
-  background: #fff;
-  border-radius: 50%;
-  animation: pular 1.2s infinite ease-in-out;
-}
-
-.loading span:nth-child(1) {
-  animation-delay: 0s;
-}
-
-.loading span:nth-child(2) {
-  animation-delay: 0.15s;
-}
-
-.loading span:nth-child(3) {
-  animation-delay: 0.3s;
-}
-
-@keyframes pular {
-  0%, 60%, 100% {
-    transform: translateY(0);
-    opacity: 0.5;
+    
+    navigator.clipboard.writeText(chave).then(() => {
+      botao.textContent = "Copiado!";
+      
+      setTimeout(() => {
+        botao.textContent = "Copiar chave";
+      }, 2000);
+      
+    }).catch(() => {
+      alert("Não foi possível copiar a chave PIX.");
+    });
   }
-
-  30% {
-    transform: translateY(-10px);
-    opacity: 1;
-  }
-}
-</style>
-  </div>
-   <div class="mudar" style="display:;">
-      <br>
-      <br>
-        <label for="faiva">
-      <img src="" class="oud" onclick="" height="120" width="120"/>
-      </label>
-      <input type="file" id="faiva" accept="image/*,.gif" hidden/>
-      <br>
-      <input class="eraeu" type="text" id="inputNome"
-        inputmode="text"
-  enterkeyhint="send"
-      maxlength="20"/>
-      <br>
-      <p class="id" style="font-size:13px; opacity: 0.6;">id: ...</p>
-    </div>
-
+</script>
+</div>
 
      <div class="plan">
         <div class="mdekd">
@@ -2134,20 +4761,193 @@ carregarUsuarioGitHub();
       <p style="font-size:17px;">Payment</p>
       <p style="font-size:13px; color:#00ED4C;">100% secure payment</p>
       </div>
-      <div class="mzmedd" onclick="fg()">
-     <h2 style="font-size:40px; margin-top:-10px; margin-right:10px;">x</h2>
+      <div class="mzmedd" style="margin-right: 20px;"  onclick="fg()">
+     <ion-icon style="font-size: 40px;" name="close-circle-outline"></ion-icon>
      </div>
     </div>
+    
+<div class="t7-effect">
+  <div class="t7-stars"></div>
+
+  <svg class="t7-main-star" viewBox="0 0 300 280">
+    <defs>
+      <linearGradient id="t7Gradient" x1="0" y1="1" x2="1" y2="0">
+        <stop offset="0%" stop-color="#7765ff"/>
+        <stop offset="50%" stop-color="#bd5aff"/>
+        <stop offset="100%" stop-color="#f078ed"/>
+      </linearGradient>
+    </defs>
+
+    <path fill="url(#t7Gradient)"
+      d="M150 5 C160 5 166 19 172 32
+      L202 91 L270 101
+      C291 104 295 119 279 135
+      L230 184 L241 251
+      C245 274 232 282 212 270
+      L150 237 L88 270
+      C68 282 55 274 59 251
+      L70 184 L21 135
+      C5 119 9 104 30 101
+      L98 91 L128 32
+      C134 19 140 5 150 5Z"/>
+  </svg>
+</div>
+
+<style>
+.t7-effect {
+  width: 100%;
+  height: 300px;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 14px;
+  isolation: isolate;
+}
+
+.t7-stars {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.t7-sparkle {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: var(--size);
+  height: var(--size);
+  background: var(--color);
+  clip-path: polygon(
+    50% 0%, 58% 40%, 100% 50%, 58% 60%,
+    50% 100%, 42% 60%, 0% 50%, 42% 40%
+  );
+  opacity: 0;
+  animation: t7Burst var(--duration) ease-out infinite;
+  animation-delay: var(--delay);
+  filter: drop-shadow(0 0 8px var(--color));
+}
+
+@keyframes t7Burst {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(.2) rotate(0deg);
+  }
+
+  12%, 65% {
+    opacity: var(--opacity);
+  }
+
+  100% {
+    opacity: 0;
+    transform:
+      translate(-50%, -50%)
+      translate(var(--tx), var(--ty))
+      scale(.65)
+      rotate(180deg);
+  }
+}
+
+.t7-main-star {
+  position: relative;
+  z-index: 2;
+  width: 145px;
+  max-width: 75%;
+  overflow: visible;
+  filter: drop-shadow(0 0 16px #b34cff66);
+  animation: t7Float 3s ease-in-out infinite;
+  transform: scale(var(--star-scale, 1));
+  transform-origin: center;
+  will-change: transform;
+}
+
+@keyframes t7Float {
+  0%, 100% {
+    translate: 0 5px;
+    rotate: -2deg;
+  }
+
+  50% {
+    translate: 0 -9px;
+    rotate: 2deg;
+  }
+}
+</style>
+
+<script>
+
+(() => {
+  const effect = document.querySelector(".t7-effect");
+  const area = effect?.querySelector(".t7-stars");
+
+  if (!effect || !area) return;
+
+  const cores = [
+    "#a75aff",
+    "#8055ff",
+    "#d45aff",
+    "#7959d9",
+    "#bd69ff",
+    "#e58aff",
+    "#9966ff"
+  ];
+
+  // Estrelinhas maiores distribuídas ao redor da estrela
+  for (let i = 0; i < 300; i++) {
+    const star = document.createElement("span");
+    star.className = "t7-sparkle";
+
+    const lado = Math.random() < 0.5 ? -1 : 1;
+    const distancia = 150 + Math.random() * 500;
+    const altura = (Math.random() - 0.5) * 340;
+
+    star.style.setProperty("--tx", distancia * lado + "px");
+    star.style.setProperty("--ty", altura + "px");
+    star.style.setProperty("--size", 10 + Math.random() * 20 + "px");
+
+    star.style.setProperty(
+      "--color",
+      cores[Math.floor(Math.random() * cores.length)]
+    );
+
+    star.style.setProperty("--duration", 2.5 + Math.random() * 3.5 + "s");
+    star.style.setProperty("--delay", Math.random() * 6 + "s");
+    star.style.setProperty("--opacity", 0.55 + Math.random() * 0.45);
+
+    area.appendChild(star);
+  }
+})();
+</script>
+
+<div class="saco">
+  <h2 style="font-weight: 800; font-size: 25px;">T7 Premium</h2>
+  <p style="margin-top: 8px; font-size:14px;">Enjoy an exclusive experience with T7 Premium: unlock special features, exclusive benefits, and more possibilities.</p>
+</div>
+<br>
 <br>
 <style>
+.saco{
+  text-align: center;
+  margin-top: -70px;
+}
+.mdekd{
+position:sticky;
+top:5px;
+left: 5px;
+right: 5px;
+height: 45px;
+display:flex;
+justify-content: space-between;
+z-index: 9999999;
+}
   .bords{
     padding:10px;
     border-radius: 10px;
-    transform: translateY(-980px);
    transition: 0.5s;
    width: 100%;
    animation: --sa 0.5s ease-out;
-    display: none;
   }
   
   .bords.ativo{
@@ -2166,9 +4966,7 @@ carregarUsuarioGitHub();
   }
   
   .solana{
-    padding:10px;
     width: 100%;
-    border-radius: 10px;
     animation: --sa 0.5s ease-out;
     transition:0.5s;
     display: none;
@@ -2197,41 +4995,328 @@ carregarUsuarioGitHub();
  }
   
   .gsjwbdb{
-    padding: 10px;
-    border:1px solid #232323;
     border-radius: 10px;
     width: 90%;
-    justify-content: center;
     text-align: center;
     margin: 0 auto 10px;
-    overflow: hidden;
   }
 </style>
 <div class="gsjwbdb">
 <div class="bords">
-         <h2>Version Pro</h2>
-         <p>Amount to pay $ 5,50</p>
-         <br>
-         <br>
-         <img src="./img/IMG_0999.png" width="250" style="border-radius:10px;"/><br>
-         <br>
-     <button class="btnC" id="mensagem" onclick="copiarTexto();">Copy code</button>
-     <br>
-     </div>
-     <div class="solana">
-       <script>
-               </script>
-             <h2>Version Pro</h2>
-         <p>Pay with SOL</p>
-         <br>
-         <br>
-         <img src="./IMG_7320.jpeg" width="250" style="border-radius:10px;"/><br>
-         <br>
-       <button class="btnC" id="mensagemSol" onclick="copiarTextoSol();">Copy address</button>
-<br>
-     </div>
-     <p style="text-decoration:;" class="gish" onclick="solo()">Pay with PIX</p>
+  
+<style>
+.t7-plano-br {
+  width: 100%;
+  max-width: 420px;
+  margin: auto;
+  padding: 25px;
+  background: #151515;
+  border: 1px solid #292929;
+  border-radius: 20px;
+  color: #fff;
+  font-family: Arial, sans-serif;
+  box-sizing: border-box;
+}
 
+.t7-plano-br * {
+  box-sizing: border-box;
+}
+
+.t7-plano-br .cabecalho {
+  font-size: 12px;
+  color: #999;
+  letter-spacing: 2px;
+  text-align: center;
+}
+
+.t7-plano-br .preco {
+  text-align: center;
+  margin: 25px 0;
+}
+
+.t7-plano-br .preco strong {
+  display: block;
+  font-size: 46px;
+}
+
+.t7-plano-br .preco span {
+  color: #888;
+  font-size: 13px;
+}
+
+.t7-plano-br .divisor {
+  height: 1px;
+  background: #303030;
+  margin: 22px 0;
+}
+
+.t7-plano-br .informacao {
+  margin: 17px 0;
+  font-size: 13px;
+  color: #eee;
+}
+
+.t7-plano-br .informacao small {
+  display: block;
+  color: #888;
+  font-size: 11px;
+  margin-bottom: 4px;
+}
+
+.descricao {
+  background: #202020;
+  border-radius: 12px;
+  padding: 15px;
+  color: #aaa;
+  font-size: 12px;
+  line-height: 1.6;
+  margin-top: 20px;
+}
+
+ .botao-comprar {
+  display: block;
+  width: 70%;
+  margin-top: 20px;
+  padding: 15px;
+  border: none;
+  border-radius: 12px;
+  background: #fff;
+  color: #111;
+  font-size: 14px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: .2s;
+}
+
+ .botao-comprar:active {
+  transform: scale(.97);
+  opacity: .8;
+}
+
+ .rodape {
+  text-align: center;
+  font-size: 11px;
+  color: #777;
+  margin-top: 20px;
+}
+</style>
+
+<div class="t7-plano-br">
+
+  <div class="cabecalho">
+    ASSINATURA T7
+  </div>
+
+  <div class="preco">
+    <strong>R$ 5,50</strong>
+    <span>BRL / mês</span>
+  </div>
+
+  <div class="divisor"></div>
+
+  <div class="informacao">
+    <small>Valor da assinatura</small>
+    R$ 5,50
+  </div>
+
+  <div class="informacao">
+    <small>Período de cobrança</small>
+    Mensal
+  </div>
+
+  <div class="informacao">
+    <small>Moeda</small>
+    Real brasileiro (BRL)
+  </div>
+
+  <div class="informacao">
+    <small>Plano</small>
+    T7 Premium
+  </div>
+
+  <div class="divisor"></div>
+
+
+</div>
+     </div>
+       <div class="descricao">
+    Sua assinatura T7 Premium custa R$ 5,50 por mês.
+
+    O pagamento deve ser realizado em reais (BRL).
+    Siga as instruções de pagamento para concluir
+    sua assinatura.
+  </div>
+    <center>
+       <button class="botao-comprar"
+    onclick="pix()">
+    Comprar agora
+  </button>
+  
+  </center>
+
+  <div class="rodape">
+    T7 © 2026 — Todos os direitos reservados.
+  </div>
+
+     <br>
+     <br>
+     <div class="solana">
+
+<style>
+.t7-plan-card {
+  width: 100%;
+  max-width: 420px;
+  margin: auto;
+  padding: 25px;
+  background: #151515;
+  border: 1px solid #292929;
+  border-radius: 20px;
+  color: #fff;
+  font-family: Arial, sans-serif;
+  box-sizing: border-box;
+}
+
+.t7-plan-card * {
+  box-sizing: border-box;
+}
+
+.t7-plan-header {
+  font-size: 12px;
+  color: #999;
+  letter-spacing: 2px;
+  text-align: center;
+}
+
+.t7-plan-price {
+  text-align: center;
+  margin: 25px 0;
+}
+
+.t7-plan-price strong {
+  display: block;
+  font-size: 46px;
+}
+
+.t7-plan-price span {
+  color: #888;
+  font-size: 13px;
+}
+
+.t7-plan-divider {
+  height: 1px;
+  background: #303030;
+  margin: 22px 0;
+}
+
+.t7-plan-info {
+  margin: 17px 0;
+  font-size: 13px;
+  color: #eee;
+}
+
+.t7-plan-info small {
+  display: block;
+  color: #888;
+  font-size: 11px;
+  margin-bottom: 4px;
+}
+
+.t7-plan-description {
+  background: #202020;
+  border-radius: 12px;
+  padding: 15px;
+  color: #aaa;
+  font-size: 12px;
+  line-height: 1.6;
+  margin-top: 20px;
+}
+
+.t7-buy-button {
+  display: block;
+  width: 70%;
+  margin-top: 20px;
+  padding: 15px;
+  border: none;
+  border-radius: 12px;
+  background: #fff;
+  color: #111;
+  font-size: 14px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: .2s;
+}
+
+.t7-buy-button:active {
+  transform: scale(.97);
+  opacity: .8;
+}
+
+.t7-plan-status {
+  text-align: center;
+  font-size: 11px;
+  color: #777;
+  margin-top: 20px;
+}
+</style>
+
+<div class="t7-plan-card">
+
+  <div class="t7-plan-header">
+    T7 MEMBERSHIP
+  </div>
+
+  <div class="t7-plan-price">
+    <strong>$5.00</strong>
+    <span>USD / month</span>
+  </div>
+
+  <div class="t7-plan-divider"></div>
+
+  <div class="t7-plan-info">
+    <small>Subscription price</small>
+    $5.00 USD
+  </div>
+
+  <div class="t7-plan-info">
+    <small>Billing period</small>
+    Every month
+  </div>
+
+  <div class="t7-plan-info">
+    <small>Currency</small>
+    United States Dollar (USD)
+  </div>
+
+  <div class="t7-plan-info">
+    <small>Membership</small>
+    T7 Premium
+  </div>
+
+  <div class="t7-plan-divider"></div>
+
+
+</div>
+  <div class="t7-plan-description">
+    Your T7 Premium membership costs $5.00 per month.
+    Payment must be completed in USD.
+
+    Please follow the payment instructions and submit
+    your transfer receipt for verification.
+  </div>
+<center>
+  <button class="t7-buy-button" onclick="valet()">
+    Buy Now
+  </button>
+  </center>
+
+
+  <div class="t7-plan-status">
+    T7 © 2026 — All rights reserved.
+  </div>
+
+     </div>
+     <br>
+     <br>
      </div>
      <script>
        function solo(){
@@ -2269,7 +5354,9 @@ carregarUsuarioGitHub();
        <p style="color:#f7f7f7;">I've already made the payment.</p>
      </div>
      <br>
-   <p style="font-size:11px; opacity:0.6; border: 1px solid #232323; padding: 10px; border-radius:5px;">Click here to talk to Serafim about your payment that has already been made.</p>
+     <br>
+     <br>
+     <br>
      </center>
      <script>
        document.querySelector(".wap").addEventListener("click", () => {
@@ -2303,6 +5390,7 @@ function copiarTexto() {
 
 }
 
+
 function copiarTextoSol() {
 
     const texto = "3muKiCE5ycgm9aN9c5pXEzY4hC8UxUNEwvVhaAd74Sgt";
@@ -2322,7 +5410,6 @@ function copiarTextoSol() {
 
 </script>
      <br>
-     <p>Use our pro version of sever T, have fun with the tools of this version.</p>
      <script>
        function serT(){
          const btnC = document.querySelector(".btnC")
@@ -2358,7 +5445,10 @@ function copiarTextoSol() {
       <p style="font-size:17px;">Sharing screen / creator</p>
       <p style="font-size:13px;">Configuration and creator</p>
       </div>
-     <h2 onclick="bonequinha()" style="font-size:40px; margin-top:-10px; margin-right:10px;">x</h2>
+     <h2 onclick="bonequinha()" style="font-size:40px; margin-top:; margin-right:10px;">
+       <ion-icon style="font-size: 40px;" name="close-circle-outline"></ion-icon>
+     </h2>
+    
      <script>
        function bonequinha(){
         // document.getElementById("audio2").play();
@@ -2403,11 +5493,10 @@ function copiarTextoSol() {
       }
     </style>
     <div class="tre">
-      <img src="./toq/IMG_7296.jpeg" alt="" width="60"/>
+      <img src="./bot/124c1d40-ddd9-36fb-0ea4-a9b133901a35.jpeg" alt="" width="60"/>
      <div class="kzkekd">
-       <p style="color:#fff;">dRëqxy</p>
+       <p style="color:#fff;">Section 01</p>
        <p style="font-size:13px;">Copyright 2014 - 2026<br>
-       wa.me/dreqxy
        
        </p>
      </div> 
@@ -2478,7 +5567,7 @@ function alternarToggle(icone) {
      <br>
      <br>
   </div>
-  <div class="licenseee" style="font-size:14px;">
+  <div class="licenseee" style="font-size:14px; z-index:99999999;">
     <div class="bakxkdn" style="display: flex; position: fixed; top: 0;
     left: 0; right: 0; background: #000; height: 55px; z-index: 9999;
     font-size: 35px;" 
@@ -2599,482 +5688,6 @@ By accessing or using this website, you agree to these terms.
 <br>
 
   </div>
-  <div class="sale">
-    <style>
-    .licenseee{
-            height: 100vh;
-      background: #000;
-      overflow: auto;
-      position: fixed;
-      left:0;
-      top: 0;
-      right: 0;
-      z-index: 99999;
-      padding: 10px;
-      display: none;
-    }
-    .sale{
-      height: 100vh;
-      background: #000;
-      position: fixed;
-      left:0;
-      top: 0;
-      right: 0;
-      z-index: 99999;
-    }
-.nyan {
-  position: relative;
-  width: 120px;
-  min-width: 120px;
-  height: 90px;
-  background: transparent;
-  overflow: hidden;
-  display: flex;
-  align-items: center;
-  isolation: isolate;
-}
-
-.rainbow {
-  position: absolute;
-  left: -5px;
-  top: 50%;
-  width: 120px;
-  height: 60px;
-  transform: translateY(-50%);
-  overflow: hidden;
-  animation: flagShake .5s ease-in-out infinite;
-
-  -webkit-mask-image: linear-gradient(
-    to right, transparent, black 15%, black 75%, transparent
-  );
-  mask-image: linear-gradient(
-    to right, transparent, black 15%, black 75%, transparent
-  );
-}
-
-.rainbow span {
-  position: absolute;
-  left: 0;
-  width: 200%;
-  height: 10px;
-  animation: flagStripe .5s steps(5) infinite;
-}
-
-.rainbow span:nth-child(1) {
-  top: 0;
-  background: #ff0000;
-}
-.rainbow span:nth-child(2) {
-  top: 10px;
-  background: #ff9900;
-}
-.rainbow span:nth-child(3) {
-  top: 20px;
-  background: #ffff00;
-}
-.rainbow span:nth-child(4) {
-  top: 30px;
-  background: #33dd00;
-}
-.rainbow span:nth-child(5) {
-  top: 40px;
-  background: #0099ff;
-}
-.rainbow span:nth-child(6) {
-  top: 50px;
-  background: #6633ff;
-}
-
-@keyframes flagShake {
-  0%, 100% {
-    transform: translateY(-50%) skewY(0deg) scaleY(1);
-  }
-  25% {
-    transform: translateY(-48%) skewY(6deg) scaleY(.8);
-  }
-  50% {
-    transform: translateY(-53%) skewY(-8deg) scaleY(1.2);
-  }
-  75% {
-    transform: translateY(-48%) skewY(5deg) scaleY(.9);
-  }
-}
-
-@keyframes flagStripe {
-  0% { transform: translateX(0); }
-  100% { transform: translateX(-50px); }
-}
-
-.cat {
-  position: absolute;
-  right: 0;
-  width: 110px !important;
-  height: auto !important;
-  max-width: none;
-  z-index: 2;
-  image-rendering: pixelated;
-  animation: catFloat .35s steps(2) infinite;
-}
-
-@keyframes catFloat {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-2px); }
-}
-
-
-.imagemsnxnne{
-margin-top:10px;
-  overflow-y: scroll;
-  height:100vh;
-}
-
-.msmeuyu{
-  position: absolute;
-  margin-top:-20px;
-background-image:url('./toq/cinza.png');
- /* background:linear-gradient(#000, transparent);*/
-background-size:contain;
-  height:80px;
-  width:100%;
-  z-index:999999;
-}
-
-.fancinhaf{
-  position:fixed;
-  bottom:0;
-  left:0;
-  right:0;
-  background-image:url('./toq/cinza-bottom.png');
-  background-size:contain;
-  height:120px;
-  z-index:999999;
-}
-
-.damcinhaf {
-  position: fixed;
-  left: 0;
-  bottom: 0;
-  width: 100%;
-  height: 120px;
-  overflow: hidden;
-  z-index: 999999;
-  display: flex;
-}
-
-.damcinha-faixaf {
-  flex: 0 0 100%;
-  height: 100%;
-  
-  background-image: url('./toq/cinza-bottom.png');
-  background-repeat: repeat-x;
-  background-position: left top;
-  background-size: auto 120px;
-  
-  animation: damcinhaMove 15s linear infinite;
-}
-
-</style>
-    <div style="display: flex; position: fixed; left: 0; right: 0; top: 0;
-    justify-content: space-between; background:#4E386A;
-    border-bottom: ;">
-            <div style="font-size: 35px; margin-top:-2px; margin-left:15px;" onclick="meufan()">
-      <
-    </div>
-    <div>
-
-        <!--h2 style="font-size: 16px;">Nyan cat store</h2-->
-      </div>
-      <div style="display: flex; margin-top: 10px;">
-        <p></p>
-        <p style="margin-left: 10px; opacity:; color:#fff; margin-right:15px;" class="salegrana" id="mostraDinheiro">$ 0,00</p>
-      </div>
-    </div>
-    <br>
-    <div style="text-align: center;">
-    </div>
-<div style="display:flex; background:#4E386A;
-justify-content:space-around; margin:0; padding:10px; height:160px; overflow:hidden;
-align-items:center; gap:10px;">
-  
-  <div class="nyan">
-    <div class="rainbow">
-      <span></span>
-      <span></span>
-      <span></span>
-      <span></span>
-      <span></span>
-      <span></span>
-    </div>
-    
-    <img src="./img/IMG_0927.gif" class="cat" id="imagemTopo">
-  </div>
-  
-  <div style="text-align:left;">
-    <span style="opacity:0.6;" id="btnPreco" class="btnPreco">Value: $ 00,00</span>
-    <br>
-    <img class="def" src="./cmc/3be3b176-c533-e3f6-571a-4f1477546316.png" id="derbut" height="" width="150"/>
-    <!--button class="def" id="derbut" type="button" style="background:#fff;
-color:#000; width: 150px;">Select</button-->
-    <p id="mensagemP" style="display:none;">...</p>
-  </div>
-  
-</div> 
-    <div class="nzjeyxeudn" style="background:#443B58">
-   <div style="margin-left:20px;">
-     <p style="">Characters:</p> 
-     <p style="font-size: 11px;opacity: 0.6; ">20 nyan characters to play</p>
-   </div>
-   <div class="imagemsnxnne">
-       <div class="damcinhaf">
-  <div class="damcinha-faixaf"></div>
-  <div class="damcinha-faixaf"></div>
-</div>
-     <div class="msmeuyu">     </div>
-     <div class="miniaturas" style="">
-  <div class="MwkenQQ">
-    <img src="./sale/IMG_7326.gif" 
-         data-texto="compre esse personagem para usar"
-         data-tipo="preco"
-         data-preco="$ 20.000,00"
-         onclick="trocarConteudo(this)">
-         <br>
-        <span style="font-size:12px; opacity:0.6;">Player ( 01 ) <br>Value: $ 20.000,00</span>
-         <p id="Fejdnd" style="font-size:10px; z-index: 9999; margin-top:;"></p>
-         <br>
-         <br>
-         <br>
-  </div>
-    <div class="MwkenQQ">
-    <img src="./sale/IMG_7325.gif" 
-         data-texto="selecione para ser mostrado em alguns lugares"
-         data-tipo="preco"
-         data-preco="$ 20.000,00"
-         onclick="trocarConteudo(this)">
-            <br>
-        <span style="font-size:12px; opacity:0.6;">Player ( 02 ) <br>Value: $ 20.000,00</span>
-         <p id="Fejdnd" style="font-size:10px; z-index: 9999; margin-top:;"></p>
-
-  </div>
-      <div class="MwkenQQ">
-    <img src="./img/IMG_0939.gif" 
-         data-texto="selecione para ser mostrado em alguns lugares"
-         data-tipo="preco"
-  data-preco="$ 20.000,00"
-         onclick="trocarConteudo(this)">
-             <br>
-        <span style="font-size:12px; opacity:0.6;">Player ( 03 ) <br>Value: $ 20.000,00</span>
-         <p id="Fejdnd" style="font-size:10px; z-index: 9999; margin-top:;"></p>
-
-  </div>
-        <div class="MwkenQQ">
-    <img src="./sale/IMG_7329.gif" 
-         data-texto="selecione para ser mostrado em alguns lugares"
-         data-tipo="preco"
-         data-preco="$ 20.000,00"
-         onclick="trocarConteudo(this)">
-              <br>
-        <span style="font-size:12px; opacity:0.6;">Player ( 04 ) <br>Value: $ 20.000,00</span>
-         <p id="Fejdnd" style="font-size:10px; z-index: 9999; margin-top:;"></p>
-
-  </div>
-        <div class="MwkenQQ">
-    <img src="./sale/IMG_7331.gif" 
-         data-texto="selecione para ser mostrado em alguns lugares"
-         data-tipo="preco"
-data-preco="$ 40.000,00"
-         onclick="trocarConteudo(this)">
-             <br>
-        <span style="font-size:12px; opacity:0.6;">Player ( 05 ) <br>Value: $ 40.000,00</span>
-         <p id="Fejdnd" style="font-size:10px; z-index: 9999; margin-top:;"></p>
-</div>
-      <div class="MwkenQQ">
-    <img src="./sale/IMG_7330.gif" 
-         data-texto="selecione para ser mostrado em alguns lugares"
-         data-tipo="preco"
-data-preco="$ 40.000,00"
-         onclick="trocarConteudo(this)">
-      <br>
-        <span style="font-size:12px; opacity:0.6;">Player ( 06 ) <br>Value: $ 40.000,00</span>
-         <p id="Fejdnd" style="font-size:10px; z-index: 9999; margin-top:;"></p>
-
-  </div>
-        <div class="MwkenQQ">
-    <img src="./sale/IMG_7332.gif" 
-         data-texto="selecione para ser mostrado em alguns lugares"
-         data-tipo="preco"
-data-preco="$ 40.000,00"
-         onclick="trocarConteudo(this)">
-         <br>
-        <span style="font-size:12px; opacity:0.6;">Player ( 07 ) <br>Value: $ 40.000,00</span>
-         <p id="Fejdnd" style="font-size:10px; z-index: 9999; margin-top:;"></p>
-
-  </div>
-
-      <div class="MwkenQQ">
-    <img src="./sale/IMG_7424.gif" 
-         data-texto="selecione para ser mostrado em alguns lugares"
-         data-tipo="preco"
-data-preco="$ 40.000,00"
-         onclick="trocarConteudo(this)">
-         <br>
-        <span style="font-size:12px; opacity:0.6;">Player ( 08 ) <br>Value: $ 40.000,00</span>
-         <p id="Fejdnd" style="font-size:10px; z-index: 9999; margin-top:;"></p>
-
-  </div>
-      <div class="MwkenQQ">
-    <img src="./sale/IMG_7333.gif" 
-         data-texto="selecione para ser mostrado em alguns lugares"
-         data-tipo="preco"
-         data-preco="$ 55.000,00"
-         onclick="trocarConteudo(this)">
-        <br>
-        <span style="font-size:12px; opacity:0.6;">Player ( 09 ) <br>Value: $ 55.000,00</span>
-         <p id="Fejdnd" style="font-size:10px; z-index: 9999; margin-top:;"></p>
-
-  </div>
-      <div class="MwkenQQ">
-    <img src="./sale/IMG_7337.gif" 
-         data-texto="selecione para ser mostrado em alguns lugares"
-         data-tipo="preco"
-data-preco="$ 55.000,00"
-         onclick="trocarConteudo(this)">
-         <br>
-        <span style="font-size:12px; opacity:0.6;">Player ( 10 ) <br>Value: $ 55.000,00</span>
-         <p id="Fejdnd" style="font-size:10px; z-index: 9999; margin-top:;"></p>
-
-  </div>
-     <div class="MwkenQQ">
-    <img src="./sale/IMG_7405.gif" 
-         data-texto="selecione para ser mostrado em alguns lugares"
-         data-tipo="preco"
-       data-preco="$ 55.000,00"
-         onclick="trocarConteudo(this)">
-          <br>
-        <span style="font-size:12px; opacity:0.6;">Player ( 11 ) <br>Value: $ 55.000,00</span>
-         <p id="Fejdnd" style="font-size:10px; z-index: 9999; margin-top:;"></p>
-
-  </div>
-   <div class="MwkenQQ">
-    <img src="./sale/IMG_7342.gif" 
-         data-texto="selecione para ser mostrado em alguns lugares"
-         data-tipo="preco"
-data-preco="$ 55.000,00"
-         onclick="trocarConteudo(this)">
-           <br>
-        <span style="font-size:12px; opacity:0.6;">Player ( 12 ) <br>Value: $ 55.000,00</span>
-         <p id="Fejdnd" style="font-size:10px; z-index: 9999; margin-top:;"></p>
-
-  </div>
-   <div class="MwkenQQ">
-    <img src="./sale/IMG_7340.gif" 
-         data-texto="selecione para ser mostrado em alguns lugares"
-         data-tipo="preco"
-         data-preco="$ 55.500,00"
-         onclick="trocarConteudo(this)">
-          <br>
-        <span style="font-size:12px; opacity:0.6;">Player ( 13 ) <br>Value: $ 55.500,00</span>
-         <p id="Fejdnd" style="font-size:10px; z-index: 9999; margin-top:;"></p>
-  </div>
-   <div class="MwkenQQ">
-    <img src="./sale/IMG_7341.gif" 
-         data-texto="selecione para ser mostrado em alguns lugares"
-         data-tipo="preco"
-         data-preco="$ 55.500,00"
-         onclick="trocarConteudo(this)">
-            <br>
-        <span style="font-size:12px; opacity:0.6;">Player ( 14 ) <br>Value: $ 55.500,00</span>
-         <p id="Fejdnd" style="font-size:10px; z-index: 9999; margin-top:;"></p>
-
-  </div>
-   <div class="MwkenQQ">
-    <img src="./sale/IMG_7339.gif" 
-         data-texto="selecione para ser mostrado em alguns lugares"
-         data-tipo="preco"
-         data-preco="$ 55.500,00"
-         onclick="trocarConteudo(this)">
-           <br>
-        <span style="font-size:12px; opacity:0.6;">Player ( 15 ) <br>Value: $ 55.500,00</span>
-         <p id="Fejdnd" style="font-size:10px; z-index: 9999; margin-top:;"></p>
-
-  </div>
-     <div class="MwkenQQ">
-    <img src="./sale/IMG_7335.gif" 
-         data-texto="selecione para ser mostrado em alguns lugares"
-         data-tipo="preco"
-         data-preco="$ 55.500,00"
-         onclick="trocarConteudo(this)">
-           <br>
-        <span style="font-size:12px; opacity:0.6;">Player ( 16 ) <br>Value: $ 55.500,00</span>
-         <p id="Fejdnd" style="font-size:10px; z-index: 9999; margin-top:;"></p>
-
-  </div>
-  
-     <div class="MwkenQQ">
-    <img src="./img/IMG_0936.gif" 
-         data-texto="selecione para ser mostrado em alguns lugares"
-         data-tipo="preco"
-         data-preco="$ 100.000,00"
-         onclick="trocarConteudo(this)">
-            <br>
-        <span style="font-size:12px; opacity:0.6;">Player ( 17 ) <br>Value: $ 100.000,00</span>
-         <p id="Fejdnd" style="font-size:10px; z-index: 9999; margin-top:;"></p>
-
-  </div>
-     <div class="MwkenQQ">
-    <img src="./sale/cat.gif" 
-    width="120"
-         data-texto="selecione para ser mostrado em alguns lugares"
-         data-tipo="preco"
-         data-preco="$ 100.000,00"
-         onclick="trocarConteudo(this)">
-             <br>
-        <span style="font-size:12px; opacity:0.6;">Player ( 18 ) <br>Value: $ 100.000,00</span>
-         <p id="Fejdnd" style="font-size:10px; z-index: 9999; margin-top:;"></p>
-
-  </div>
-     <div class="MwkenQQ">
-    <img src="./img/IMG_0938.gif" 
-         data-texto="selecione para ser mostrado em alguns lugares"
-         data-tipo="preco"
-         data-preco="$ 100.000,00"
-         onclick="trocarConteudo(this)">
-            <br>
-        <span style="font-size:12px; opacity:0.6;">Player ( 19 ) <br>Value: $ 100.000,00</span>
-         <p id="Fejdnd" style="font-size:10px; z-index: 9999; margin-top:;"></p>
-
-  </div>
-     <div class="MwkenQQ">
-    <img src="./sale/IMG_7327.gif" 
-         data-texto="selecione para ser mostrado em alguns lugares"
-         data-tipo="preco"
-         data-preco="$ 100.500,00"
-         onclick="trocarConteudo(this)">
-         <br>
-        <span style="font-size:12px; opacity:0.6;">Player ( 20 ) <br>Value: $ 100.500,00</span>
-         <p id="Fejdnd" style="font-size:10px; z-index: 9999; margin-top:;"></p>
-  </div>
-
-
-<!--
-      <img class="mig s" src="./img/IMG_0938.gif" data-nome="file-4" data-width="40" onclick="cip(this)" width="50" alt="" /><br> 
-           <img class="mig d" src="./img/IMG_0939.gif" data-nome="file-5" data-width="40" onclick="cip(this)" width="50" alt="" /><br> 
-           <img class="mig a" src="./img/IMG_0935.gif" data-nome="file-1" data-width="40" onclick="cip(this)" width="50" alt="" /> <br>
-           <img class="mig i" src="./img/IMG_0936.gif" data-nome="file-3" data-width="40" width="50" alt="" onclick="cip(this)" /> <br>
-
-
--->
-
-</div>
-     <div class="msmeuyuo">     </div>
-   </div>
-    </div>
-    <script>
-    
-//let dinheiroAtual = Number(localStorage.getItem("dinheiroWhmer")) || 0;
-
-// ESSA FUNÇÃO É A QUE TIRA O BUG - ela atualiza tudo na hora
-</script>
-  </div>
 
   <div class="borjxjdnn">  </div>
   <div class="todos">
@@ -3107,25 +5720,27 @@ data-preco="$ 55.000,00"
     <div class="coisxmem" onclick="dizer()">
       <div style="display:flex;">
           <div class="zx">
-            <img src="./trs/IMG_7507.png" alt="" width="20" />
+            <box-icon style="fill:#7C5CFF;" type='solid' name='store-alt'></box-icon>
         </div>
         <div style="margin-left:10px;">
        <span>Sale</span>
         </div>
       </div>
       <div>
-        <p>></p>
+        <p><ion-icon name="chevron-forward-outline"></ion-icon></p>
       </div>
     </div>
     <script>
       function dizer(){
-        document.querySelector(".sale").style.display = "block"
+        document.querySelector(".sale").style.display = "block";
+        document.querySelector(".uaifi").style.display = "none";
+        document.querySelector(".painel").style.display = "none";
       }
     </script>
        <div class="coisxmem" onclick="ndjejfuu()">
          <div style="display:flex;">
              <div class="zx">
-               <img src="./trs/IMG_7508.png" alt="" width="20" />
+               <box-icon style="fill:#7C5CFF;" type='solid' name='message-alt-error'></box-icon>
            </div>
            <div style="margin-left:10px;">
              <span>License</span>
@@ -3133,7 +5748,7 @@ data-preco="$ 55.000,00"
            </div>
          </div>
          <div>
-           <p>></p>
+           <p><ion-icon name="chevron-forward-outline"></ion-icon></p>
          </div>
     </div>
     <script>
@@ -3144,52 +5759,84 @@ data-preco="$ 55.000,00"
    <div class="coisxmem" onclick="elxBmrl()">
      <div style="display:flex;">
               <div class="zx">
-                <img src="./trs/IMG_7509.png" alt="" width="20" />
+                <box-icon type='solid' style="fill: #7C5CFF;" name='bot' ></box-icon>
      </div>
      <div style="margin-left:10px;">
       <span>Updates</span>
      </div>
      </div>
      <div>
-       <p>></p>
+       <p><ion-icon name="chevron-forward-outline"></ion-icon></p>
      </div>
     </div>
           <script>
         function elxBmrl(){
-          document.querySelector(".atualizacoemsmen").style.display = "block"
+          document.querySelector(".atualizacoemsmen").style.display = "block";
+  document.querySelector(".painel").style.display = "none";
+  document.querySelector(".uaifi").style.display = "none";
+
         }
       </script>
 
        <div class="coisxmem">
          <div style="display:flex;">
            <div class="zx">
-             <img src="./trs/IMG_7506.png" alt="" width="23" />
+             <box-icon style="fill:#7C5CFF;" name='code-alt' ></box-icon>
            </div>
            <div style="margin-left:10px;">
             <span>Redeem code</span>
            </div>
          </div>
       <div>
-        <p>></p>
+        <p><ion-icon name="chevron-forward-outline"></ion-icon></p>
       </div>
     </div>
+        <div class="coisxmem" onclick="andorid()">
+         <div style="display:flex;">
+           <div class="zx">
+             <box-icon type='solid' style="fill:#7C5CFF;" name='star' ></box-icon>
+           </div>
+           <div style="margin-left:10px;">
+            <span>Plan</span>
+           </div>
+         </div>
+      <div>
+        <p><ion-icon name="chevron-forward-outline"></ion-icon></p>
+      </div>
+    </div>
+
    <div class="coisxmem" onclick="valet()">
      <div style="display:flex;">
        <div class="zx">
-         <img src="./trs/IMG_7505.png" alt="" width="20" />
+         <ion-icon style="fill:#7C5CFF;" name="sparkles"></ion-icon>
          <!--ion-icon name="sparkles"></ion-icon-->
        </div>
        <div style="margin-left:10px;">
-     <p>Payment</p>
+     <p>Payment USD</p>
        </div>
      </div>
       <div>
-       <p>></p>
+       <p><ion-icon name="chevron-forward-outline"></ion-icon></p>
       </div>
     </div>
+       <div class="coisxmem" onclick="pix()">
+     <div style="display:flex;">
+       <div class="zx">
+         <ion-icon style="fill:#7C5CFF;" name="sparkles"></ion-icon>
+         <!--ion-icon name="sparkles"></ion-icon-->
+       </div>
+       <div style="margin-left:10px;">
+     <p>Payment BRL</p>
+       </div>
+     </div>
+      <div>
+       <p><ion-icon name="chevron-forward-outline"></ion-icon></p>
+      </div>
+    </div>
+
 <br>
 <center>
-  <img src="./toq/IMG_7475.png" width="70"/><br>
+  <!--img src="./toq/IMG_7475.png".  width="70"/--><br>
  <span style="font-size:11px; margin-left:20px; opacity: 0.6;">Version: 1.00.1.0 <br>Copyright © 2026. All rights reserved.</span>
     <br>
       <p style="font-size:11px; display:; opacity: 0.6;" id="cidade">Obtaining data...</p>
@@ -3197,78 +5844,8 @@ data-preco="$ 55.000,00"
 </center>
 
   </div>
-  <div class="atualizacoemsmen" id="">
-    <style>
-    .tabzmendj{
-      border: 2px solid #232323;
-      border-radius:100px;
-      padding: 2px;
-    }
-    .nsnekjjj{
-      padding: 10px;
-      display: flex;
-      justify-content: space-between;
-    }
-      .atualizacoemsmen{
-        position: fixed;
-        top: 0;
-        left:0;
-        right: 0;
-        height: 100vh;
-        background: #000;
-        z-index: 9999999;
-        display:none;
-      }
-    </style>
-    <div class="star"></div>
-    <div style="text-align: center;">
-      <div class="kik" style="" >
-            <div class="nsnekjjj">
-      <div style="font-size: 35px;" onclick="elxmrl()">
-        <
-      </div>
-      <script>
-        function elxmrl(){
-          document.querySelector(".atualizacoemsmen").style.display = "none"
-        }
-      </script>
-      <div style="margin-right:20px; margin-top:5px; color: #3193e4;">
-        <h2>Updates</h2>
-      </div>
-    </div>
-         <!--div class="" id="estrelasF"> </div>
-         <img src="./IMG_7336.gif" width="60" class="shapa" id="shala" />-->
-           <br>
-      <br>
-      </div>
-      <br>
-      <div class="cRne" style="text-align: left; padding: 10px;">
-     <p>Section 01</p>
-     <p style="opacity: 0.6; color: #dff;">
-       "First version, soon we will bring the second version, where there will be more tools and fun."
-       <br>
-       <br>
-      update coming soon
-     </p> 
-     <br>
-     <br>
-     <br>
-     <br>
-     <p style="font-size: 13px;">Version: 1.00.1.0</p>
-      </div>
-    </div>
-    <div class="" style="position: fixed; display: flex; bottom: 10px;
-    justify-content: space-between;
-    left: 0; right: 0;
-    padding: 10px;">
-      <!--div class="right" onclick="left()">
-        <
-      </div>
-      <div class="right" onclick="right()">
-        >
-      </div-->
-    </div>
-  </div>
+
+  
   <script>
   const shapinha = document.querySelector(".shapa");
   
@@ -3308,6 +5885,7 @@ data-preco="$ 55.000,00"
     left: 0;
     right: 0;
     width: 100%;
+    z-index: 99999998;
 
   }
     #estrelasF{
@@ -3422,7 +6000,8 @@ setTimeout(() => {
 
   <div class="server">
     <br>
-    <div class="armas" style="display: flex; height: 59px; margin-left:20px; ">
+    <div class="armas" style="display: flex; height: 59px; margin-left:; ">
+<div style="display: flex; margin-left: 20px;">
 <div class="home" onclick="homer()" style="margin-top:10px;">
   <style type="text/css" media="all">
   .vagasz{
@@ -3436,8 +6015,16 @@ setTimeout(() => {
   }
   
   .armas{
+    position: fixed;
+    padding:5px;
+    top: 0;
+    left: 0;
+    right: 0; left:0;
+    background: #0A0A0A;
+    height:32px;
     display: flex;
     justify-content: space-between;
+    z-index: 99;
   }
   .vagasz{
     width:100%;
@@ -3462,7 +6049,7 @@ border: 1px solid #232323;
     right: 0;
     height: 100vh;
     display: none;
-    z-index: 1;
+    z-index: 999;
   }
   .kik img{
    
@@ -3567,7 +6154,7 @@ padding-bottom:120px;
       width: 250px;
       border-top-right-radius: 20px;
       height: 100vh;
-      z-index: 999;
+      z-index:99998;
     }
     
     .todos.ativo{
@@ -3581,11 +6168,11 @@ padding-bottom:120px;
   <div class="kli" style="margin-left:;"></div>
   <div class="kli" style="width: 30px;"></div>
 </div> 
-<div style="display:flex; margin-top:25px;">
-
+<div style="display:flex; margin-top:10px; margin-left: 10px;">
+  <h2 style="font-weight: 600; color: #7c5cff">SECTION T 7</h2>
 </div>
-
-         <div class="escuras" onclick="" style="text-align:; display: flex; margin-top: 20px;">
+</div>
+         <div class="escuras" onclick="" style="text-align:; display:none; margin-top: 20px;">
                     <p class="granah" style="margin-left:; margin-top:; font-size: 14px; opacity: 0.6;">$ 0,00</p>
       <p style="font-size: 14px; margin-top:; margin-left:10px;" id="onlineGame">0 Online</p>
 <p style="font-size:14px; margin-left: 10px; color: orange;">Score: 00000</p>
@@ -3604,126 +6191,228 @@ padding-bottom:120px;
    -->
    </div>
        </div>
-       <div align="right" style="margin-right:5px; right:0; margin-top:14px; position:fixed;">
-         <img class="qik" src="./img/IMG_0927.gif" data-nome="file-paf" width="60"/>
-       </div>
         <center>
           <div class="bordB">
           </div>
-          <div class="select">
-                    <style>
-             .a{
-               position:relative;
-               transition:0.1s;
-               left:-50px;
-             }
-             
-        
-             .i{
-          position: relative;
-          transition: 0.3s;
-          left: -60px;
-        }
-    
-     
-                  .s{
-          position: relative;
-          transition: 0.5s;
-          left: -50px;
-        }
-     
-                  .d{
-          position: relative;
-          transition: 0.6s;
-          left: -50px;
-        }
-        
    
-
-      .s.ativo{
-               transition:0.8s;
-               left:0;
-             }
-
-      .d.ativo{
-               transition:0.8s;
-               left:0;
-             }
-
-     
-     
-             .i.ativo{
-               transition:0.8s;
-               left:0;
-             }
-
-             
-             
-             .a.ativo{
-               transition:0.8s;
-               left:0;
-             }
-       
-  
-             
-             .bottom{
-               padding:10px;
-              width: 90%;
-              margin:0 auto 10px;
-               justify-content: space-between;
-             }
-             
-             .nasjdj{
-               text-align:left;
-             }
-             
-             .contros{
-               display:flex;
-               width:100%;
-              justify-content:center;
-             }
-             .bordB{
-               height: 100vh;
-               position: fixed;
-               top: 0;
-               right: 0;
-               left: 0;
-               background: #0000008F;
-               display: none;
-               z-index: 999;
-             }
-   
-           </style>
-          </div>
     </center>
-    <img src="./trs/IMG_7527.png" width="190" style="margin-top:;"/>
-    <div class="contros" style="display:flex; justify-content: center;">
+ <br>
+ <style>
+   
+   @font-face{
+     src:url("./SummerDays-9MM20.ttf");
+     font-family:summer;
+   }
+   .slider {
+  width:95%;
+  height:190px;
+  overflow: hidden;
+  margin:0 auto 10px;
+  position: relative;
+  margin: auto;
+  border-radius: 8px;
+  z-index: 1;
+}
+
+.slides {
+  display: flex;
+  scroll-snap-type: x mandatory;
+  gap: 20px;
+  animation: slider 16s linear infinite;
+}
+
+.slides img {
+  width:100%;
+  min-width: 100%;
+  flex: 0 0 100%;
+  height: auto;
+  scroll-snap-align: start;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+@keyframes slide {
+  0%   { transform: translateX(0); }
+  25%  { transform: translateX(calc(-100% - 20px)); }
+  50%  { transform: translateX(calc(-200% - 40px)); }
+  75%  { transform: translateX(calc(-300% - 60px)); }
+  100% { transform: translateX(0); }
+}
+
+@keyframes slider {
+
+  0%,
+  20% {
+    transform: translateX(0);
+  }
+  
+  25%,
+  45% {
+    transform: translateX(calc(-100% - 20px));
+  }
+  
+  50%,
+  70% {
+    transform: translateX(calc(-200% - 40px));
+  }
+  
+  75%,
+  95% {
+    transform: translateX(calc(-300% - 60px));
+  }
+  
+  100% {
+    transform: translateX(0);
+  }
+}
+
+.selc{
+  display: flex;
+
+}
+      .dots {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.dot {
+  width: 8px;
+  height: 8px;
+  background: #666;
+  border-radius: 50%;
+  transition: 0.3s;
+}
+
+.dot.active {
+  background: #fff !important;
+  transform: scale(1.3);
+}
+
+ </style>
+ <br>
+       <div class="slider">
+      <div class="slides" id="slides">
+       <img src="./bot/drx.jpeg" class="" />
+       <img src="./bot/err.jpeg" class="" />
+       <img src="./bot/makima.jpeg" class="" />
+       <img src="./bot/bicth.jpeg" class="" />
+      </div>
+    </div>
+        <script>
+      document.addEventListener("DOMContentLoaded", () => {
+        const slides = document.getElementById("slides");
+        const dotsContainer = document.getElementById("dots");
+        const images = slides.querySelectorAll("img");
+        
+        let current = 0;
+        
+        images.forEach((_, i) => {
+          const dot = document.createElement("div");
+          dot.className = "dot";
+          if (i === 0) dot.classList.add("active");
+          dotsContainer.appendChild(dot);
+        });
+        
+        const dots = dotsContainer.querySelectorAll(".dot");
+        
+        function setDot(index) {
+          if (index === current) return;
+          dots[current].classList.remove("active");
+          dots[index].classList.add("active");
+          current = index;
+        }
+        
+        function loop() {
+          const style = getComputedStyle(slides);
+          const transform = style.transform;
+          
+          if (transform !== "none") {
+            const matrix = new DOMMatrix(transform);
+            const translateX = Math.abs(matrix.m41);
+            
+            const slideWidth = slides.clientWidth;
+            
+            const index = Math.round(translateX / slideWidth);
+            
+            if (dots[index]) {
+              setDot(index);
+            }
+          }
+          
+          requestAnimationFrame(loop);
+        }
+        
+        loop();
+      });
+    </script>
+    <div class="dots" id="dots">
+    </div>
+<br>
+ <div style="
+ text-align: left;
+ width: 96%;
+ padding: 5px;
+ margin: 0 auto 10px;
+ ">
+  <span style="font-size: 25px; font-family:;">Welcome to section 01</span>
+  <p>Have the most fun, with games, Chat Bot, an adventure vessel. Share with your friends, have a lot of fun.</p>
+ </div>
+    <div class="contros" style="display:none; justify-content: center;">
     <div class="start" style="padding:10px; 
     border:; margin-top:;
     margin:2px; width:; margin-right:;">
       <img src="./cmc/IMG_7519.png" height="" width="160"/>
     </div>
-    <div class="chatsU" style="padding:10px; width:; margin:2px; border:">
+    <div class="chatsU" onclick="" style="padding:10px; width:; margin:2px; border:">
      <img src="./cmc/IMG_7522.png" width="160"/>
      <!--p style="color:#fff; font-size:14px;">Init Chat</p-->
     </div>
     </div>
     <script>
-      document.querySelector(".chatsU").addEventListener("click", () =>{
-     //   document.querySelector(".chatsT").style.display = "block";
-        document.querySelector(".painel").style.display = "none";
-        document.querySelector(".Servidores").style.display = "block";
-       // document.getElementById("audio").pause();
-      });
+    function chatbRicha(){
+    document.querySelector(".painel").style.display = "none";
+    document.querySelector(".slider").style.display = "none";
+  document.querySelector(".Servidores").style.display = "block";
+  document.querySelector(".youProf").style.display = "none";
+  document.querySelector(".timeB").style.display = "none"
+  document.querySelector(".painel").style.display = "block";
+document.querySelector(".initgames").style.display = "none";
+    }
+    
+  function youProf(){
+    document.querySelector(".painel").style.display = "none";
+    document.querySelector(".slider").style.display = "none";
+  document.querySelector(".Servidores").style.display = "none";
+  document.querySelector(".timeB").style.display = "none"
+  document.querySelector(".painel").style.display = "none";
+document.querySelector(".initgames").style.display = "none";
+document.querySelector(".youProf").style.display = "block";
+
+  }
     </script>
-    <div class="o" style="margin-top:;">
-     <div class="p" style="display:none;" >
+    <div class="o" style="margin-top:; display: flex; justify-content: center;">
+     <!--div style="display:flex; background:; display: none">
+       <img src="./trs/IMG_7527.png" width="80" style="margin-top:;"/>
+           <div class="p" style="display:none;" >
        <img src="./img/IMG_0928.gif" width="30"/>
      </div> 
+     <div style="margin-top: 5px; display: none">
+       <div>
+        <img onclick="server()" src="./cmc/IMG_7517.png" width="150"/>
+       </div>
+      <!--p onclick="server()" class="btnZ" style="font-size:14px;">Click me Please</p>
+      <div class="pass" onclick="boneca()" style="border:;
+          padding:; width:; height:;">
+            <img src="./cmc/IMG_7515.png" width="150"/>
+          </div>
+
+     </div>
+     </div-->
      <div class="" style="margin-top:; height:; border:; padding:; width:;">
-     <img onclick="server()" src="./cmc/IMG_7517.png" width="150"/>
-      <!--p onclick="server()" class="btnZ" style="font-size:14px;">Click me Please</p-->
-      <script>
+  
+<script>
      function server(){
        const sele = document.querySelector(".select");
        const bordB = document.querySelector(".bordB");
@@ -3750,11 +6439,7 @@ padding-bottom:120px;
      </div>
      <div>
      </div>
-          <div class="pass" onclick="boneca()" style="border:;
-          padding:; width:; height:;">
-            <img src="./cmc/IMG_7515.png" width="150"/>
-          </div>
-    </div>
+       </div>
     <center>
     <div class="batista" style="border:1px solid #232323; z-index: 80; width:150px; padding:10px; display: none;">
      <p onclick="" style="font-size:14px;">Version Pro</p>
@@ -3762,8 +6447,6 @@ padding-bottom:120px;
         <div class="batista3" style="border:1px solid #232323; z-index: 80; width:150px; padding:10px; display: none;">
      <p onclick="Paid()" style="font-size:14px;">Verifed</p>
     </div>
-    <br>
-  <span style="font-size:12px; margin-left:20px; opacity: 0.6;">Version: 1.00.1.0</span>
 
 <style>
 .bolha-explosiva {
@@ -3840,7 +6523,9 @@ padding-bottom:120px;
 
 <div class="paid">
   <div class="" style="width: 90%; text-align: end; padding:10px;">
-    <span style="font-size: 40px;" onclick="Paid()">x</span>
+    <span style="font-size: 40px;" onclick="Paid()">
+      <ion-icon style="font-size: 40px;" name="close-circle-outline"></ion-icon>
+    </span>
   </div>
   <script>
     function Paid(){
@@ -3905,13 +6590,32 @@ border-radius:3px; position:relative;">
 
     <script>
       function valet(){
+        document.querySelector(".pagamento-t7").style.display = "block"
+        document.querySelector(".painel").style.display = "none";
+        document.querySelector(".uaifi").style.display = "none";
+         if(document.querySelector(".plan").classList.toggle("ativo")){
         document.querySelector(".plan").classList.toggle("ativo");
-        document.querySelector(".server").style.display = "none";
-                setTimeout( () => {
-           document.querySelector(".solana").classList.toggle("ativo");
-        }, 100 );
+      }
+             //   setTimeout( () => {
+//document.querySelector(".solana").classList.toggle("ativo");
+     //   }, 100 );
 
       }
+function pix(){
+        document.querySelector(".emcimadacasa").style.display = "block";
+        document.querySelector(".painel").style.display = "none";
+      document.querySelector(".uaifi").style.display = "none";
+      if(document.querySelector(".plan").classList.toggle("ativo")){
+        document.querySelector(".plan").classList.toggle("ativo");
+      }
+      }
+
+function pixR(){
+        document.querySelector(".emcimadacasa").style.display = "none";
+        document.querySelector(".painel").style.display = "block";
+      document.querySelector(".uaifi").style.display = "flex";
+      }
+
     </script>
     <center>
     
@@ -3988,8 +6692,10 @@ border-radius:3px; position:relative;">
                    <h4>Redeem your code here</h4>
                    <p style="opacity: 0.6;">Get the code and redeem it here</p>
                  </div>
-                 <div onclick="remotu()" style="margin-top:-5px;">
-                   <span style="font-size:40px;">x</span>
+                 <div onclick="remotu()" style="margin-top:;">
+                   <span style="font-size:40px;">
+                     <ion-icon style="font-size: 40px;" name="close-circle-outline"></ion-icon>
+                   </span>
                  </div>
                </div>
                <br>
@@ -4185,10 +6891,10 @@ inputCodigo.addEventListener("input", () => {
 </script>
 <style>
   .zfast{
-    position: fixed;
-    bottom:120px;
+    position:;
     left: 0;
     right: 0;
+    padding-bottom: 120px
   }
 </style>
 <div class="zfast">
@@ -4216,7 +6922,7 @@ inputCodigo.addEventListener("input", () => {
     <br>
 
    </div>
-  <div class="damcinha">
+  <div class="damcinha" style="display: none;">
   <div class="damcinha-faixa"></div>
   <div class="damcinha-faixa"></div>
 </div>
@@ -5085,7 +7791,7 @@ function mostrarCompras() {
   if (!seldne) return;
 
   seldne.innerHTML =
-  '<img class="mig" src="./img/IMG_0927.gif" data-nome="file-2" width="40" data-width="70" onclick="cip(this)" alt="" /> <br><img class="mig" src="./img/IMG_0933.gif" data-nome="file-4" data-width="40" onclick="cip(this)" width="30" alt="" /><br> ';
+  '<img class="mig" src="./img/IMG_0927.gif" data-nome="file-2" width="40" data-width="30" onclick="cip(this)" alt="" /> <br><img class="mig" src="./img/IMG_0933.gif" data-nome="file-4" data-width="15" onclick="cip(this)" width="30" alt="" /><br> ';
 
   compras.forEach(compra => {
 
@@ -5097,7 +7803,7 @@ function mostrarCompras() {
     img.src = compra.imagem;
     img.dataset.id = compra.id;
     img.dataset.nome = "file-4";
-    img.dataset.width = "60";
+    img.dataset.width = "30";
     img.width = 40;
     img.alt = "";
 
@@ -6085,18 +8791,28 @@ border:none;
   text-align: center;
   background:#0C0C0CB5;
   backdrop-filter: blur(10px);
-  position: fixed;
+  position:absolute;
+  padding-bottom: 50px;
   left: 0;
   right: 0;
   bottom: 0;
-  transform: translateY(2350px);
+  top:0;
   transition:0.5s;
-  border-top:1px solid #232323;
   border-top-left-radius: 50px;
   border-top-right-radius: 50px;
-  height:450px;
-  overflow: scroll;
+  overflow-y: scroll;
+  display:none;
+  animation: 0.5s mudar ease-in-out;
   z-index:9999999;
+}
+
+@keyframes mudar{
+  from{
+  transform: translateY(20px);
+  }
+  to{
+   transform: translateY(0);
+  }
 }
 
 .mudar.ativo{
@@ -6123,9 +8839,8 @@ border:none;
   color: #fff;
   width:150px;
   overflow: hidden;
-  text-align: center;
+  text-align: left;
   border: none;
-  border-bottom:1px solid #fff;
   outline: none;
 }
 
@@ -6196,13 +8911,18 @@ transition: 0.2s;
     }
     
     function perfi(){
-      document.querySelector(".mudar").classList.toggle("ativo");
+      document.querySelector(".mudar").style.display = "block";
+      //document.querySelector(".Servidores").style.display = "none";
       document.querySelector(".ndjejdyy").classList.toggle("ativo");
     }
     
+    
 function perfiD(){
   document.querySelector(".ndjejdyy").classList.toggle("ativo");
-      document.querySelector(".mudar").classList.toggle("ativo")
+// document.querySelector(".Servidores").style.display = "inline";
+    //  document.querySelector(".mudar").classList.toggle("ativo")
+      document.querySelector(".mudar").style.display = "none";
+
     }
     
     document.querySelector(".ndjejdyy").addEventListener("click", () => {
@@ -6809,7 +9529,10 @@ const minhaFoto =
   const id = document.querySelector(".id")
 
   const nobre = document.querySelector(".nobre")
-  const nobreid = document.querySelector(".nobreid")
+  const nobreid = document.querySelector(".nobreid");
+  const profoname = document.querySelector(".profoname");
+  const elsalbador = document.querySelector(".elsalbador");
+  
 
 
 const meuNome =
@@ -6857,10 +9580,19 @@ if (meuNomeSalvo) {
   inputNome.value =  meuNomeSalvo;
   inputNomeI.value =  meuNomeSalvo;
   nobre.textContent = meuNomeSalvo;
-
+profoname.textContent = meuNomeSalvo;
   meuNome.textContent = meuNomeSalvo;
     ussrname.textContent = meuNomeSalvo;
+    elsalbador.textContent = meuNomeSalvo;
 }
+
+  const contadornatosN =  document.getElementById("contadornatosN");
+    contadornatosN.textContent = `${eraeu.value.length}/20`;
+
+eraeu.addEventListener("input", () => {
+    contadornatosN.textContent = `${eraeu.value.length}/20`;
+  });
+
 
 
 
@@ -7202,7 +9934,8 @@ function entrar() {
   meuNome.textContent = meuNomeSalvo;
  nobre.textContent = meuNomeSalvo;
  ussrname.textContent = meuNomeSalvo;
-
+profoname.textContent = meuNomeSalvo
+    elsalbador.textContent = meuNomeSalvo;
 
 
   minhaFoto.src = FOTO_PADRAO;
@@ -7895,6 +10628,12 @@ window.addEventListener("load", () => {
            solona.classList.toggle("ativo");
          }, 1000 );
 });
+
+function andorid(){
+  document.querySelector(".plan").classList.toggle("ativo");
+  document.querySelector(".solana").classList.toggle("ativo");
+
+}
 </script>
   <script>
   
@@ -7907,6 +10646,8 @@ const tabzmendj = document.querySelector(".tabzmendj");
 const minhaFotoSD = document.querySelector(".minhaFotoS");
 const setvidoresChat = document.getElementById("setvidoresChat");
 const gamesinits = document.getElementById("gamesinits");
+const profo = document.getElementById("profo");
+
 
 //const figa = document.querySelector(".oud");
 //const imf = document.createElement("div");
@@ -7923,7 +10664,8 @@ if (fotoSalva) {
   tabzmendj.src = fotoSalva;
   minhaFotoSD.src = fotoSalva;
   setvidoresChat.src = fotoSalva;
-  gamesinits.src = fotoSalva
+  gamesinits.src = fotoSalva;
+  profo.src = fotoSalva;
 }
 
 inoutf.addEventListener("change", () => {
@@ -7942,7 +10684,8 @@ inoutf.addEventListener("change", () => {
     dimheiro.src = base64;
     ffgags.src = base64;
     tabzmendj.src = base64;
-    gamesinits.src = base64;
+    gamesinits.src = base64
+    profo.src = base64;
     //const setvidoresChat = document.getElementById("setvidoresChat");
 
     minhaFotoSD.src = base64;
@@ -8269,6 +11012,9 @@ function selecionar() {
 
 function meufan(){
   document.querySelector(".sale").style.display = "none";
+  document.querySelector(".uaifi").style.display = "flex";
+  document.querySelector(".painel").style.display = "block";
+
 }
 </script>
 <script>
@@ -8352,11 +11098,13 @@ function HatsuneVoltar(){
 }
 
 
-document.querySelector(".start").addEventListener("click", () => {
+//document.querySelector(".start").addEventListener("click", () => {
+  function gamexoxoxta(){
+    document.querySelector(".youProf").style.display = "none";
   document.querySelector(".painel").style.display = "none";
   // document.querySelector(".joguin").style.display = "block";
   document.querySelector(".initgames").style.display = "block";
-});
+  }
 </script>
 <script>
 

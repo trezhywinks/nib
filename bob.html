@@ -1061,7 +1061,6 @@ botselo.innerHTML = `<svg viewBox="0 0 18 18" width="13" height="13"
   const titulo = document.createElement("h3");
   
   titulo.innerHTML = `<h3>Olá! <span style="color:#b99cff; font-weight:bold; letter-spacing:-1px;">@${meuNomeSalvo}</span></h3>`;
-
   const descricao = document.createElement("span");
   const descricaodois = document.createElement("span");
   descricao.textContent = "Seja bem-vindo! Eu sou a Miku, o Bot do sistema. Estou aqui para ajudar você.";
@@ -1926,9 +1925,9 @@ function caseCriador(mensagemOriginal) {
 
   const bubble = document.createElement("div");
   bubble.className = "bubble bot";
-  bubble.style.padding = "0";
   //bubble.style.overflow = "hidden";
-
+  bubble.style.padding = "0";
+  bubble.style.width = '80%'
   // Nome do bot
   const sender = document.createElement("div");
   
@@ -2000,6 +1999,7 @@ citacaotudo.append(nome, texto, anerto);
   const imagem = document.createElement("img");
   imagem.src = "./bot/output.jpeg";
   imagem.className = "case-image";
+  imagem.width = 100
 
   // Conteúdo
   const conteudo = document.createElement("div");
@@ -2013,7 +2013,7 @@ citacaotudo.append(nome, texto, anerto);
 
   const cmg = document.createElement("div");
  
- cmg.innerHTML = "<p>Criado & Densenvolvido por: Dreqxy</p>"
+ cmg.innerHTML = "<p>Criado & Desenvolvido por dreq</p>"
   const botao = document.createElement("button");
   botao.textContent = "Conversar no Telegram";
 

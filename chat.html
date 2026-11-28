@@ -1,5 +1,13 @@
 
 <!DOCTYPE html>
+<!--
+     _                       
+  __| |_ _ ___ __ ___ ___  _ 
+ / _` | '_/ -_) _` \ \ / || |
+ \__,_|_| \___\__, /_\_\\_, |
+                 |_|    |__/ 
+
+-->
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
@@ -7,7 +15,7 @@
 <link rel="stylesheet" href="./style.css">
  <script type="module" src="https://unpkg.com/ionicons@8.0.13/dist/ionicons/ionicons.esm.js"></script>
  <script nomodule src="https://unpkg.com/ionicons@8.0.13/dist/ionicons/ionicons.js"></script>
-
+ <script src="https://unpkg.com/boxicons@2.1.4/dist/boxicons.js"></script>
 <title>Chat T7.000</title>
 
 <style>
@@ -212,8 +220,97 @@ body {
           height: auto;
           background: #121212C7;
           border: 1px solid #232323;
+          display: none;
         }
+        
+        #btnMedia {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  background: transparent;
+  padding: 0;
+  cursor: pointer;
+}
 
+#modalMedia {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: rgba(0, 0, 0, .92);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+}
+
+#modalMedia.aberto {
+  display: flex;
+}
+
+.media-conteudo {
+  width: 100%;
+  max-width: 500px;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+#fecharMedia {
+  align-self: flex-end;
+  background: #292929;
+  color: white;
+  border: none;
+  border-radius: 50%;
+  width: 38px;
+  height: 38px;
+  font-size: 25px;
+}
+
+#visualizarMedia {
+  width: 100%;
+  min-height: 250px;
+  max-height: 65vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+#visualizarMedia img,
+#visualizarMedia video {
+  max-width: 100%;
+  max-height: 65vh;
+  object-fit: contain;
+  border-radius: 16px;
+}
+
+.media-acoes {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+#mediaNome {
+  color: #aaa;
+  font-size: 12px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+#confirmarMedia {
+  background: #3193e4;
+  color: white;
+  border: none;
+  border-radius: 25px;
+  padding: 12px 25px;
+  font-weight: bold;
+  cursor: pointer;
+}
+        
 </style>
 </head>
 
@@ -246,7 +343,7 @@ width: 100%;
 
     <div style="display:flex; margin-top:-3px;">
       <div>
-        <p>Grupo T 7.000</p>
+        <p>Group T 7.000</p>
         <span id="statusGlobal" style="font-size:10px;">
           Conectando...
         </span>
@@ -320,11 +417,37 @@ background: transparent;">
 </script>
  </div>
   </main>
+<input
+  type="file"
+  id="inputMedia"
+  accept="image/*,video/*"
+  multiple
+  hidden
+>
 
+<div id="modalMedia">
+  <div class="media-conteudo">
+    
+    <button id="fecharMedia" type="button">×</button>
+    
+    <div id="visualizarMedia"></div>
+    
+    <div class="media-acoes">
+      <span id="mediaNome"></span>
+      <button id="confirmarMedia" type="button">
+        Enviar
+      </button>
+    </div>
+    
+  </div>
+</div>
 <footer class="footer" style="background: transparent;">
-
+<button id="btnMedia" type="button">
+  <box-icon name="file" style="fill:#3193e4;width:40px;height:40px;"></box-icon>
+</button>
   <button id="btnSticker" type="button" style="background: transparent; ;">
-   <ion-icon class="pis" name="earth"></ion-icon>
+  <box-icon type='solid' style="fill: #888; opacity: 0.6;  width: 40px; height: 40px;" name='sticker'></box-icon>
+   <!--ion-icon class="pis" name="earth"></ion-icon-->
   </button>
 
   <input
@@ -460,6 +583,7 @@ function enviarSticker(imagem) {
 }
 
 
+
 const pendentes = new Map();
 
 function gerarId() {
@@ -487,6 +611,156 @@ async function converterBase64(foto) {
 
 }
 
+// enviar midia
+const btnMedia = document.getElementById("btnMedia");
+const inputMedia = document.getElementById("inputMedia");
+const modalMedia = document.getElementById("modalMedia");
+const visualizarMedia = document.getElementById("visualizarMedia");
+const confirmarMedia = document.getElementById("confirmarMedia");
+const fecharMedia = document.getElementById("fecharMedia");
+
+let arquivosSelecionados = [];
+let urlsPreview = [];
+
+btnMedia.onclick = () => inputMedia.click();
+
+inputMedia.onchange = () => {
+  const arquivos = Array.from(inputMedia.files);
+  
+  if (!arquivos.length) return;
+  
+  const validos = arquivos.filter(arquivo =>
+    arquivo.type.startsWith("image/") ||
+    arquivo.type.startsWith("video/")
+  );
+  
+  if (!validos.length) {
+    alert("Selecione imagens ou vídeos.");
+    inputMedia.value = "";
+    return;
+  }
+  
+  arquivosSelecionados = validos;
+  
+  urlsPreview.forEach(url => URL.revokeObjectURL(url));
+  urlsPreview = [];
+  
+  visualizarMedia.innerHTML = "";
+  
+  validos.forEach(arquivo => {
+    const url = URL.createObjectURL(arquivo);
+    urlsPreview.push(url);
+    
+    const item = document.createElement("div");
+    item.className = "preview-item";
+    
+    if (arquivo.type.startsWith("video/")) {
+      const video = document.createElement("video");
+      video.src = url;
+      video.controls = true;
+      video.playsInline = true;
+      video.preload = "metadata";
+      item.appendChild(video);
+    } else {
+      const img = document.createElement("img");
+      img.src = url;
+      item.appendChild(img);
+    }
+    
+    visualizarMedia.appendChild(item);
+  });
+  
+  modalMedia.classList.add("aberto");
+};
+
+confirmarMedia.onclick = () => {
+  if (!arquivosSelecionados.length) return;
+  
+  enviarMidias(arquivosSelecionados);
+  fecharModalMidia();
+};
+
+fecharMedia.onclick = fecharModalMidia;
+
+function fecharModalMidia() {
+  modalMedia.classList.remove("aberto");
+  
+  urlsPreview.forEach(url => URL.revokeObjectURL(url));
+  urlsPreview = [];
+  
+  arquivosSelecionados = [];
+  inputMedia.value = "";
+  visualizarMedia.innerHTML = "";
+}
+
+// final de enviar midia
+async function enviarMidias(arquivos) {
+  if (!arquivos || !arquivos.length) return;
+  
+  const id = gerarId();
+  const fotoBase64 = localStorage.getItem("minhaFotoSalva") || "";
+  
+  try {
+    const midias = await Promise.all(
+      arquivos.map(arquivo => {
+        return new Promise((resolve, reject) => {
+          const reader = new FileReader();
+          
+          reader.onload = () => {
+            resolve({
+              conteudo: reader.result,
+              mediaTipo: arquivo.type.startsWith("video/") ?
+                "video" :
+                "image"
+            });
+          };
+          
+          reader.onerror = () => reject(
+            new Error("Erro ao carregar mídia.")
+          );
+          
+          reader.readAsDataURL(arquivo);
+        });
+      })
+    );
+    
+    const bubble = criarBalao(
+      midias,
+      meuNome,
+      fotoBase64,
+      true,
+      "media"
+    );
+    
+    const status = document.createElement("div");
+    status.className = "status-msg enviando";
+    status.innerHTML = `<ion-icon name="time-outline"></ion-icon>`;
+    
+    bubble.appendChild(status);
+    
+    const item = {
+      id,
+      bubble,
+      mensagem: {
+        id,
+        tipo: "media",
+        midias,
+        nome: meuNome,
+        foto: fotoBase64
+      },
+      timer: null
+    };
+    
+    pendentes.set(id, item);
+    transmitir(item);
+    
+  } catch (erro) {
+    console.error("Erro ao preparar mídias:", erro);
+    alert("Não foi possível carregar as mídias.");
+  }
+}
+
+
 //const fotoSalva = localStorage.getItem("fotoUsuario");
 async function pegarFotoBase64() {
   const foto = localStorage.getItem("minhaFotoSalva");
@@ -506,73 +780,81 @@ async function pegarFotoBase64() {
 
 function conectar() {
   socket = new WebSocket(WS_URL);
-
-socket.onopen = async () => {
-  statusGlobal.textContent = "Global • Online";
   
-  try {
-    const fotoBase64 = await pegarFotoBase64();
-    //alert(fotoBase64)
-    socket.send(JSON.stringify({
-      tipo: "usuario",
-      nome: meuNome,
-      foto: fotoBase64
-    }));
+  socket.onopen = async () => {
+    statusGlobal.textContent = "Global • Online";
     
-  } catch (erro) {
-    alert("Erro ao carregar foto: " + erro.message);
-  }
-};
-socket.onmessage = event => {
-  let dados;
+    try {
+      const fotoBase64 = await pegarFotoBase64();
+      
+      socket.send(JSON.stringify({
+        tipo: "usuario",
+        nome: meuNome,
+        foto: fotoBase64
+      }));
+      
+      // Reenvia mensagens pendentes quando reconectar
+      pendentes.forEach(item => {
+        transmitir(item);
+      });
+      
+    } catch (erro) {
+      console.error("Erro ao carregar foto:", erro);
+    }
+  };
   
-  try {
-    dados = JSON.parse(event.data);
-  } catch {
-    return;
-  }
-  
-  if (dados.tipo === "conectado") {
-    meuId = dados.seuId || dados.id;
-    return;
-  }
-  
-  if (dados.tipo === "usuario_configurado") {
-    meuId = dados.usuario?.id || dados.id || meuId;
-    return;
-  }
-  
-  if (dados.tipo === "confirmacao") {
-    confirmar(dados.id);
-    return;
-  }
-  
-  // Mensagens e stickers
-  if (dados.tipo === "mensagem" || dados.tipo === "sticker") {
+  socket.onmessage = event => {
+    let dados;
     
-    if (dados.id && pendentes.has(dados.id)) {
+    try {
+      dados = JSON.parse(event.data);
+    } catch {
+      return;
+    }
+    
+    if (dados.tipo === "conectado") {
+      meuId = dados.seuId || dados.id;
+      return;
+    }
+    
+    if (dados.tipo === "usuario_configurado") {
+      meuId = dados.usuario?.id || dados.id || meuId;
+      return;
+    }
+    
+    if (dados.tipo === "confirmacao") {
       confirmar(dados.id);
       return;
     }
     
-    receber(dados);
-    return;
-  }
-};
+    if (
+      dados.tipo === "mensagem" ||
+      dados.tipo === "sticker" ||
+      dados.tipo === "media"
+    ) {
+      
+      if (dados.id && pendentes.has(dados.id)) {
+        confirmar(dados.id);
+        return;
+      }
+      
+      receber(dados);
+      return;
+    }
+  };
+  
   socket.onclose = () => {
     statusGlobal.textContent = "Global • Desconectado";
-
+    
     pendentes.forEach(item => marcarErro(item));
-
+    
     setTimeout(conectar, 3000);
   };
-
+  
   socket.onerror = () => {
     statusGlobal.textContent = "Global • Erro de conexão";
   };
-}
-
-// Criar balão usando o mesmo padrão visual do bot
+}// Criar balão usando o mesmo padrão visual do bot
 
 async function carregarPreview(url, area) {
   try {
@@ -684,66 +966,196 @@ function adicionarTextoComLinks(container, texto) {
   container.appendChild(area);
 }
 
-function criarBalao(texto, nome, foto, propria, tipo = "mensagem") {
-  
+function criarBalao(
+  texto,
+  nome,
+  foto,
+  propria,
+  tipo = "mensagem",
+  mediaTipo = "image"
+) {
   const wrapper = document.createElement("div");
-  wrapper.className = propria ? "mensagem-wrapper propria" : "mensagem-wrapper outra";
-  
-  // Avatar fora do balão
+
+  wrapper.className = propria
+    ? "mensagem-wrapper propria"
+    : "mensagem-wrapper outra";
+
+  if (tipo === "media") {
+    wrapper.classList.add("mensagem-wrapper-media");
+  }
+
   if (!propria) {
     const avatar = document.createElement("img");
-    
     avatar.className = "avatar-mensagem";
     avatar.src = foto || fotoSalva;
     avatar.onerror = () => avatar.src = fotoSalva;
     wrapper.appendChild(avatar);
   }
-  
+
   const bubble = document.createElement("div");
   bubble.className = propria ? "bubble user" : "bubble bot";
-  
+
   if (!propria) {
     const sender = document.createElement("div");
     sender.className = "sender";
     sender.textContent = nome || "Anônimo";
-    
     bubble.appendChild(sender);
   }
-if (tipo === "sticker") {
-  
-  bubble.classList.add("bubble-sticker");
-  
-  const img = document.createElement("img");
-  img.src = texto;
-  img.className = "sticker-img";
-  
-  bubble.style.background = "transparent";
-  bubble.appendChild(img);
-  
-} else {
-  adicionarTextoComLinks(bubble, texto);
-}
+
+  // STICKER
+  if (tipo === "sticker") {
+    bubble.classList.add("bubble-sticker");
+
+    const img = document.createElement("img");
+    img.src = texto;
+    img.className = "sticker-img";
+
+    bubble.style.background = "transparent";
+    bubble.appendChild(img);
+  }
+
+  // GALERIA DE IMAGENS E VÍDEOS
+  else if (tipo === "media") {
+    bubble.classList.add("bubble-media");
+
+    const lista = Array.isArray(texto)
+      ? texto
+      : [{
+          conteudo: texto,
+          mediaTipo
+        }];
+
+    const galeria = document.createElement("div");
+    galeria.className = "galeria-mensagens";
+
+    lista.forEach(midia => {
+      const conteudo = typeof midia === "string"
+        ? midia
+        : midia.conteudo || midia.imagem || "";
+
+      if (!conteudo) return;
+
+      const tipoArquivo = midia.mediaTipo ||
+        midia.tipo ||
+        (conteudo.startsWith("data:video/") ? "video" : "image");
+
+      const item = document.createElement("div");
+      item.className = "galeria-item";
+
+      if (tipoArquivo === "video") {
+        const container = document.createElement("div");
+        container.className = "video-container";
+
+        const video = document.createElement("video");
+        video.className = "video-mensagem";
+        video.src = conteudo;
+        video.controls = false;
+        video.autoplay = false;
+        video.playsInline = true;
+        video.preload = "metadata";
+
+        const play = document.createElement("button");
+        play.className = "video-play";
+        play.type = "button";
+        play.innerHTML = `<ion-icon name="play"></ion-icon>`;
+
+        const fullscreen = document.createElement("button");
+        fullscreen.className = "video-fullscreen";
+        fullscreen.type = "button";
+        fullscreen.innerHTML = `<ion-icon name="expand-outline"></ion-icon>`;
+
+        play.onclick = async () => {
+          if (video.paused) {
+            try {
+              await video.play();
+            } catch (erro) {
+              console.error("Erro ao reproduzir vídeo:", erro);
+            }
+          } else {
+            video.pause();
+          }
+        };
+
+        video.onclick = () => {
+          if (video.paused) {
+            video.play().catch(console.error);
+          } else {
+            video.pause();
+          }
+        };
+
+        video.onplay = () => {
+          play.innerHTML = `<ion-icon name="pause"></ion-icon>`;
+          play.classList.add("tocando");
+        };
+
+        video.onpause = () => {
+          play.innerHTML = `<ion-icon name="play"></ion-icon>`;
+          play.classList.remove("tocando");
+        };
+
+        video.onended = () => {
+          play.innerHTML = `<ion-icon name="play"></ion-icon>`;
+          play.classList.remove("tocando");
+        };
+
+        fullscreen.onclick = async () => {
+          try {
+            if (video.webkitEnterFullscreen) {
+              video.webkitEnterFullscreen();
+            } else if (video.requestFullscreen) {
+              await video.requestFullscreen();
+            }
+          } catch (erro) {
+            console.error("Erro ao abrir tela cheia:", erro);
+          }
+        };
+
+        container.append(video, play, fullscreen);
+        item.appendChild(container);
+
+      } else {
+        const img = document.createElement("img");
+        img.className = "imagem-mensagem";
+        img.src = conteudo;
+        img.alt = "Imagem enviada";
+        img.loading = "lazy";
+
+        img.onerror = () => {
+          console.error("Não foi possível carregar a imagem.");
+        };
+
+        item.appendChild(img);
+      }
+
+      galeria.appendChild(item);
+    });
+
+    bubble.appendChild(galeria);
+  }
+
+  // TEXTO
+  else {
+    adicionarTextoComLinks(bubble, texto);
+  }
 
   const hora = document.createElement("div");
   hora.className = "time";
-  
   hora.textContent = new Date().toLocaleTimeString("pt-BR", {
     hour: "2-digit",
     minute: "2-digit"
   });
-  
+
   bubble.appendChild(hora);
-  
   wrapper.appendChild(bubble);
-  
+
   messages.appendChild(wrapper);
-  
   observarBalao(wrapper);
-  
   messages.scrollTop = messages.scrollHeight;
-  
+
   return wrapper;
 }
+
 // Enviar mensagem
 function enviar() {
   const texto = input.value.trim();
@@ -788,30 +1200,33 @@ function enviar() {
 
 function transmitir(item) {
   clearTimeout(item.timer);
-
-  const status = item.bubble.querySelector(".status-msg");
-
-  status.className = "status-msg enviando";
-  //status.textContent = "◷ Enviando...";
-  status.innerHTML = `<ion-icon name="time-outline"></ion-icon>`;
-
+  
+  const status = item.bubble?.querySelector(".status-msg");
+  
+  if (status) {
+    status.className = "status-msg enviando";
+    status.innerHTML = `<ion-icon name="time-outline"></ion-icon>`;
+  }
+  
   if (!socket || socket.readyState !== WebSocket.OPEN) {
     marcarErro(item);
     return;
   }
-
+  
   try {
     socket.send(JSON.stringify(item.mensagem));
-
+    
     item.timer = setTimeout(() => {
-      marcarErro(item);
+      if (pendentes.has(item.id)) {
+        marcarErro(item);
+      }
     }, 10000);
-
-  } catch {
+    
+  } catch (erro) {
+    console.error("Erro ao transmitir:", erro);
     marcarErro(item);
   }
 }
-
 function confirmar(id) {
   const item = pendentes.get(id);
   if (!item) return;
@@ -852,17 +1267,34 @@ const tentar = document.createElement("button");
 }
 
 // Receber mensagens de outros usuários
+
 function receber(dados) {
   const usuario = dados.usuario || {};
-  
-  const texto = dados.tipo === "sticker" ?
-    dados.imagem :
-    dados.texto;
-  
+
+  const nome = usuario.nome || dados.nome || "Anônimo";
+  const foto = usuario.foto || dados.foto || "";
+
+  if (dados.tipo === "media") {
+    const midias = dados.midias || [{
+      conteudo: dados.imagem,
+      mediaTipo: dados.mediaTipo || "image"
+    }];
+
+    criarBalao(
+      midias,
+      nome,
+      foto,
+      false,
+      "media"
+    );
+
+    return;
+  }
+
   criarBalao(
-    texto || "",
-    usuario.nome || dados.nome || "Anônimo",
-    usuario.foto || dados.foto,
+    dados.tipo === "sticker" ? dados.imagem : dados.texto,
+    nome,
+    foto,
     false,
     dados.tipo
   );
