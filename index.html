@@ -1904,7 +1904,7 @@ padding:10px;
     <br>
     <br>
       <div style="margin-left: 30px; text-align: left;">
-      <p style="color: #888; font-size: 12px;">Digite sua localização</p>
+      <p style="color: #fff; font-size: 17px;"> • Onde sua empresa está localizada.</p>
     </div>
 <!-- Div que recebe os dados -->
 <!--div class="parislinks">
@@ -1979,7 +1979,7 @@ padding:10px;
   box-sizing: border-box;
 
   border:none;
-  border-radius: 12px;
+  border-radius: 20px;
   outline: none;
 
   background: #1C1C1C;
@@ -3202,7 +3202,7 @@ function copiarT7(button) {
   <div class="damcinha-faixad"></div>
 </div>
 
-<div class="damcinhaV">
+<!--div class="damcinhaV">
   <div class="damcinha-grupo">
     <span></span>
     <span></span>
@@ -3212,7 +3212,7 @@ function copiarT7(button) {
     <span></span>
     <span></span>
   </div>
-</div>
+</div-->
   <div class="damcinha">
   <div class="damcinha-faixa"></div>
   <div class="damcinha-faixa"></div>
@@ -4757,11 +4757,11 @@ carregarUsuarioGitHub();
 
      <div class="plan">
         <div class="mdekd">
-      <div class="lseld" style="text-align:left; padding-left:10px;">
+      <div class="lseld" style="text-align:left; display: none; padding-left:10px;">
       <p style="font-size:17px;">Payment</p>
       <p style="font-size:13px; color:#00ED4C;">100% secure payment</p>
       </div>
-      <div class="mzmedd" style="margin-right: 20px;"  onclick="fg()">
+      <div class="mzmedd" style="margin-right: 20px; text-align: end;"  onclick="fg()">
      <ion-icon style="font-size: 40px;" name="close-circle-outline"></ion-icon>
      </div>
     </div>
@@ -4799,6 +4799,7 @@ carregarUsuarioGitHub();
   height: 300px;
   position: relative;
   overflow: hidden;
+  margin-top: -70px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -4922,11 +4923,40 @@ carregarUsuarioGitHub();
 </script>
 
 <div class="saco">
-  <h2 style="font-weight: 800; font-size: 25px;">T7 Premium</h2>
-  <p style="margin-top: 8px; font-size:14px;">Enjoy an exclusive experience with T7 Premium: unlock special features, exclusive benefits, and more possibilities.</p>
+  <h2 style="font-weight: 700; font-size: 30px;">T7 Premium</h2>
+  <p style="margin-top: 8px; font-size:17px;">Enjoy an exclusive experience with T7 Premium: unlock special features, exclusive benefits, and more possibilities.</p>
 </div>
 <br>
+<div class="mskejdirkk">
+<div class="pepequinha">
+  <div>
+   <p>Payment USD</p>
+   <p style="font-size:12px; color: #888;">USD / Month</p>
+  </div>
+  <div>
+    <button id="pepequinha"> $5.00</button>
+  </div>
+</div>
+  <div class="divisor"></div>
+<div class="pepequinha">
+  <div>
+    <p>Payment BRL</p>
+    <p style="font-size:12px; color: #888;">BRL / Mês</p>
+  </div>
+  <div>
+    <button id="pepequinha">$5,50</button>
+  </div>
+</div>
+</div>
 <br>
+
+<center>
+      <div class="wap" style="margin-top:5px; border-bottom:; width:80%;">
+       <p style="color:#f7f7f7;">WhatsApp de Compras</p>
+     </div>
+     <p style="color: #888; font-size: 11px;">Inicie uma compra com o vedendor pelo WhatsApp</p>
+</center>
+
 <style>
 .saco{
   text-align: center;
@@ -4934,16 +4964,16 @@ carregarUsuarioGitHub();
 }
 .mdekd{
 position:sticky;
+text-align: right;
 top:5px;
 left: 5px;
 right: 5px;
 height: 45px;
 display:flex;
-justify-content: space-between;
+justify-content: end;
 z-index: 9999999;
 }
   .bords{
-    padding:10px;
     border-radius: 10px;
    transition: 0.5s;
    width: 100%;
@@ -5005,16 +5035,40 @@ z-index: 9999999;
 <div class="bords">
   
 <style>
+
+.pepequinha{
+  display: flex;
+  justify-content: space-between;
+}
+
+#pepequinha{
+  width:120px;
+  font-size: 20px;
+  color: #3193e4;
+  margin-top: -5px;
+  background: transparent;
+}
+
+.mskejdirkk{
+  background: #151515;
+padding: 10px;
+width: 95%;
+margin: 0 auto 10px;
+border-radius: 20px;
+box-shadow: 0 20px 40px 1px #000;
+}
+.mskejdirkk div{
+  margin: 10px;
+}
 .t7-plano-br {
   width: 100%;
-  max-width: 420px;
-  margin: auto;
+  max-width: 100%;
+  margin: 0 auto 10px;
   padding: 25px;
   background: #151515;
-  border: 1px solid #292929;
+  box-shadow: 0 20px 40px 1px #000;
   border-radius: 20px;
   color: #fff;
-  font-family: Arial, sans-serif;
   box-sizing: border-box;
 }
 
@@ -5044,7 +5098,7 @@ z-index: 9999999;
   font-size: 13px;
 }
 
-.t7-plano-br .divisor {
+.divisor {
   height: 1px;
   background: #303030;
   margin: 22px 0;
@@ -5165,14 +5219,13 @@ z-index: 9999999;
 <style>
 .t7-plan-card {
   width: 100%;
-  max-width: 420px;
+  max-width:100%;
   margin: auto;
   padding: 25px;
   background: #151515;
-  border: 1px solid #292929;
+  box-shadow: 0 20px 40px 1px #000;
   border-radius: 20px;
   color: #fff;
-  font-family: Arial, sans-serif;
   box-sizing: border-box;
 }
 
@@ -5350,9 +5403,6 @@ z-index: 9999999;
      </script>
 
      <center>
-      <div class="wap" style="margin-top:5px; border-bottom:2px solid #232322; width:80%;">
-       <p style="color:#f7f7f7;">I've already made the payment.</p>
-     </div>
      <br>
      <br>
      <br>
@@ -5427,6 +5477,9 @@ function copiarTextoSol() {
        function fg(){
          const maraA = document.querySelector(".plan");
          document.querySelector(".server").style.display = "block";
+         document.querySelector(".painel").style.display = "block";
+         document.querySelector(".uaifi").style.display = "flex";
+
        //  document.getElementById("audio2").play();
          if(maraA.classList.toggle("ativo")){
            maraA.classList.toggle("ativo");
@@ -10631,6 +10684,8 @@ window.addEventListener("load", () => {
 
 function andorid(){
   document.querySelector(".plan").classList.toggle("ativo");
+  document.querySelector(".painel").style.display = "none";
+  document.querySelector(".uaifi").style.display = "none";
   document.querySelector(".solana").classList.toggle("ativo");
 
 }

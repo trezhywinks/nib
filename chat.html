@@ -856,71 +856,51 @@ function conectar() {
   };
 }// Criar balão usando o mesmo padrão visual do bot
 
+
 async function carregarPreview(url, area) {
   try {
     const resposta = await fetch(
       `https://hash-evsl.onrender.com/preview?url=${encodeURIComponent(url)}`
     );
-    
+
     if (!resposta.ok) return;
-    
+
     const dados = await resposta.json();
-    
+
     if (dados.error) return;
-    
+
     const preview = document.createElement("a");
-    preview.className = "preview-link";
+    preview.className = "preview-link preview-grande";
     preview.href = url;
     preview.target = "_blank";
     preview.rel = "noopener noreferrer";
-    
+
     const info = document.createElement("div");
     info.className = "preview-informacoes";
-    
+
     const titulo = document.createElement("strong");
     titulo.textContent = dados.title || url;
-    
+
     const descricao = document.createElement("p");
     descricao.textContent = dados.description || "";
-    
+
     info.append(titulo, descricao);
-    
+
     if (dados.image) {
       const img = document.createElement("img");
-      
+
       img.className = "preview-imagem";
       img.src = dados.image;
       img.alt = dados.title || "Prévia do link";
-      
-      img.onload = () => {
-        const proporcao = img.naturalWidth / img.naturalHeight;
-        
-        if (proporcao <= 1.15) {
-          // Perfil: imagem pequena ao lado do texto
-          preview.classList.add("preview-perfil");
-          preview.prepend(img);
-          preview.appendChild(info);
-        } else {
-          // YouTube e páginas: imagem grande em cima
-          preview.classList.add("preview-grande");
-          preview.prepend(img);
-          preview.appendChild(info);
-        }
-      };
-      
-      img.onerror = () => {
-        img.remove();
-        preview.classList.add("preview-perfil");
-        preview.appendChild(info);
-      };
-      
-    } else {
-      preview.classList.add("preview-perfil");
+      img.loading = "lazy";
       preview.appendChild(info);
+      preview.appendChild(img);
+
     }
-    
+
+
     area.appendChild(preview);
-    
+
   } catch (erro) {
     console.error("Erro ao criar prévia:", erro);
   }
