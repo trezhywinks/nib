@@ -1412,16 +1412,19 @@ align-items: center;
 
 
 .buceta {
-background: linear-gradient(
-to bottom,
-#7655dc 0%,
-#987bf0 50%,
-#7655dc 100%
-);
+  background: linear-gradient(
+    to bottom,
+    #7655dc 0%,
+    #987bf0 50%,
+    #7655dc 100%
+  );
 
-border-top-left-radius: 50px;
-border-top-right-radius: 50px;
+  border-top-left-radius: 50px;
+  border-top-right-radius: 50px;
 }
+
+
+
 
 .ckeidiiii{
   position: sticky;
@@ -1487,9 +1490,38 @@ padding:10px;
       <br>
       <p class="id" style="font-size:13px; opacity: 0.6;">id: ...</p>
     </div-->
+    <div class="premium-fixed">
+<br>
+  <div class="premium-fixed-text">
+    <div class="premium-fixed-title">
+      <i class="bx bxs-magic-wand"></i>
+      <strong>Unlock a whole new experience.</strong>
+    </div>
+    <span>Get everything T7 Premium has to offer.</span>
+  </div>
+
+  <button class="premium-subscribe" onclick="assinarPremium()">
+
+    <span>Get Premium</span>
+
+    <div class="premium-button-price">
+      <strong>$45.90</strong>
+      <small>/ month</small>
+    </div>
+
+    <i class="bx bx-right-arrow-alt" style="color: #fff;"></i>
+
+  </button>
+
+  <div class="premium-fixed-safe">
+    <i class="bx bx-check-circle"></i>
+    Cancel anytime
+  </div>
+
+</div>
     <div class="mudar">
-      <div class="buceta">
-  <div class="ckeidiiii">
+      <div class="buceta" id="buceta">
+    <div class="ckeidiiii">
         <div class="cofee" onclick="perfiD()">
       <p>back</p>
     </div>
@@ -1526,6 +1558,7 @@ padding:10px;
   </div>
 </div>
 </div>
+<script></script>
   <br>
   <div class="parislinksg" style="padding:; border-radius: 100px;">
        <input class="eraeu"
@@ -1940,6 +1973,10 @@ padding:10px;
     </div>
     <br>
     <br>
+    <center>
+      <img src="./trs/bfe66769-14cc-2841-adf7-15f2e6f3aa47.jpeg" alt="" width="210"/>
+      <br>
+    </center>
     <div class="bandidag">
       <p>This data is not shared with other users, in the next update maybe. Stay tuned for T7 updates</p>
     </div>
@@ -1954,6 +1991,17 @@ padding:10px;
   color: #d9bd79;
   font-size: 12px;
   line-height: 1.5;
+
+}    .drogas{
+      position:;
+      text-align: left;
+      margin-left: 20px;
+      padding-bottom:20px;
+      display:none;
+    }
+    
+    .ig{
+      border-radius: 5px;
     }
     </style>
 <br>
@@ -1976,6 +2024,7 @@ padding:10px;
   <div class="ckeidiiii">
     <div>
       <box-icon style="fill:#fff; width: 34px; height: 34px; opacity: 0.6;" name='qr'></box-icon>
+
     </div>
     <div class="cofee" onclick="server()">
       <p>Safe</p>
@@ -1983,6 +2032,9 @@ padding:10px;
   </div>
   <br>
   <br>
+  <br>
+  <br>
+  <div>
   <img src="" id="profo" width="95" height="95"
     style="border-radius:100px; border:3px solid #9331e4; padding:2px;"/>
 <br>
@@ -2002,6 +2054,7 @@ padding:10px;
    <p style="font-size: 14px; color:#fff; opacity: 0.6;">Respond quickly.</p>
   </div>
 </div>
+  </div>
 <br>
 <br>
 </div>
@@ -2010,6 +2063,9 @@ padding:10px;
  <div style="margin:1px 20px;">Edit Business Profile</div>
   </div>
   <br>
+      <div class="drogas">
+   <img src="./icones/IMG_7806.webp" width="70" height="auto" alt="" class="ig" />
+  </div>
         <div style="margin-left: 20px; text-align: left;">
       <p style="color: #fff; font-size: 17px;"> • About this company</p>
     </div>
@@ -2542,12 +2598,18 @@ atualizarVisibilidade();
 <style>
 .pagamento-t7 {
   width: 100%;
-  max-width: 420px;
   margin: auto;
   padding: 22px;
   color: #fff;
   box-sizing: border-box;
   display: none;
+  box-sizing: border-box;
+  /*background:
+    radial-gradient(circle at top right, #6d28d933, transparent 40%),
+    linear-gradient(145deg, #17121f, #09090d);*/
+  color: #fff;
+  font-family: inherit;
+  overflow: hidden;
 }
 
 .pagamento-t7 * {
@@ -2660,82 +2722,380 @@ atualizarVisibilidade();
       }
 
 </script>
-  <div class="titulo">T7 PREMIUM</div>
 
-  <div class="preco">
-    <strong>$5.00</strong>
-    <span>USD / MONTH</span>
+<div class="t7-affiliate">
+  <div class="affiliate-icon">
+    <i class="bx bx-gift"></i>
   </div>
 
-  <div class="campo">
-    <small>Account Holder</small>
-    <div class="linha">
-      <span class="valor">YOUR FULL NAME</span>
-      <button onclick="copiarT7(this)">Copy</button>
+  <span class="affiliate-tag">T7 PREMIUM PARTNER PROGRAM</span>
+
+  <h2>Become an Affiliate</h2>
+
+  <p class="affiliate-description">
+    Share T7 Premium with others and turn your recommendations
+    into earnings!
+  </p>
+
+  <div class="affiliate-earning">
+    <span>YOU CAN EARN UP TO</span>
+    <strong>$25.00</strong>
+    <small>For every successful sale</small>
+  </div>
+
+  <div class="affiliate-info">
+    <h3>How does it work?</h3>
+
+    <div class="affiliate-step">
+      <i class="bx bx-link"></i>
+      <div>
+        <strong>1. Copy your affiliate link</strong>
+        <p>Get your personal referral link below.</p>
+      </div>
+    </div>
+
+    <div class="affiliate-step">
+      <i class="bx bx-share-alt"></i>
+      <div>
+        <strong>2. Share with others</strong>
+        <p>Promote T7 Premium with friends, followers, and your audience.</p>
+      </div>
+    </div>
+
+    <div class="affiliate-step">
+      <i class="bx bx-wallet"></i>
+      <div>
+        <strong>3. Earn commissions</strong>
+        <p>Receive up to $25.00 for each eligible sale made through your link.</p>
+      </div>
     </div>
   </div>
 
-  <div class="campo">
-    <small>Bank</small>
-    <div class="linha">
-      <span class="valor">Revolut</span>
-      <button onclick="copiarT7(this)">Copy</button>
+  <div class="affiliate-link-area">
+    <label>Your affiliate link</label>
+
+    <div class="affiliate-input">
+      <input
+        type="text"
+        id="affiliateLink"
+        readonly
+        value="https://cakto.app/C8r8vyF/"
+      >
+
+      <button id="copyButton" onclick="copyAffiliateLink()">
+        <i class="bx bx-copy" style="color: #fff;"></i>
+      </button>
+    </div>
+
+    <div id="copyFeedback" class="copy-feedback">
+      <i class="bx bx-check-circle" style="color: #fff;"></i>
+      Link copied successfully!
     </div>
   </div>
 
-  <div class="campo">
-    <small>IBAN / Account Number</small>
-    <div class="linha">
-      <span class="valor">YOUR IBAN</span>
-      <button onclick="copiarT7(this)">Copy</button>
-    </div>
-  </div>
+  <button class="cakto-button" onclick="openCakto()">
+    <i class="bx bx-link-external" style="color: #fff;"></i>
+    Access Cakto
+  </button>
 
-  <div class="campo">
-    <small>SWIFT / BIC</small>
-    <div class="linha">
-      <span class="valor">YOUR SWIFT</span>
-      <button onclick="copiarT7(this)">Copy</button>
-    </div>
-  </div>
-
-  <div class="campo">
-    <small>Bank Address</small>
-    <div class="linha">
-      <span class="valor">BANK ADDRESS</span>
-      <button onclick="copiarT7(this)">Copy</button>
-    </div>
-  </div>
-
-  <div class="aviso">
-    Send exactly $5.00 in USD. Please check any
-    transfer fees to ensure the full amount reaches
-    the recipient.
-
-    After completing the transfer, send your payment
-    receipt for subscription verification.
-  </div>
-
-  <div class="rodape">
-    T7 © 2026 — Premium Membership
-  </div>
-
+  <p class="affiliate-terms">
+    Commission amounts are subject to the applicable affiliate
+    terms and conditions. Only eligible and confirmed sales qualify.
+  </p>
 </div>
 
-<script>
-function copiarT7(button) {
-  const text = button.parentElement
-    .querySelector(".valor").textContent.trim();
+<style>
+.t7-affiliate {
+ 
+}
 
-  navigator.clipboard.writeText(text)
-    .then(() => {
-      const original = button.textContent;
-      button.textContent = "Copied!";
-      setTimeout(() => button.textContent = original, 1500);
-    })
-    .catch(() => alert("Unable to copy."));
+.bx-copy, .bx-check{
+  margin-left: -3px;
+  color: #fff;
+}
+
+.affiliate-icon {
+  width: 65px;
+  height: 65px;
+  border-radius: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #9333ea, #ec4899);
+  box-shadow: 0 8px 30px #9333ea44;
+  margin-bottom: 18px;
+}
+
+.affiliate-icon i {
+  font-size: 34px;
+  color: white;
+}
+
+.affiliate-tag {
+  display: inline-block;
+  font-size: 10px;
+  letter-spacing: 2px;
+  font-weight: 800;
+  color: #d8a5ff;
+  margin-bottom: 9px;
+}
+
+.t7-affiliate h2 {
+  font-size: 27px;
+  margin: 0 0 10px;
+  font-weight: 800;
+}
+
+.affiliate-description {
+  color: #aaa2b5;
+  font-size: 14px;
+  line-height: 1.6;
+  margin: 0;
+}
+
+.affiliate-earning {
+  margin: 24px 0;
+  padding: 22px 15px;
+  text-align: center;
+  border-radius: 18px;
+  background: linear-gradient(120deg, #7e22ce33, #ec489933);
+  border: 1px solid #c084fc44;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.affiliate-earning span {
+  font-size: 10px;
+  letter-spacing: 1.5px;
+  color: #d8b4fe;
+  font-weight: 800;
+}
+
+.affiliate-earning strong {
+  font-size: 43px;
+  line-height: 1.2;
+  color: #d8b4fe;
+  font-weight: 900;
+}
+
+.affiliate-earning small {
+  color: #c5b9d1;
+  font-size: 12px;
+}
+
+.affiliate-info {
+  margin: 25px 0;
+}
+
+.affiliate-info h3 {
+  font-size: 16px;
+  margin: 0 0 18px;
+}
+
+.affiliate-step {
+  display: flex;
+  align-items: flex-start;
+  gap: 13px;
+  margin-bottom: 19px;
+}
+
+.affiliate-step > i {
+  min-width: 39px;
+  height: 39px;
+  border-radius: 12px;
+  background: #a855f722;
+  color: #d8a5ff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 21px;
+}
+
+.affiliate-step strong {
+  display: block;
+  font-size: 13px;
+  margin: 1px 0 5px;
+}
+
+.affiliate-step p {
+  font-size: 12px;
+  color: #9992a3;
+  line-height: 1.5;
+  margin: 0;
+}
+
+.affiliate-link-area {
+  margin-top: 25px;
+}
+
+.affiliate-link-area label {
+  display: block;
+  color: #c8bdd3;
+  font-size: 12px;
+  margin-bottom: 9px;
+  font-weight: 600;
+}
+
+.affiliate-input {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px;
+  background: #ffffff0b;
+  border: 1px solid #ffffff18;
+  border-radius: 13px;
+}
+
+.affiliate-input input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  outline: none;
+  background: transparent;
+  color: #cdb6e8;
+  font-size: 12px;
+  padding: 9px 5px;
+}
+
+.affiliate-input button {
+  width: 43px;
+  height: 43px;
+  flex-shrink: 0;
+ align-items: center;
+ justify-items: center;
+  border: 0;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #9333ea, #ec4899);
+  color: white;
+  font-size: 21px;
+  display: grid;
+place-items: center;
+  cursor: pointer;
+  transition: .25s;
+}
+
+.affiliate-input button.copy-success {
+  background: #16a34a;
+}
+
+.copy-feedback {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  color: #4ade80;
+  font-size: 12px;
+  margin-top: 11px;
+}
+
+.copy-feedback.show {
+  display: flex;
+  animation: affiliateFade .25s ease;
+}
+
+@keyframes affiliateFade {
+  from {
+    opacity: 0;
+    transform: translateY(5px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.cakto-button {
+  width: 100%;
+  height: 50px;
+  margin-top: 22px;
+  border: 0;
+  border-radius: 13px;
+  background: linear-gradient(100deg, #9333ea, #db2777);
+  color: white;
+  font-size: 14px;
+  font-weight: 800;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  transition: .2s;
+}
+
+.cakto-button:active {
+  transform: scale(.98);
+}
+
+.cakto-button i {
+  font-size: 19px;
+}
+
+.affiliate-terms {
+  text-align: center;
+  font-size: 10px;
+  color: #777080;
+  line-height: 1.6;
+  margin: 17px 5px 0;
+}
+</style>
+
+<script>
+const T7_AFFILIATE_LINK = "https://cakto.app/C8r8vyF/";
+
+document.getElementById("affiliateLink").value = T7_AFFILIATE_LINK;
+
+async function copyAffiliateLink() {
+  const link = T7_AFFILIATE_LINK;
+  const button = document.getElementById("copyButton");
+  const feedback = document.getElementById("copyFeedback");
+
+  try {
+    if (navigator.clipboard && window.isSecureContext) {
+      await navigator.clipboard.writeText(link);
+    } else {
+      const input = document.createElement("textarea");
+      input.value = link;
+      input.style.position = "fixed";
+      input.style.opacity = "0";
+      document.body.appendChild(input);
+      input.select();
+
+      const copied = document.execCommand("copy");
+      input.remove();
+
+      if (!copied) throw new Error("Copy failed");
+    }
+
+    button.innerHTML = '<i class="bx bx-check" style="color:#fff;"></i>';
+    button.classList.add("copy-success");
+
+    feedback.innerHTML =
+      '<i class="bx bx-check-circle" style="color:#16a34a"></i> Link copied successfully!';
+    feedback.style.color = "#4ade80";
+    feedback.classList.add("show");
+
+    clearTimeout(window.affiliateCopyTimer);
+
+    window.affiliateCopyTimer = setTimeout(() => {
+      button.innerHTML = '<i class="bx bx-copy" style="color:#fff;"></i>';
+      button.classList.remove("copy-success");
+      feedback.classList.remove("show");
+    }, 2500);
+
+  } catch (error) {
+    feedback.innerHTML =
+      '<i class="bx bx-error-circle"></i> Unable to copy. Please copy manually.';
+    feedback.style.color = "#f87171";
+    feedback.classList.add("show");
+  }
+}
+
+function openCakto() {
+  window.open("https://app.cakto.com.br/", "_blank");
 }
 </script>
+</div>
   <div class="sale">
     <div style="display:flex; position: fixed; left: 0; right: 0; top: 0;
     justify-content: space-between; background:;
@@ -3709,36 +4069,44 @@ body {
 
 <div class="iframemdmChat">
   <div class="bokyandnd" onclick="abrirChathlobalVoltar()">
-   back
+   <div style="font-size:40px;">
+        <ion-icon name="chevron-back-outline"></ion-icon>
+      </div>
   </div>
   <iframe src="./chat.html"></iframe>
 </div>
 
 <div class="iframemdm">
   <div class="bokyandnd" onclick="HatsuneVoltar()">
-   back
+      <div style="font-size:40px;">
+        <ion-icon name="chevron-back-outline"></ion-icon>
+      </div>
   </div>
   <iframe src="./bob.html"></iframe>
+</div>
+
+<div class="admin">
+  <div class="bokyandnd" onclick="adminback()">
+      <div style="font-size:40px;">
+        <ion-icon name="chevron-back-outline"></ion-icon>
+      </div>
+  </div>
+  <iframe src="./receive.html"></iframe>
 </div>
 
 <style>
 
 .bokyandnd{
   position: fixed;
-  font-family: Arial, sans-serif;
   top: 0;
-  background:#7655DC6E;
-  font-size: 12px;
-  right: 0;
-  color:#7655dc;
-  border-radius:10px;
-  padding:5px 10px;
-  margin-top: 14px;
-  margin-right: 20px;
+  left: 0;
+  color:#fff;
+  margin-top: 12px;
+  margin-left: 10px;
   z-index: 999999999999;
 }
 
-.iframemdm, .iframemdmChat {
+.iframemdm, .iframemdmChat, .admin {
   position: fixed;
   inset: 0;
   width: 100%;
@@ -3752,7 +4120,7 @@ body {
   z-index: 999999999;
 }
 
-.iframemdm iframe, .iframemdmChat iframe {
+.iframemdm iframe, .iframemdmChat iframe, .admin iframe {
   position: absolute;
   inset: 0;
   width: 100%;
@@ -4846,7 +5214,7 @@ obstaculo.x -= velocidadeAtual * delta;
 
       </div>
     <div style="margin: 10px;" onclick="perfi()">
-      <img src="" id="setvidoresChat" width="45" height="45" onclick="" style="border-radius: 100px; border: 2px solid #9331e4; padding: 2px;"/>
+      <img src="" id="setvidoresChat" width="45" height="45" onclick="" style="border-radius: 100px; border: 2px solid #7C5CFF; padding: 2px;"/>
     </div>
     </div>
     <br>
@@ -4951,10 +5319,10 @@ obstaculo.x -= velocidadeAtual * delta;
       </div>
     </div>
 
-     <div class="unoP" onclick="abrirConversaHatsune()" style="opacity:;" data-nome="Hatsune Miku">
+     <div class="unoP" id="hatsune" onclick="abrirConversaHatsune()" style="display: none;" data-nome="Hatsune Miku">
       <div style="display: flex;">
         <div>
-              <img src="./bot/5c77c952-c184-1276-7602-7ba120ff0644.jpeg" width="65" height="65" style="border-radius:100px;
+              <img src="./bot/IMG_7753.jpeg" width="65" height="65" style="border-radius:100px;
         border:2px solid #232323; padding: 2px;"/>
         </div>
         <div style="margin-left:-20px; display: none; margin-top: 40px;">
@@ -5596,16 +5964,6 @@ carregarUsuarioGitHub();
 </div>
 </div>
 <br>
-
-<center>
-      <div class="wap" style="margin-top:5px; border-bottom:; width:80%;">
-      <div class="" style="border-radius: 5px; width: 100%;">
-       <img src="./trs/14a34c1f-08fe-5020-6383-61a36c018e54.jpeg" width="210"/>
-       <p style="color: #3193e4; text-decoration: underline; font-size: 11px;">Start a purchase with vedendor by WhatsApp</p>
-     </div>
-      </div>
-</center>
-
 <br>
 <style>
 .saco{
@@ -5679,8 +6037,512 @@ z-index: 9999999;
     width: 90%;
     text-align: center;
     margin: 0 auto 10px;
+    display: none;
   }
 </style>
+
+
+<link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
+
+<div class="premium-card">
+
+  <!-- HEADER -->
+  <div class="premium-top">
+
+    <div class="premium-icon">
+      <i class="bx bxs-crown" style="color: #fff;"></i>
+    </div>
+
+    <div class="premium-heading">
+      <span class="premium-label">T7 EXCLUSIVE</span>
+      <h2>Premium Plan</h2>
+      <p>Experience everything T7 has to offer.</p>
+    </div>
+
+    <span class="premium-badge">PREMIUM</span>
+
+  </div>
+
+  <div class="premium-divider"></div>
+
+  <!-- FEATURES -->
+  <div class="premium-section-title">
+    <span>Your exclusive benefits</span>
+    <span class="premium-count">10 features</span>
+  </div>
+
+  <div class="premium-features">
+
+    <div class="premium-feature">
+      <div class="feature-icon">
+        <i class="bx bx-check-shield"></i>
+      </div>
+      <div class="feature-info">
+        <strong>Exclusive Experience</strong>
+        <small>Access special T7 features.</small>
+      </div>
+      <i class="bx bx-check feature-check"></i>
+    </div>
+
+    <div class="premium-feature">
+      <div class="feature-icon">
+        <i class="bx bx-user-circle"></i>
+      </div>
+      <div class="feature-info">
+        <strong>Custom Profile</strong>
+        <small>More ways to personalize your profile.</small>
+      </div>
+      <i class="bx bx-check feature-check"></i>
+    </div>
+
+    <div class="premium-feature">
+      <div class="feature-icon">
+        <i class="bx bx-image"></i>
+      </div>
+      <div class="feature-info">
+        <strong>High-Quality Media</strong>
+        <small>Enjoy an enhanced media experience.</small>
+      </div>
+      <i class="bx bx-check feature-check"></i>
+    </div>
+
+    <div class="premium-feature">
+      <div class="feature-icon">
+        <i class="bx bx-palette"></i>
+      </div>
+      <div class="feature-info">
+        <strong>Advanced Customization</strong>
+        <small>Make everything match your style.</small>
+      </div>
+      <i class="bx bx-check feature-check"></i>
+    </div>
+
+    <div class="premium-feature">
+      <div class="feature-icon">
+        <i class="bx bx-message-rounded-dots"></i>
+      </div>
+      <div class="feature-info">
+        <strong>Exclusive Chat Features</strong>
+        <small>Special communication features.</small>
+      </div>
+      <i class="bx bx-check feature-check"></i>
+    </div>
+
+    <div class="premium-feature">
+      <div class="feature-icon">
+        <i class="bx bx-cloud-upload"></i>
+      </div>
+      <div class="feature-info">
+        <strong>Extra Storage</strong>
+        <small>Increased limits for supported features.</small>
+      </div>
+      <i class="bx bx-check feature-check"></i>
+    </div>
+
+    <div class="premium-feature">
+      <div class="feature-icon">
+        <i class="bx bx-bolt-circle"></i>
+      </div>
+      <div class="feature-info">
+        <strong>Enhanced Experience</strong>
+        <small>Enjoy more convenience across T7.</small>
+      </div>
+      <i class="bx bx-check feature-check"></i>
+    </div>
+
+    <div class="premium-feature">
+      <div class="feature-icon">
+        <i class="bx bx-star"></i>
+      </div>
+      <div class="feature-info">
+        <strong>Premium Badge</strong>
+        <small>Stand out with a special account badge.</small>
+      </div>
+      <i class="bx bx-check feature-check"></i>
+    </div>
+
+    <div class="premium-feature">
+      <div class="feature-icon">
+        <i class="bx bx-support"></i>
+      </div>
+      <div class="feature-info">
+        <strong>Priority Support</strong>
+        <small>Get priority assistance.</small>
+      </div>
+      <i class="bx bx-check feature-check"></i>
+    </div>
+
+    <div class="premium-feature">
+      <div class="feature-icon">
+        <i class="bx bx-gift"></i>
+      </div>
+      <div class="feature-info">
+        <strong>Premium Updates</strong>
+        <small>Access new premium benefits.</small>
+      </div>
+      <i class="bx bx-check feature-check"></i>
+    </div>
+
+  </div>
+
+  <div class="premium-security">
+    <i class="bx bx-lock-alt"></i>
+    Secure and protected payment
+  </div>
+
+</div>
+
+
+<!-- FIXED SUBSCRIPTION AREA -->
+
+
+
+<style>
+
+/* MAIN CARD */
+.bx, .feature-check{
+font-size: 30px;
+color: #7C5CFF;
+  
+}
+.premium-card {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 20px;
+  padding-bottom: 30px;
+  margin-bottom: 190px;
+  border-radius: 22px;
+  background: linear-gradient(145deg, #19121f, #100e16);
+  border: 1px solid #382344;
+  color: #fff;
+  font-family: inherit;
+  overflow: hidden;
+}
+
+/* HEADER */
+
+.premium-top {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  position: relative;
+}
+
+.premium-icon {
+  width: 58px;
+  height: 58px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 17px;
+  background: linear-gradient(135deg, #ff79c8, #9252ed);
+  color: white;
+  font-size: 36px;
+  box-shadow: 0 0 25px #c044ed45;
+}
+
+.premium-heading {
+  min-width: 0;
+}
+
+.premium-label {
+  color: #e68bdf;
+  font-size: 10px;
+  letter-spacing: 2px;
+  font-weight: 800;
+}
+
+.premium-top h2 {
+  font-size: 20px;
+  margin: 3px 0;
+  font-weight: 750;
+}
+
+.premium-top p {
+  font-size: 11px;
+  color: #a99aad;
+  margin: 0;
+}
+
+.premium-badge {
+  position: absolute;
+  right: 0;
+  top: 0;
+  font-size: 8px;
+  font-weight: 800;
+  color: #f2a1e9;
+  border: 1px solid #78418a;
+  background: #9c42c51a;
+  padding: 5px 8px;
+  border-radius: 20px;
+}
+
+/* DIVIDER */
+
+.premium-divider {
+  height: 1px;
+  background: #382442;
+  margin: 22px 0;
+}
+
+/* SECTION TITLE */
+
+.premium-section-title {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 14px;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.premium-count {
+  color: #b5a1bf;
+  font-weight: 400;
+  font-size: 10px;
+}
+
+/* FEATURES */
+
+.premium-features {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.premium-feature {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding: 13px;
+  border-radius: 14px;
+  background: linear-gradient(110deg, #211729, #19131f);
+  border: 1px solid #382443;
+  transition: .2s;
+}
+
+/* BIGGER ICONS */
+
+.feature-icon {
+  width: 43px;
+  height: 43px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 13px;
+  background: linear-gradient(145deg, #392044, #28182f);
+  color: #e17bdb;
+  font-size: 28px;
+}
+
+.feature-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.feature-info strong {
+  display: block;
+  font-size: 12px;
+  font-weight: 650;
+  color: #fff;
+}
+
+.feature-info small {
+  display: block;
+  color: #a18cae;
+  font-size: 10px;
+  margin-top: 5px;
+}
+
+.feature-check {
+  font-size: 22px;
+  flex-shrink: 0;
+}
+
+/* SECURITY */
+
+.premium-security {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 7px;
+  color: #a18cae;
+  font-size: 11px;
+  margin-top: 23px;
+}
+
+.premium-security i {
+  font-size: 19px;
+  color: #e17bdb;
+}
+
+/* FIXED AREA */
+
+.premium-fixed {
+
+  position: fixed !important;
+
+  left: 0 !important;
+
+  right: 0 !important;
+  background: #000;
+
+  bottom: 0 !important;
+
+
+  width: 100% !important;
+
+  max-width: 100% !important;
+
+  z-index: 2147483647 !important;
+
+  transform: none !important;
+
+  margin: 0 !important;
+
+  padding-bottom: calc(14px + env(safe-area-inset-bottom));
+
+  box-sizing: border-box;
+  display: none;
+}
+
+
+/* FIXED TEXT */
+
+.premium-fixed-text {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 14px;
+}
+
+.premium-fixed-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.premium-fixed-title i {
+  font-size: 23px;
+  color: #ed87df;
+}
+
+.premium-fixed-title strong {
+  font-size: 13px;
+  color: #fff;
+}
+
+.premium-fixed-text > span {
+  font-size: 11px;
+  color: #b5a1bf;
+}
+
+/* SUBSCRIBE BUTTON */
+
+.premium-subscribe {
+  width: 100%;
+  min-height: 58px;
+  padding: 0 17px;
+
+  border: none;
+  border-radius: 15px;
+
+  background: linear-gradient(
+    105deg,
+    #ff79c8 0%,
+    #d45ce8 48%,
+    #9252ed 100%
+  );
+
+  color: #fff;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 9px;
+
+  font-family: inherit;
+  cursor: pointer;
+
+  box-shadow: 0 5px 22px #bc4bdb40;
+  transition: .2s;
+}
+
+.premium-subscribe:active {
+  transform: scale(.97);
+}
+
+.premium-subscribe > span {
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.premium-button-price {
+  margin-left: auto;
+  display: flex;
+  align-items: baseline;
+  gap: 4px;
+}
+
+.premium-button-price strong {
+  font-size: 19px;
+  font-weight: 900;
+}
+
+.premium-button-price small {
+  font-size: 11px;
+  font-weight: 500;
+}
+
+.premium-subscribe > i {
+  font-size: 27px;
+}
+
+/* BOTTOM TEXT */
+
+.premium-fixed-safe {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 6px;
+
+  color: #a18cae;
+  font-size: 10px;
+  margin-top: 11px;
+}
+
+.premium-fixed-safe i {
+  color: #e17bdb;
+  font-size: 17px;
+}
+
+</style>
+<center>
+      <div class="wap" style="margin-top:-40%; border-bottom:; width:80%;">
+      <div class="" style="border-radius: 5px; width: 100%;">
+       <img src="./trs/14a34c1f-08fe-5020-6383-61a36c018e54.jpeg" width="210"/>
+       <p style="color: #3193e4; text-decoration: underline; font-size: 11px;">Start a purchase with vedendor by WhatsApp</p>
+     </div>
+      </div>
+</center>
+
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<script>
+function assinarPremium() {
+window.open(
+"https://pay.cakto.com.br/6idfpfp_1400305",
+"_blank"
+);
+}
+
+</script>
+
 <div class="gsjwbdb">
 <div class="bords">
   
@@ -6129,6 +6991,7 @@ function copiarTextoSol() {
          document.querySelector(".server").style.display = "block";
          document.querySelector(".painel").style.display = "block";
          document.querySelector(".uaifi").style.display = "flex";
+         document.querySelector(".premium-fixed").style.display = "none";
 
        //  document.getElementById("audio2").play();
          if(maraA.classList.toggle("ativo")){
@@ -6402,7 +7265,10 @@ By accessing or using this website, you agree to these terms.
      <div style="display:; text-align: left; width: 100%;">
      <p style="font-size:14px; display: none;">Wallet : </p>
     <div class="coisxmsem" style="padding:0px 10px;">
-      <span class="nobre">Anônimo</span>
+      <div style="display: flex;">
+       <span class="nobre">Anônimo</span>
+       <div class="seloV" style="margin-left:1px;"></div>
+      </div>
       <!--div class="seloV" style="margin-left:1px;"></div-->
    <br>
       <p class="nobreid" style="font-size :11px; opacity:0.6;">id: ...</p>
@@ -6439,6 +7305,20 @@ By accessing or using this website, you agree to these terms.
         <p><ion-icon name="chevron-forward-outline"></ion-icon></p>
       </div>
     </div>
+    <div class="coisxmem" onclick="admin()">
+      <div style="display:flex;">
+          <div class="zx" style="background: #6DE180;">
+            <box-icon style="fill:#fff;" type='solid' name='store-alt'></box-icon>
+        </div>
+        <div style="margin:5px 10px;">
+       <span>Admin</span>
+        </div>
+      </div>
+ <div style="margin-left:10px; margin-top: 5px;">
+        <p><ion-icon name="chevron-forward-outline"></ion-icon></p>
+      </div>
+    </div>
+
     </script>
        <div class="coisxmem" onclick="ndjejfuu()">
          <div style="display:flex;">
@@ -6499,7 +7379,7 @@ By accessing or using this website, you agree to these terms.
         document.querySelector(".mskeurr").classList.toggle("ativo");
       }
     </script>
-        <div class="coisxmem" onclick="andorid()">
+        <div class="coisxmem" id="plansjdj" onclick="andorid()">
          <div style="display:flex;">
            <div class="zx">
              <box-icon type='solid' style="fill:#fff;" name='star' ></box-icon>
@@ -6520,7 +7400,7 @@ By accessing or using this website, you agree to these terms.
          <!--ion-icon name="sparkles"></ion-icon-->
        </div>
        <div style="margin:5px 10px;">
-     <p>Payment USD</p>
+     <p>Your affiliate link</p>
        </div>
      </div>
 <div style="margin-left:10px; margin-top: 5px;">
@@ -6867,7 +7747,7 @@ padding-bottom:120px;
   <div class="kli" style="width: 30px;"></div>
 </div> 
 <div style="display:flex; margin-top:10px; margin-left: 10px;">
-  <h2 style="font-weight: 600; color: #7c5cff">SECTION T 7</h2>
+  <h2 style="font-weight: bold; color: #fff; letter-spacing: -2px;">SECTION T 7</h2>
 </div>
 </div>
          <div class="escuras" onclick="" style="text-align:; display:none; margin-top: 20px;">
@@ -7200,91 +8080,342 @@ document.querySelector(".youProf").style.display = "block";
 
 .paid{
   position: fixed;
-  backdrop-filter: blur(10px);
-  transform: translateY(2890px);
+  /*transform: translateY(2890px);*/
+  background: #111318;
  transition: 0.5s;
   left: 0;
   right: 0;
-  top: 20px;
+  top:0;
+  overflow: scroll;
   border-top: 1px solid #232323;
   border-top-left-radius: 50px;
   border-top-right-radius: 50px;
-  z-index: 80;
+  z-index: 9999999999;
+  display: none;
  bottom: 0;
 }
 
 .paid.ativo{
-  transform: translateY(0px);
+  /*transform: translateY(0px);*/
+  display: block;
   transition:0.5s;
+}
+
+.slaao{
+  position:fixed;
+  left: 40px;
+  top: 20px;
+  padding: 10px;
+  text-align: left;
+  right: 0;
+  z-index: 999999999;
 }
 </style>
 
 <div class="paid">
-  <div class="" style="width: 90%; text-align: end; padding:10px;">
-    <span style="font-size: 40px;" onclick="Paid()">
-      <ion-icon style="font-size: 40px;" name="close-circle-outline"></ion-icon>
-    </span>
+      <div class="slaao">
+        <div onclick="rmdkrkd()">
+        <p>back</p>
+        </div>
+    </div>
+<div class="premium-sucesso">
+
+  <div class="premium-icone">
+    <svg viewBox="0 0 24 24" width="34" height="34" fill="none">
+      <path class="premium-check-path"
+        d="M5 12.5L10 17L20 7"
+        stroke="#3193e4"
+        stroke-width="2.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"/>
+    </svg>
   </div>
-  <script>
-    function Paid(){
-      document.querySelector(".paid").classList.toggle("ativo");
-    }
-  </script>
-  <br>
-  <br>
-  <br>
-  <br>
-  <h2>Whmer Section 01</h2>
-  <span style="opacity: 0.6;">You are in the pro version</span>
-  <br>
-  <br>
-  <div class="batista2" style="border:1px solid #000; z-index:1; display:;
-width:150px; padding:10px; color:#000; background:#00c853;
-border-radius:3px; position:relative;">
-  <p style="font-size:14px;">Version Paid</p>
-</div>
-  <br>
 
-  <br>
-  <br>
-  <br>
-  <br>
-  <div style="text-align: left;">
-    <div style="display:flex;">
+  <span class="premium-tag">T7 PREMIUM ACTIVATED</span>
+
+  <h2>Congratulations!</h2>
+
+  <p class="premium-descricao">
+    Your purchase was successful, and your activation code
+    has been redeemed successfully. Welcome to the
+    <strong>T7 Premium</strong> experience!
+  </p>
+
+  <div class="premium-divisor"></div>
+
+  <h3>Your Premium benefits</h3>
+
+  <div class="premium-beneficios">
+
+    <div class="premium-beneficio">
+      <span class="premium-check">✓</span>
       <div>
-        <div style="background: #9331e4; border:1px solid #aaa; margin-top: 7px; height: 10px; width:10px; border-radius:10px;">
-          
-        </div>
+        <strong>Premium badge</strong>
+        <small>Show your exclusive verified Premium status.</small>
       </div>
-    <div style="margin-left:10px;">
-      <span style="color: #9331e4;;">Verification</span><br>
-      <span>You won the verified seal.</span>
-    </div>  
     </div>
-    <br>
-      <div style="display:flex;">
+
+    <div class="premium-beneficio">
+      <span class="premium-check">✓</span>
       <div>
-        <div style="background: #9331e4; border:1px solid #aaa; margin-top: 7px; height: 10px; width:10px; border-radius:10px;">
-          
-        </div>
+        <strong>Exclusive features</strong>
+        <small>Access special features available to Premium members.</small>
       </div>
-    <div style="margin-left:10px;">
-      <span style="color:#9331e4;">Find users</span><br>
-      <span>You gained the freedom to get the users' loc.</span>
-
-    </div>  
     </div>
 
-  </div><br><br>
-<p style="font-size: 12px; border: 1px solid #232323; padding: 10px;">Your code is valid in 3 sections, after 3 sections you should get a new code. Each section you get two new tools for the code.</p>
+    <div class="premium-beneficio">
+      <span class="premium-check">✓</span>
+      <div>
+        <strong>Enhanced experience</strong>
+        <small>Enjoy a more exclusive T7 experience.</small>
+      </div>
+    </div>
+
+    <div class="premium-beneficio">
+      <span class="premium-check">✓</span>
+      <div>
+        <strong>Premium access</strong>
+        <small>Unlock the benefits included in your Premium plan.</small>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="premium-final">
+    <strong>Thank you for choosing T7!</strong>
+    <p>Your Premium journey starts now.</p>
+  </div>
+
 </div>
 
-    <div style="margin-top: -6px; display:none; margin-left: 20px; background: #00c853; border-radius:10px; padding: 5px ;
-    border: 3px solid #000; width:80px; z-index: 90;">
-      <p style="color:#000;">paid</p>
-    </div>
-    </center>
+<style>
+.premium-sucesso {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 25px 20px;
+  color: #fff;
+  font-family: inherit;
+  text-align: center;
+  overflow: hidden;
+  position: relative;
+  animation: premiumEntrada .8s cubic-bezier(.16,1,.3,1) both;
+}
 
+@keyframes premiumEntrada {
+  from {
+    opacity: 0;
+    transform: translateY(25px) scale(.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.premium-icone {
+  width: 65px;
+  height: 65px;
+  border-radius: 50%;
+  background: rgba(49,147,228,.12);
+  border: 1px solid rgba(49,147,228,.35);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 17px;
+  animation: premiumFlutuar 3s ease-in-out infinite,
+             premiumBrilho 2.5s ease-in-out infinite;
+}
+
+@keyframes premiumFlutuar {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-5px); }
+}
+
+@keyframes premiumBrilho {
+  0%, 100% {
+    box-shadow: 0 0 0 rgba(49,147,228,0);
+  }
+  50% {
+    box-shadow: 0 0 24px rgba(49,147,228,.3);
+  }
+}
+
+.premium-check-path {
+  stroke-dasharray: 30;
+  stroke-dashoffset: 30;
+  animation: premiumDesenhar .8s .4s ease forwards;
+}
+
+@keyframes premiumDesenhar {
+  to { stroke-dashoffset: 0; }
+}
+
+.premium-tag {
+  display: inline-block;
+  font-size: 10px;
+  letter-spacing: 2px;
+  color: #3193e4;
+  font-weight: 800;
+  animation: premiumTexto .7s .3s both;
+}
+
+.premium-sucesso h2 {
+  font-size: 25px;
+  margin: 10px 0;
+  font-weight: 800;
+  animation: premiumTexto .7s .4s both;
+}
+
+.premium-descricao {
+  color: #999faa;
+  font-size: 13px;
+  line-height: 1.7;
+  margin: 0 auto;
+  max-width: 350px;
+  animation: premiumTexto .7s .5s both;
+}
+
+.premium-descricao strong {
+  color: #fff;
+}
+
+@keyframes premiumTexto {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.premium-divisor {
+  height: 1px;
+  background: #292d35;
+  margin: 23px 0;
+  transform-origin: center;
+  animation: premiumLinha .8s .5s both;
+}
+
+@keyframes premiumLinha {
+  from { transform: scaleX(0); opacity: 0; }
+  to { transform: scaleX(1); opacity: 1; }
+}
+
+.premium-sucesso h3 {
+  font-size: 15px;
+  text-align: left;
+  margin: 0 0 15px;
+  animation: premiumTexto .6s .6s both;
+}
+
+.premium-beneficios {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.premium-beneficio {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-align: left;
+  padding: 13px;
+  border-radius: 12px;
+  background: #191c23;
+  border: 1px solid #292d35;
+  opacity: 0;
+  animation: premiumBeneficio .65s cubic-bezier(.16,1,.3,1) forwards;
+  transition: border-color .3s, background .3s;
+}
+
+.premium-beneficio:nth-child(1) { animation-delay: .65s; }
+.premium-beneficio:nth-child(2) { animation-delay: .8s; }
+.premium-beneficio:nth-child(3) { animation-delay: .95s; }
+.premium-beneficio:nth-child(4) { animation-delay: 1.1s; }
+
+@keyframes premiumBeneficio {
+  from {
+    opacity: 0;
+    transform: translateX(-18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.premium-beneficio:active {
+  border-color: #3193e4;
+  background: #202936;
+}
+
+.premium-check {
+  width: 25px;
+  height: 25px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: rgba(49,147,228,.14);
+  color: #3193e4;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  font-weight: bold;
+}
+
+.premium-beneficio strong {
+  display: block;
+  font-size: 13px;
+  margin-bottom: 4px;
+}
+
+.premium-beneficio small {
+  display: block;
+  color: #9298a4;
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.premium-final {
+  margin-top: 22px;
+  padding: 16px;
+  border-radius: 13px;
+  background: rgba(49,147,228,.09);
+  animation: premiumTexto .8s 1.2s both;
+}
+
+.premium-final strong {
+  color: #3193e4;
+  font-size: 13px;
+}
+
+.premium-final p {
+  color: #9298a4;
+  font-size: 12px;
+  margin: 6px 0 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .premium-sucesso *,
+  .premium-sucesso {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+</style>
+
+
+</div>
+    <script>
+      function rmdkrkd(){
+ // document.querySelector(".premium-sucesso").style.display = "none";
+  document.querySelector(".paid").style.display = "none";
+      }
+    </script>
+        </center>
 
     <script>
       function valet(){
@@ -7424,163 +8555,82 @@ function pixR(){
 
 
 <script>
-const WS_WHMER = "wss://cc-6t67.onrender.com";
+
+const CODIGO_OFF = "QERD";
 
 const inputCodigo = document.getElementById("codigoVerificacao");
 const btnVerificar = document.getElementById("btnVerificar");
 const statusCodigo = document.getElementById("statusVerificacao");
-const batista = document.querySelector(".batista");
-const batista2 = document.querySelector(".batista2");
 
+function ativarPremiumOff() {
+  const batista = document.querySelector(".batista");
+  const batista2 = document.querySelector(".batista2");
+
+  document.querySelector(".plan").style.display = "none";
+
+  const listo = document.querySelector(".listo");
+  listo.style.display = "block";
+  listo.classList.remove("ativo");
+
+  const seloV = document.querySelector(".seloV");
+
+  if (seloV && !document.getElementById("meuSeloVerificado")) {
+    const selo = document.createElement("span");
+
+    selo.id = "meuSeloVerificado";
+    selo.title = "Usuário verificado";
+
+    selo.innerHTML = `
+      <svg viewBox="0 0 18 18" width="15" height="15"
+        xmlns="http://www.w3.org/2000/svg">
+        <polygon fill="#3193e4"
+          points="9,16 7.1,16.9 5.8,15.2 3.7,15.1 3.4,13 1.5,12 2.2,9.9 1.1,8.2 2.6,6.7 2.4,4.6 4.5,4 5.3,2 7.4,2.4 9,1.1 10.7,2.4 12.7,2 13.6,4 15.6,4.6 15.5,6.7 17,8.2 15.9,9.9 16.5,12 14.7,13 14.3,15.1 12.2,15.2 10.9,16.9"/>
+        <polygon fill="#000"
+          points="13.1,7.3 12.2,6.5 8.1,10.6 5.9,8.5 5,9.4 8,12.4"/>
+      </svg>
+    `;
+
+    seloV.appendChild(selo);
+  }
+
+  if (batista) batista.style.display = "none";
+  if (batista2) batista2.style.display = "block";
+
+  document.querySelector(".mskeurr")?.classList.add("ativo");
+  document.querySelector(".paid")?.classList.add("ativo");
+  document.getElementById("hatsune").style.display = "flex";
+  document.getElementById("plansjdj").style.display = "none";
+  document.querySelector(".drogas").style.display = "block";
+  //const batista3 = document.querySelector(".batista3");
+  //if (batista3) batista3.style.display = "block";
+
+  window.dispatchEvent(
+    new CustomEvent("whmerVerificado", {
+      detail: {
+        sucesso: true,
+        codigo: CODIGO_OFF,
+        modo: "offline"
+      }
+    })
+  );
+}
 
 btnVerificar.addEventListener("click", () => {
   const codigo = inputCodigo.value.trim().toUpperCase();
 
-  if (codigo.length !== 4) {
-    statusCodigo.textContent = "Enter a 4-character code.";
+  if (codigo !== CODIGO_OFF) {
+    statusCodigo.textContent = "Invalid code.";
     statusCodigo.style.color = "#ff4444";
     return;
   }
 
-  // Reutiliza a conexão do chat, se ela já existir.
-  const socketAtual =
-    window.wsc ||
-    window.wds ||
-    window.socket;
+  statusCodigo.textContent = "Code accepted!";
+  statusCodigo.style.color = "#00c853";
 
-  if (
-    socketAtual &&
-    socketAtual.readyState === WebSocket.OPEN
-  ) {
-    enviarCodigo(socketAtual, codigo);
-    return;
-  }
+  inputCodigo.value = "";
 
-  // Cria uma conexão própria caso não exista uma conexão aberta.
-  const socketResgate = new WebSocket(WS_WHMER);
-
-  statusCodigo.textContent = "Connecting to server...";
-  statusCodigo.style.color = "#aaa";
-
-  socketResgate.onopen = () => {
-    enviarCodigo(socketResgate, codigo);
-  };
-
-  socketResgate.onmessage = (event) => {const batista = document.querySelector(".batista");
-
-    try {
-      const data = JSON.parse(event.data);
-
-      if (data.tipo === "conectado") {
-        socketResgate.send(JSON.stringify({
-          tipo: "verificar",
-          codigo
-        }));
-      }
-
-      if (data.tipo === "resultadoVerificacao") {
-        mostrarResultado(data);
-
-        if (data.sucesso) {
-          const seloV = document.querySelector(".seloV");
-          const selo = document.createElement("span");
-             document.querySelector(".plan").style.display = "none";
-             //if(document.querySelector(".listo").classList.toggle("ativo")){
-               document.querySelector(".listo").style.display = "block";
-              
-               if(document.querySelector(".listo").classList.toggle("ativo")){
-                 document.querySelector(".listo").classList.toggle("ativo");
-               }
-        //     }
-    selo.id = "meuSeloVerificado";
-
-    selo.title = "Usuário verificado";
-
-    selo.innerHTML = `
-
-      <svg viewBox="0 0 18 18" width="15" height="15"
-
-           xmlns="http://www.w3.org/2000/svg">
-
-        <polygon fill="#3193e4"
-
-          points="9,16 7.1,16.9 5.8,15.2 3.7,15.1 3.4,13 1.5,12 2.2,9.9 1.1,8.2 2.6,6.7 2.4,4.6 4.5,4 5.3,2 7.4,2.4 9,1.1 10.7,2.4 12.7,2 13.6,4 15.6,4.6 15.5,6.7 17,8.2 15.9,9.9 16.5,12 14.7,13 14.3,15.1 12.2,15.2 10.9,16.9"/>
-
-        <polygon fill="#000"
-
-          points="13.1,7.3 12.2,6.5 8.1,10.6 5.9,8.5 5,9.4 8,12.4"/>
-
-      </svg>
-
-    `;
-
-    // Exibe temporariamente o selo na página para testar
-
-  seloV.appendChild(selo);
-  
-batista.style.display = "none";
-//document.querySelector(".cash").style.display = "block";
-          batista2.style.display = "block";
-          document.querySelector(".mskeurr").classList.toggle("ativo")
-        document.querySelector(".paid").classList.toggle("ativo")
-          document.querySelector(".batista3").style.display = "block"
-    //selo.style.cssText = "position:fixed;top:20px;right:20px;z-index:999999;";
-
-
-          
-          window.dispatchEvent(
-            new CustomEvent("whmerVerificado", {
-              detail: data
-            })
-          );
-        }
-
-        socketResgate.close();
-      }
-    } catch (erro) {
-      statusCodigo.textContent = "Server response error.";
-      statusCodigo.style.color = "#ff4444";
-    }
-  };
-
-  socketResgate.onerror = () => {
-    statusCodigo.textContent = "Could not connect to server.";
-    statusCodigo.style.color = "#ff4444";
-  };
-
-  socketResgate.onclose = () => {
-    // A conexão exclusiva do resgate foi encerrada.
-  };
+  ativarPremiumOff();
 });
-
-function enviarCodigo(socket, codigo) {
-  if (socket.readyState !== WebSocket.OPEN) {
-    statusCodigo.textContent = "Server is not connected.";
-    statusCodigo.style.color = "#ff4444";
-    return;
-  }
-
-  statusCodigo.textContent = "Checking code...";
-  statusCodigo.style.color = "#aaa";
-
-  socket.send(JSON.stringify({
-    tipo: "verificar",
-    codigo
-  }));
-}
-
-function mostrarResultado(data) {
-  statusCodigo.textContent = data.mensagem;
-  statusCodigo.style.color =
-    data.sucesso ? "#00c853" : "#ff4444";
-
-  if (data.sucesso) {
-    inputCodigo.value = "";
-
-    // Opcional: fechar a janela após o resgate.
-    // remotu();
-  }
-}
 
 inputCodigo.addEventListener("input", () => {
   inputCodigo.value = inputCodigo.value
@@ -9489,8 +10539,7 @@ border:none;
 
 .mudar{
   text-align: center;
-  background:#0C0C0CB5;
-  backdrop-filter: blur(10px);
+  background:#000;
   position:absolute;
   padding-bottom: 50px;
   left: 0;
@@ -9661,7 +10710,6 @@ function perfiD(){
 <div style="margin-left:10px;">
   <div style="display:flex;">
   <strong id="meuNome" style="white-space:nowrap; width:; overflow:;">Anônimo</strong>
-  <div class="seloV" style="margin-left:1px;"></div>
   </div>
 
       <span id="status">
@@ -11321,6 +12369,7 @@ window.addEventListener("load", () => {
   conteudo.style.display = "block";
   setTimeout(() => {
   document.querySelector(".plan").classList.toggle("ativo");
+  document.querySelector(".premium-fixed").style.display = "inline"
   }, 1000 )
   
   const solona = document.querySelector(".solana");
@@ -11331,6 +12380,7 @@ window.addEventListener("load", () => {
 
 function andorid(){
   document.querySelector(".plan").classList.toggle("ativo");
+  document.querySelector(".premium-fixed").style.display = "block";
   document.querySelector(".painel").style.display = "none";
   document.querySelector(".uaifi").style.display = "none";
   document.querySelector(".solana").classList.toggle("ativo");
@@ -11619,7 +12669,7 @@ inoutf.addEventListener("change", () => {
 (() => {
   const div = document.querySelector(".batista2");
   if (!div) {
-    alert("Não encontrei a div .batista2");
+   // alert("Não encontrei a div .batista2");
     return;
   }
   function explodirEstilhacos(x, y) {
@@ -11770,6 +12820,21 @@ document.querySelector(".iframemdm").style.display = "block";
        document.querySelector(".Servidores").style.display = "none";
         document.querySelector(".contador-mensagens").textContent = "0"
         document.querySelector(".contador-mensagens").style.display = "none"
+}
+
+function admin(){
+document.querySelector(".admin").style.display = "block";
+       document.querySelector(".painel").style.display = "none";
+  document.querySelector(".uaifi").style.display = "none";
+    //   document.querySelector(".Servidores").style.display = "none";
+     //   document.querySelector(".contador-mensagens").textContent = "0"
+       // document.querySelector(".contador-mensagens").style.display = "none"
+}
+
+function adminback(){
+  document.querySelector(".admin").style.display = "none";
+  document.querySelector(".uaifi").style.display = "flex";
+  document.querySelector(".painel").style.display = "block";
 }
 
 function abrirChathlobal() {

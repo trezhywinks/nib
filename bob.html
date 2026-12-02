@@ -54,11 +54,12 @@ body {
 
 <div class="chat">
   <header class="header">
+    <div class="miller">
     <div style="margin-top:-3px;">
-      <img src="./bot/5c77c952-c184-1276-7602-7ba120ff0644.jpeg" width="35" height="35" class="atitude"/>
+      <img src="./bot/IMG_7753.jpeg" width="35" height="35" class="atitude"/>
     </div>
-    <div style="display: flex; margin-top:-3px;">
-      <div>
+    <div style="display: flex; class margin-top:-3px;">
+      <div style="margin-top: -3px;">
         <p>Hatsune Miku Bot</p>
         <span style="font-size:10px;">Bot integrado • Online</span>
       </div>
@@ -76,6 +77,7 @@ body {
           points="13.1,7.3 12.2,6.5 8.1,10.6 5.9,8.5 5,9.4 8,12.4"/>
 
       </svg>
+      </div>
       </div>
   </div>
   </header>
@@ -1003,19 +1005,19 @@ botselo.innerHTML = `<svg viewBox="0 0 18 18" width="13" height="13"
   `
   
   imgnsnend.innerHTML = `
-  <img src="./bot/5c77c952-c184-1276-7602-7ba120ff0644.jpeg" style="border-radius:" width="90" height="90" alt="" />
+  <img src="./bot/124c1d40-ddd9-36fb-0ea4-a9b133901a35.jpeg" style="border-radius:" width="50" height="50" alt="" />
   `
-  imgnsnend.style.marginLeft = "40px"
+  imgnsnend.style.marginLeft = "40px";
   citacao.className = "citacao";
-  citacao.style.overflow = "hidden";
-  citacao.style.padding = "0";
+ // citacao.style.overflow = "hidden";
+//  citacao.style.padding = " 20px";
   //citacao.style.margin = "-10px 10px 10px";
   citacaoT.style.display = "flex";
   //citacaoT.style.overflow = "hidden";
   citacaoT.style.justifyContent = "space-between";
   
   const nome = document.createElement("strong");
-  nome.textContent = "Grupo • T7.000";
+  nome.textContent = "Você";
   nome.style.width = "100%"
   
   const texto = document.createElement("p");
@@ -1025,7 +1027,7 @@ botselo.innerHTML = `<svg viewBox="0 0 18 18" width="13" height="13"
   const nameuser = document.createElement("div");
   
   imlfoto.innerHTML = `<img src="${fotoSalva}" alt="" height="30" width="30" style="border-radius:100px;"/>`
-  nameuser.innerHTML = `<p>Usuário</p><p>comando ${mensagemOriginal}</p>`;
+  nameuser.innerHTML = `<p>${mensagemOriginal}</p>`;
   
   nameuser.style.marginLeft = "10px";
   nameuser.style.marginTop = "-5px";
@@ -1039,7 +1041,7 @@ botselo.innerHTML = `<svg viewBox="0 0 18 18" width="13" height="13"
   iml.append(nameuser);
   citacaotudo.append(nome, iml);
   // citacao.append(citacaotudo, imgnsnend);
-  citacaoT.append(citacaotudo, imgnsnend);
+  citacaoT.append(citacaotudo);
   
  // const nome = document.createElement("strong");
   //nome.textContent = "Você";
@@ -1047,11 +1049,11 @@ botselo.innerHTML = `<svg viewBox="0 0 18 18" width="13" height="13"
  // const texto = document.createElement("p");
 //  texto.textContent = mensagemOriginal;
 
-  citacao.append(citacaoT, iml);
+ // citacao.append(iml);
 
   // Imagem
   const imagem = document.createElement("img");
-  imagem.src = "./bot/output.jpeg";
+  imagem.src = "./bot/IMG_7630.png";
   imagem.className = "case-image";
   imagem.style.borderRadius = "10px";
   // Conteúdo
@@ -1092,7 +1094,7 @@ const time = document.createElement("span");
 
   conteudo.append(titulo,  descricao, cmgtodos, descricaodois, botao, time);
 
-  bubble.append(divBot, citacao, imagem, conteudo);
+  bubble.append(divBot, imagem, conteudo);
 
   messages.appendChild(bubble);
   messages.scrollTop = messages.scrollHeight;
@@ -1972,7 +1974,7 @@ citacaobutao.innerHTML = `
   `
  
   imgnsnend.innerHTML = `
-  <img src="./toq/IMG_7296.jpeg" style="border-radius:5px;" width="50" alt="" />
+  <img src="./bot/dc737439-53a8-a315-cc6e-bcb6c03e7b42.jpeg" style="border-radius:5px;" width="90" height="60" alt="" />
   `
   citacao.className = "citacao";
   citacao.style.margin = "-10px 10px 10px";
@@ -1980,7 +1982,7 @@ citacaobutao.innerHTML = `
  citacaoT.style.justifyContent = "space-between";
  
   const nome = document.createElement("strong");
-  nome.textContent = "WhatsApp • dRëqi 𒉭";
+  nome.textContent = "Group • PwT7";
 
   const texto = document.createElement("p");
   const anerto  = document.createElement("p");
@@ -1997,7 +1999,7 @@ citacaotudo.append(nome, texto, anerto);
 
   // Imagem
   const imagem = document.createElement("img");
-  imagem.src = "./bot/output.jpeg";
+  imagem.src = "./bot/IMG_7630.png";
   imagem.className = "case-image";
   imagem.width = 100
 
@@ -2013,7 +2015,7 @@ citacaotudo.append(nome, texto, anerto);
 
   const cmg = document.createElement("div");
  
- cmg.innerHTML = "<p>Criado & Desenvolvido por dreq</p>"
+ cmg.innerHTML = "<p>Criado & Desenvolvido pelo sistema</p>"
   const botao = document.createElement("button");
   botao.textContent = "Conversar no Telegram";
 
@@ -2031,7 +2033,7 @@ const time = document.createElement("span");
   };
 
 
-  conteudo.append(titulo, descricao, cmg, botao, time);
+  conteudo.append(descricao, cmg, botao, time);
 
   bubble.append(divBot, citacao, imagem, conteudo);
 
