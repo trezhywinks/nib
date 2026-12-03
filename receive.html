@@ -4,1226 +4,840 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#080808">
-<title>T7 | Applications Dashboard</title>
+<title>T7 Admin Dashboard</title>
 
 <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
 
 <style>
 * {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
-
-:root {
-    --bg: #080808;
-    --card: #111;
-    --border: #252525;
-    --muted: #999;
-    --blue: #388cff;
-    --green: #43d995;
-    --red: #ff5555;
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
 }
 
 body {
-    background: var(--bg);
-    color: white;
-    font-family: Arial, sans-serif;
-    min-height: 100vh;
+  background: #08090d;
+  color: #f5f5f7;
+  font-family: Arial, sans-serif;
+  min-height: 100vh;
 }
 
 button, input {
-    font: inherit;
+  font: inherit;
 }
 
-.page {
-    width: 100%;
-    max-width: 900px;
-    margin: auto;
-    padding: 24px 17px 50px;
+button {
+  cursor: pointer;
 }
 
-/* HEADER */
-
-.header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 35px;
+header {
+  height: 65px;
+  padding: 0 22px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid #20222b;
+  background: #0c0d12;
+  position: sticky;
+  top: 0;
+  z-index: 5;
 }
 
-.brand {
-    display: flex;
-    align-items: center;
-    gap: 11px;
+.logo {
+  font-size: 21px;
+  font-weight: 900;
+  letter-spacing: 2px;
 }
 
-.brand-icon {
-    width: 42px;
-    height: 42px;
-    border-radius: 13px;
-    display: grid;
-    place-items: center;
-    background: linear-gradient(145deg, #398dff, #0754c9);
-    font-size: 23px;
-}
-
-.brand h1 {
-    font-size: 19px;
-    letter-spacing: 2px;
-}
-
-.brand p {
-    color: var(--muted);
-    font-size: 10px;
-    margin-top: 4px;
-}
-
-.connection {
-    display: flex;
-    align-items: center;
-    gap: 7px;
-    padding: 9px 12px;
-    border: 1px solid var(--border);
-    border-radius: 30px;
-    background: #111;
-    color: #aaa;
-    font-size: 10px;
-}
-
-.dot {
-    width: 7px;
-    height: 7px;
-    background: #777;
-    border-radius: 50%;
-}
-
-.connection.online .dot {
-    background: var(--green);
-    box-shadow: 0 0 10px var(--green);
-}
-
-.connection.online {
-    color: var(--green);
-}
-
-/* LOGIN */
-
-.login-area {
-    max-width: 410px;
-    margin: 70px auto;
-    padding: 27px 22px;
-    background: var(--card);
-    border: 1px solid var(--border);
-    border-radius: 22px;
-    animation: appear .5s ease;
-}
-
-.login-icon {
-    width: 62px;
-    height: 62px;
-    display: grid;
-    place-items: center;
-    margin: 0 auto 18px;
-    border-radius: 19px;
-    background: #1877f222;
-    color: #63a8ff;
-    font-size: 31px;
-}
-
-.login-area h2 {
-    text-align: center;
-    font-size: 22px;
-}
-
-.login-area > p {
-    text-align: center;
-    color: var(--muted);
-    font-size: 12px;
-    line-height: 1.7;
-    margin: 10px 0 23px;
-}
-
-label {
-    display: block;
-    color: #ccc;
-    font-size: 12px;
-    margin-bottom: 8px;
-}
-
-input {
-    width: 100%;
-    padding: 14px;
-    background: #090909;
-    border: 1px solid #333;
-    border-radius: 11px;
-    outline: none;
-    color: white;
-    font-size: 13px;
-}
-
-input:focus {
-    border-color: var(--blue);
-}
-
-.primary-button {
-    width: 100%;
-    padding: 15px;
-    margin-top: 15px;
-    border: none;
-    border-radius: 11px;
-    background: linear-gradient(110deg, #398dff, #0754c9);
-    color: white;
-    font-size: 13px;
-    font-weight: bold;
-    cursor: pointer;
-    transition: .2s;
-}
-
-.primary-button:active {
-    transform: scale(.98);
-}
-
-.primary-button:disabled {
-    opacity: .5;
-    cursor: wait;
-}
-
-.login-error {
-    display: none;
-    color: #ff7777;
-    font-size: 12px;
-    margin-top: 13px;
-    text-align: center;
-}
-
-/* DASHBOARD */
-
-.dashboard {
-    display: none;
-    animation: appear .5s ease;
-}
-
-.welcome {
-    margin-bottom: 24px;
-}
-
-.welcome small {
-    color: var(--blue);
-    font-size: 10px;
-    letter-spacing: 2px;
-    text-transform: uppercase;
-}
-
-.welcome h2 {
-    font-size: 27px;
-    margin-top: 8px;
-}
-
-.welcome p {
-    color: var(--muted);
-    font-size: 12px;
-    margin-top: 8px;
-}
-
-/* STATS */
-
-.stats {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 11px;
-    margin-bottom: 25px;
-}
-
-.stat {
-    background: var(--card);
-    border: 1px solid var(--border);
-    border-radius: 15px;
-    padding: 17px 13px;
-    min-width: 0;
-    transition: .25s;
-}
-
-.stat:hover {
-    transform: translateY(-3px);
-    border-color: #444;
-}
-
-.stat i {
-    color: var(--blue);
-    font-size: 22px;
-}
-
-.stat span {
-    display: block;
-    color: var(--muted);
-    font-size: 10px;
-    margin-top: 13px;
-}
-
-.stat strong {
-    display: block;
-    font-size: 25px;
-    margin-top: 5px;
-}
-
-/* FILTERS */
-
-.toolbar {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
-    margin-bottom: 18px;
-}
-
-.search {
-    flex: 1;
-    min-width: 180px;
-    position: relative;
-}
-
-.search i {
-    position: absolute;
-    top: 50%;
-    left: 13px;
-    transform: translateY(-50%);
-    color: #777;
-    font-size: 18px;
-}
-
-.search input {
-    padding-left: 40px;
-}
-
-.filter {
-    display: flex;
-    gap: 5px;
-    overflow-x: auto;
-    padding-bottom: 2px;
-}
-
-.filter button {
-    padding: 11px 13px;
-    border-radius: 9px;
-    background: #151515;
-    border: 1px solid #292929;
-    color: #aaa;
-    font-size: 10px;
-    cursor: pointer;
-    white-space: nowrap;
-}
-
-.filter button.active {
-    background: #1877f222;
-    border-color: #398dff;
-    color: #78b5ff;
-}
-
-.toolbar-actions {
-    display: flex;
-    gap: 8px;
-}
-
-.small-button {
-    padding: 11px 13px;
-    border-radius: 9px;
-    background: #151515;
-    border: 1px solid #292929;
-    color: #ccc;
-    font-size: 11px;
-    cursor: pointer;
-}
-
-/* APPLICATIONS */
-
-.list-heading {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 13px;
-}
-
-.list-heading h3 {
-    font-size: 15px;
-}
-
-.list-heading span {
-    color: var(--muted);
-    font-size: 11px;
-}
-
-.application-list {
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-}
-
-.application-card {
-    background: var(--card);
-    border: 1px solid var(--border);
-    border-radius: 16px;
-    padding: 17px;
-    animation: fadeCard .4s ease;
-    transition: .2s;
-}
-
-.application-card:hover {
-    border-color: #414141;
-}
-
-.card-top {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 10px;
-    margin-bottom: 17px;
-}
-
-.platform-info {
-    display: flex;
-    align-items: center;
-    gap: 11px;
-    min-width: 0;
-}
-
-.platform-icon {
-    width: 39px;
-    height: 39px;
-    border-radius: 12px;
-    display: grid;
-    place-items: center;
-    font-size: 22px;
-    flex-shrink: 0;
-}
-
-.platform-icon.facebook {
-    background: #1877f222;
-    color: #6daaff;
-}
-
-.platform-icon.instagram {
-    background: #d94c9c22;
-    color: #f17cba;
-}
-
-.platform-icon.tiktok {
-    background: #252525;
-    color: white;
-}
-
-.platform-icon.roblox {
-    background: #e5393522;
-    color: #ff7772;
-}
-
-.platform-name {
-    font-size: 13px;
-    font-weight: bold;
-}
-
-.application-date {
-    color: #777;
-    font-size: 10px;
-    margin-top: 5px;
+.logo span {
+  color: #a78bfa;
 }
 
 .status {
-    color: #6ddda7;
-    background: #43d99515;
-    border: 1px solid #43d99533;
-    padding: 6px 9px;
-    border-radius: 20px;
-    font-size: 9px;
-    white-space: nowrap;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #999;
+  font-size: 12px;
 }
 
-.data-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 13px;
-    padding-top: 15px;
-    border-top: 1px solid #252525;
+.dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #777;
 }
 
-.data-item {
-    min-width: 0;
+.dot.online {
+  background: #35d68a;
+  box-shadow: 0 0 10px #35d68a;
 }
 
-.data-item.full {
-    grid-column: 1 / -1;
+main {
+  width: min(1100px, 100%);
+  margin: auto;
+  padding: 25px 18px 60px;
 }
 
-.data-item small {
-    display: block;
-    color: #777;
-    font-size: 10px;
-    margin-bottom: 6px;
+h1 {
+  font-size: 25px;
+  margin-bottom: 7px;
 }
 
-.data-item p {
-    font-size: 12px;
-    color: #eee;
-    overflow-wrap: anywhere;
-    line-height: 1.5;
+.subtitle {
+  color: #858795;
+  font-size: 13px;
+  margin-bottom: 25px;
 }
 
-.data-item a {
-    color: #70adff;
-    text-decoration: none;
-    overflow-wrap: anywhere;
+.login {
+  max-width: 390px;
+  margin: 65px auto;
+  background: #11131b;
+  border: 1px solid #262938;
+  border-radius: 18px;
+  padding: 25px;
 }
 
-.card-bottom {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 10px;
-    margin-top: 16px;
-    padding-top: 13px;
-    border-top: 1px solid #252525;
+.login h2 {
+  margin-bottom: 9px;
 }
 
-.card-id {
-    color: #666;
-    font-size: 9px;
-    overflow-wrap: anywhere;
+.login p {
+  color: #9093a1;
+  font-size: 13px;
+  line-height: 1.5;
+  margin-bottom: 20px;
 }
 
-.copy-button {
-    padding: 8px 11px;
-    border: 1px solid #333;
-    border-radius: 8px;
-    background: #181818;
-    color: #bbb;
-    font-size: 10px;
-    cursor: pointer;
-    white-space: nowrap;
+input {
+  width: 100%;
+  background: #090a10;
+  border: 1px solid #292c39;
+  color: white;
+  padding: 14px;
+  border-radius: 10px;
+  outline: none;
 }
 
-/* EMPTY */
+input:focus {
+  border-color: #9270ed;
+}
+
+.primary {
+  width: 100%;
+  margin-top: 12px;
+  border: 0;
+  border-radius: 10px;
+  padding: 14px;
+  background: #8b5cf6;
+  color: white;
+  font-weight: bold;
+}
+
+.primary:disabled {
+  opacity: .5;
+}
+
+.error {
+  color: #ff7777;
+  font-size: 12px;
+  margin-top: 12px;
+}
+
+.dashboard {
+  display: none;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  margin-bottom: 25px;
+}
+
+.stat {
+  background: #11131b;
+  border: 1px solid #242633;
+  padding: 18px;
+  border-radius: 14px;
+}
+
+.stat small {
+  color: #999baa;
+  font-size: 12px;
+}
+
+.stat strong {
+  display: block;
+  font-size: 27px;
+  margin-top: 9px;
+}
+
+.section {
+  background: #11131b;
+  border: 1px solid #242633;
+  border-radius: 15px;
+  padding: 18px;
+  margin-bottom: 22px;
+}
+
+.section-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+
+.section-head h2 {
+  font-size: 17px;
+}
+
+.live-label {
+  color: #4be3a0;
+  font-size: 11px;
+  font-weight: bold;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.live-label i {
+  font-size: 9px;
+}
+
+.visit-list,
+.application-list {
+  display: grid;
+  gap: 10px;
+}
+
+.visit {
+  display: grid;
+  grid-template-columns: 38px 1fr auto;
+  gap: 12px;
+  align-items: center;
+  background: #0b0d13;
+  border: 1px solid #242633;
+  border-radius: 11px;
+  padding: 12px;
+  animation: appear .25s ease;
+}
+
+.visit-icon {
+  width: 38px;
+  height: 38px;
+  border-radius: 11px;
+  background: #1b1b2b;
+  display: grid;
+  place-items: center;
+  font-size: 20px;
+  color: #b69aff;
+}
+
+.visit-info strong {
+  display: block;
+  font-size: 13px;
+  margin-bottom: 5px;
+}
+
+.visit-info small {
+  color: #9093a1;
+  font-size: 11px;
+}
+
+.visit-time {
+  color: #8c90a0;
+  font-size: 11px;
+  text-align: right;
+}
+
+.visit-ip {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.copy {
+  background: #202333;
+  color: #ccc;
+  border: 0;
+  border-radius: 6px;
+  padding: 5px 8px;
+  font-size: 10px;
+}
 
 .empty {
-    display: none;
-    text-align: center;
-    padding: 55px 20px;
-    background: var(--card);
-    border: 1px dashed #333;
-    border-radius: 17px;
+  text-align: center;
+  color: #777b89;
+  padding: 25px 10px;
+  font-size: 13px;
 }
 
-.empty i {
-    font-size: 40px;
-    color: #555;
+.filters {
+  display: flex;
+  gap: 7px;
+  flex-wrap: wrap;
 }
 
-.empty h3 {
-    font-size: 15px;
-    margin-top: 13px;
+.filter {
+  background: #1b1d28;
+  color: #aaa;
+  border: 1px solid #2a2d3a;
+  border-radius: 8px;
+  padding: 8px 11px;
+  font-size: 11px;
 }
 
-.empty p {
-    color: var(--muted);
-    font-size: 11px;
-    margin-top: 8px;
+.filter.active {
+  background: #38265f;
+  color: white;
+  border-color: #8055d9;
 }
 
-/* FOOTER */
-
-.footer {
-    color: #555;
-    font-size: 10px;
-    text-align: center;
-    margin-top: 40px;
+.application {
+  background: #0b0d13;
+  border: 1px solid #242633;
+  border-radius: 12px;
+  padding: 15px;
+  animation: appear .25s ease;
 }
 
-/* ANIMATIONS */
+.application-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.application-top strong {
+  font-size: 14px;
+}
+
+.platform {
+  color: #c1a9ff;
+  background: #29203f;
+  border-radius: 7px;
+  padding: 5px 8px;
+  font-size: 10px;
+}
+
+.application p {
+  color: #a5a7b3;
+  font-size: 12px;
+  margin-top: 8px;
+  overflow-wrap: anywhere;
+}
+
+.application p b {
+  color: #eee;
+}
+
+.application a {
+  color: #b69aff;
+  overflow-wrap: anywhere;
+}
+
+.application-bottom {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  align-items: center;
+  margin-top: 13px;
+  color: #777b89;
+  font-size: 10px;
+}
+
+.logout {
+  background: #29202a;
+  color: #ff9caa;
+  border: 1px solid #55303a;
+  padding: 9px 12px;
+  border-radius: 8px;
+  font-size: 11px;
+}
 
 @keyframes appear {
-    from {
-        opacity: 0;
-        transform: translateY(18px);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
+  from {
+    opacity: 0;
+    transform: translateY(7px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
-@keyframes fadeCard {
-    from {
-        opacity: 0;
-        transform: translateY(12px);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
-}
+@media(max-width:650px) {
+  .stats {
+    grid-template-columns: repeat(2, 1fr);
+  }
 
-@media(max-width:600px) {
-    .stats {
-        grid-template-columns: 1fr 1fr;
-    }
+  .visit {
+    grid-template-columns: 35px 1fr;
+  }
 
-    .header {
-        align-items: flex-start;
-    }
+  .visit-time {
+    grid-column: 2;
+    text-align: left;
+  }
 
-    .welcome h2 {
-        font-size: 24px;
-    }
-}
+  header {
+    padding: 0 15px;
+  }
 
-@media(max-width:360px) {
-    .data-grid {
-        grid-template-columns: 1fr;
-    }
-
-    .data-item.full {
-        grid-column: auto;
-    }
+  main {
+    padding: 22px 13px 45px;
+  }
 }
 </style>
 </head>
 
 <body>
 
-<div class="page">
-<br>
-<br>
-<br>
-    <header class="header">
-        <div class="brand">
-            <div class="brand-icon">
-                <i class='bx bx-star'></i>
-            </div>
-            <div>
-                <h1>T7 PREMIUM</h1>
-                <p>APPLICATIONS CONTROL CENTER</p>
-            </div>
-        </div>
+<header>
+  <div class="logo">T7<span> ADMIN</span></div>
 
-        <div class="connection" id="connection">
-            <span class="dot"></span>
-            <span id="connectionText">Offline</span>
-        </div>
-    </header>
+  <div class="status">
+    <span class="dot" id="statusDot"></span>
+    <span id="statusText">Disconnected</span>
+  </div>
+</header>
 
-    <!-- ADMIN LOGIN -->
+<main>
 
-    <section class="login-area" id="loginArea">
+  <section class="login" id="login">
+    <h2>Administrator access</h2>
+    <p>Enter your private administrator token to access the T7 dashboard.</p>
 
-        <div class="login-icon">
-            <i class='bx bx-lock-alt'></i>
-        </div>
+    <input
+      id="adminToken"
+      type="password"
+      placeholder="Administrator token"
+      autocomplete="current-password"
+    >
 
-        <h2>Admin access</h2>
+    <button class="primary" id="loginButton">
+      Connect to dashboard
+    </button>
 
-        <p>
-            Sign in to access the T7 Creator Partnership
-            application dashboard.
-        </p>
+    <div class="error" id="loginError"></div>
+  </section>
 
-        <form id="loginForm">
+  <section class="dashboard" id="dashboard">
 
-            <label for="adminToken">Administrator token</label>
+    <h1>Dashboard</h1>
+    <p class="subtitle">Real-time activity and creator applications.</p>
 
-            <input
-                type="password"
-                id="adminToken"
-                placeholder="Enter your admin token"
-                autocomplete="current-password"
-                required
-            >
+    <div class="stats">
+      <div class="stat">
+        <small>Total applications</small>
+        <strong id="totalApplications">0</strong>
+      </div>
 
-            <button class="primary-button" id="loginButton" type="submit">
-                Connect to dashboard
-                <i class='bx bx-right-arrow-alt'></i>
-            </button>
+      <div class="stat">
+        <small>Total visits received</small>
+        <strong id="totalVisits">0</strong>
+      </div>
 
-            <div class="login-error" id="loginError"></div>
+      <div class="stat">
+        <small>Instagram applications</small>
+        <strong id="instagramCount">0</strong>
+      </div>
 
-        </form>
+      <div class="stat">
+        <small>TikTok applications</small>
+        <strong id="tiktokCount">0</strong>
+      </div>
+    </div>
+
+    <section class="section">
+      <div class="section-head">
+        <h2><i class="bx bx-pulse"></i> Live visits</h2>
+        <span class="live-label">
+          <i class="bx bxs-circle"></i> LIVE
+        </span>
+      </div>
+
+      <div class="visit-list" id="visitList">
+        <div class="empty">Waiting for page visits...</div>
+      </div>
     </section>
 
-    <!-- DASHBOARD -->
+    <section class="section">
+      <div class="section-head">
+        <h2><i class="bx bx-user-check"></i> Applications</h2>
 
-    <main class="dashboard" id="dashboard">
-
-        <section class="welcome">
-            <small>CONTROL CENTER</small>
-            <h2>Applications dashboard</h2>
-            <p>Manage and review creator applications received by T7.</p>
-        </section>
-
-        <!-- STATISTICS -->
-
-        <section class="stats">
-
-            <div class="stat">
-                <i class='bx bx-layer'></i>
-                <span>Total applications</span>
-                <strong id="totalCount">0</strong>
-            </div>
-
-            <div class="stat">
-                <i class='bx bxl-facebook-circle'></i>
-                <span>Facebook</span>
-                <strong id="facebookCount">0</strong>
-            </div>
-
-            <div class="stat">
-                <i class='bx bxl-instagram'></i>
-                <span>Instagram</span>
-                <strong id="instagramCount">0</strong>
-            </div>
-
-            <div class="stat">
-                <i class='bx bx-game'></i>
-                <span>Roblox + TikTok</span>
-                <strong id="otherCount">0</strong>
-            </div>
-
-        </section>
-
-        <!-- SEARCH -->
-
-        <section class="toolbar">
-
-            <div class="search">
-                <i class='bx bx-search'></i>
-                <input
-                    type="search"
-                    id="searchInput"
-                    placeholder="Search username, email or platform..."
-                >
-            </div>
-
-            <div class="filter" id="filters">
-                <button class="active" data-platform="All">All</button>
-                <button data-platform="Instagram">Instagram</button>
-                <button data-platform="TikTok">TikTok</button>
-                <button data-platform="Roblox">Roblox</button>
-                <button data-platform="Facebook">Facebook</button>
-            </div>
-
-        </section>
-
-        <section>
-
-            <div class="list-heading">
-                <h3>Received applications</h3>
-                <span id="visibleCount">0 results</span>
-            </div>
-
-            <div class="application-list" id="applicationList"></div>
-
-            <div class="empty" id="emptyState">
-                <i class='bx bx-inbox'></i>
-                <h3>No applications found</h3>
-                <p>New applications will appear here when received.</p>
-            </div>
-
-        </section>
-
-        <button class="small-button" id="logoutButton" style="margin-top:22px">
-            <i class='bx bx-log-out'></i> Disconnect
+        <button class="logout" id="logoutButton">
+          <i class="bx bx-log-out"></i> Disconnect
         </button>
+      </div>
 
-    </main>
+      <input
+        id="search"
+        placeholder="Search username, email or platform..."
+        style="margin-bottom:13px"
+      >
 
-    <footer class="footer">
-        T7 PREMIUM · ADMINISTRATOR DASHBOARD
-    </footer>
+      <div class="filters" style="margin-bottom:15px">
+        <button class="filter active" data-filter="All">All</button>
+        <button class="filter" data-filter="Instagram">Instagram</button>
+        <button class="filter" data-filter="TikTok">TikTok</button>
+        <button class="filter" data-filter="Facebook">Facebook</button>
+        <button class="filter" data-filter="Roblox">Roblox</button>
+      </div>
 
-</div>
+      <div class="application-list" id="applicationList">
+        <div class="empty">No applications yet.</div>
+      </div>
+    </section>
+
+  </section>
+</main>
 
 <script>
-/* YOUR RENDER WEBSOCKET ADDRESS */
-const WS_URL = "wss://t7-links.onrender.com/ws";
+const WS_URL = "wss://YOUR-SERVICE.onrender.com/ws";
 
 let socket = null;
-let adminToken = "";
 let applications = [];
+let visitsCount = 0;
 let activeFilter = "All";
-let authenticated = false;
 
-const loginArea = document.getElementById("loginArea");
-const dashboard = document.getElementById("dashboard");
-const loginForm = document.getElementById("loginForm");
-const loginButton = document.getElementById("loginButton");
-const loginError = document.getElementById("loginError");
+const $ = id => document.getElementById(id);
 
-const connection = document.getElementById("connection");
-const connectionText = document.getElementById("connectionText");
-
-const applicationList = document.getElementById("applicationList");
-const emptyState = document.getElementById("emptyState");
-
-/* CONNECTION STATUS */
-
-function setConnection(online, message) {
-    connection.classList.toggle("online", online);
-    connectionText.textContent = message;
+function setStatus(online, text) {
+  $("statusDot").classList.toggle("online", online);
+  $("statusText").textContent = text;
 }
 
-/* LOGIN */
+function formatDate(value) {
+  if (!value) return "Unknown date";
 
-loginForm.addEventListener("submit", event => {
-    event.preventDefault();
+  const date = new Date(value);
 
-    const token = document.getElementById("adminToken").value.trim();
+  if (Number.isNaN(date.getTime())) return "Unknown date";
 
-    if (!token) {
-        showLoginError("Please enter your administrator token.");
-        return;
-    }
+  return date.toLocaleString();
+}
 
-    adminToken = token;
-    connectAdmin();
-});
+function platformIcon(platform) {
+  const icons = {
+    Instagram: "bxl-instagram",
+    TikTok: "bxl-tiktok",
+    Facebook: "bxl-facebook",
+    Roblox: "bx-square"
+  };
 
-function showLoginError(message) {
-    loginError.textContent = message;
-    loginError.style.display = "block";
+  return icons[platform] || "bx-globe";
 }
 
 function connectAdmin() {
-    loginError.style.display = "none";
-    loginButton.disabled = true;
-    loginButton.innerHTML =
-        "<i class='bx bx-loader-alt bx-spin'></i> Connecting...";
+  const token = $("adminToken").value.trim();
+
+  if (!token) {
+    $("loginError").textContent = "Enter your administrator token.";
+    return;
+  }
+
+  if (!WS_URL.startsWith("wss://")) {
+    $("loginError").textContent = "Configure your WebSocket URL first.";
+    return;
+  }
+
+  $("loginButton").disabled = true;
+  $("loginError").textContent = "Connecting...";
+
+  socket = new WebSocket(WS_URL);
+
+  socket.onopen = () => {
+    setStatus(true, "Authenticating");
+
+    socket.send(JSON.stringify({
+      type: "admin_auth",
+      token
+    }));
+  };
+
+  socket.onmessage = event => {
+    let message;
 
     try {
-        socket = new WebSocket(WS_URL);
+      message = JSON.parse(event.data);
     } catch {
-        resetLogin("Invalid WebSocket address.");
-        return;
+      return;
     }
-
-    socket.onopen = () => {
-        setConnection(false, "Authenticating...");
-
-        socket.send(JSON.stringify({
-            type: "admin_auth",
-            token: adminToken
-        }));
-    };
-
-    socket.onmessage = event => {
-        let message;
-
-        try {
-            message = JSON.parse(event.data);
-        } catch {
-            return;
-        }
-
-        handleServerMessage(message);
-    };
-
-    socket.onerror = () => {
-        if (!authenticated) {
-            resetLogin("Could not connect to the server.");
-        } else {
-            setConnection(false, "Connection error");
-        }
-    };
-
-    socket.onclose = () => {
-        setConnection(false, "Disconnected");
-
-        if (authenticated) {
-            authenticated = false;
-            dashboard.style.display = "none";
-            loginArea.style.display = "block";
-            loginButton.disabled = false;
-            loginButton.textContent = "Connect to dashboard";
-            showLoginError("Connection lost. Please sign in again.");
-            adminToken = "";
-        }
-    };
-}
-
-/* SERVER MESSAGES */
-
-function handleServerMessage(message) {
 
     if (message.type === "admin_authenticated") {
-        authenticated = true;
+      $("login").style.display = "none";
+      $("dashboard").style.display = "block";
+      $("adminToken").value = "";
+      $("loginError").textContent = "";
 
-        loginArea.style.display = "none";
-        dashboard.style.display = "block";
+      applications = Array.isArray(message.applications)
+        ? message.applications
+        : [];
 
-        setConnection(true, "Live");
-
-        applications = Array.isArray(message.applications)
-            ? message.applications
-            : [];
-
-        renderApplications();
-        return;
+      renderApplications();
+      setStatus(true, "Connected");
+      return;
     }
 
-    if (message.type === "new_application") {
-        const application = message.application || message.data;
+    if (message.type === "admin_auth_failed") {
+      $("loginError").textContent = "Incorrect administrator token.";
+      $("loginButton").disabled = false;
+      return;
+    }
 
-        if (application) {
-            addApplication(application);
-        }
+    if (message.type === "new_visit" && message.visit) {
+      addVisit(message.visit);
+      return;
+    }
 
-        return;
+    if (message.type === "new_application" && message.application) {
+      applications.unshift(message.application);
+      renderApplications();
+      return;
     }
 
     if (message.type === "error") {
-        if (!authenticated) {
-            resetLogin(message.message || "Authentication failed.");
-        } else {
-            alert(message.message || "Server error.");
-        }
+      $("loginError").textContent = message.message || "Connection error.";
     }
+  };
+
+  socket.onerror = () => {
+    $("loginError").textContent = "Could not connect to the server.";
+    $("loginButton").disabled = false;
+    setStatus(false, "Connection error");
+  };
+
+  socket.onclose = () => {
+    $("loginButton").disabled = false;
+    setStatus(false, "Disconnected");
+  };
 }
 
-/* ADD APPLICATION */
+function addVisit(visit) {
+  visitsCount++;
+  $("totalVisits").textContent = visitsCount;
 
-function addApplication(application) {
+  const empty = $("visitList").querySelector(".empty");
+  if (empty) empty.remove();
 
-    const id = application.id;
+  const card = document.createElement("div");
+  card.className = "visit";
 
-    if (id && applications.some(item => item.id === id)) {
-        return;
+  const iconBox = document.createElement("div");
+  iconBox.className = "visit-icon";
+
+  const icon = document.createElement("i");
+  icon.className = "bx " + platformIcon(visit.platform);
+  iconBox.appendChild(icon);
+
+  const info = document.createElement("div");
+  info.className = "visit-info";
+
+  const title = document.createElement("strong");
+  title.textContent = visit.platform + " page accessed";
+
+  const ipLine = document.createElement("small");
+  ipLine.className = "visit-ip";
+
+  const ipText = document.createElement("span");
+  ipText.textContent = "IP: " + (visit.ip || "Unavailable");
+
+  const copy = document.createElement("button");
+  copy.className = "copy";
+  copy.textContent = "Copy IP";
+
+  copy.addEventListener("click", async () => {
+    try {
+      await navigator.clipboard.writeText(visit.ip || "");
+      copy.textContent = "Copied!";
+    } catch {
+      copy.textContent = "Copy failed";
     }
+  });
 
-    if (id) {
-        applications.unshift(application);
-    } else {
-        applications.unshift({
-            ...application,
-            id: "local-" + Date.now() + "-" + Math.random().toString(36).slice(2)
-        });
-    }
+  ipLine.append(ipText, copy);
+  info.append(title, ipLine);
 
-    renderApplications();
+  const time = document.createElement("div");
+  time.className = "visit-time";
+  time.textContent = formatDate(visit.createdAt);
+
+  card.append(iconBox, info, time);
+
+  $("visitList").prepend(card);
+
+  // Mantém apenas as 100 visitas mais recentes na tela.
+  while ($("visitList").children.length > 100) {
+    $("visitList").lastElementChild.remove();
+  }
 }
 
-/* PLATFORM DETAILS */
+function safeProfileLink(value) {
+  if (!value) return null;
 
-function getPlatformInfo(platform) {
+  try {
+    const url = new URL(value);
 
-    const normalized = String(platform || "").toLowerCase();
-
-    const platforms = {
-        facebook: {
-            name: "Facebook",
-            icon: "bxl-facebook-circle",
-            className: "facebook"
-        },
-        instagram: {
-            name: "Instagram",
-            icon: "bxl-instagram",
-            className: "instagram"
-        },
-        tiktok: {
-            name: "TikTok",
-            icon: "bxl-tiktok",
-            className: "tiktok"
-        },
-        roblox: {
-            name: "Roblox",
-            icon: "bx-game",
-            className: "roblox"
-        }
-    };
-
-    return platforms[normalized] || {
-        name: platform || "Unknown",
-        icon: "bx-globe",
-        className: ""
-    };
-}
-
-/* SAFE DOM ELEMENT */
-
-function makeText(tag, className, value) {
-    const element = document.createElement(tag);
-
-    if (className) {
-        element.className = className;
-    }
-
-    element.textContent = value == null || value === ""
-        ? "Not provided"
-        : String(value);
-
-    return element;
-}
-
-/* FORMAT DATE */
-
-function formatDate(value) {
-    if (!value) return "Date unavailable";
-
-    const date = new Date(value);
-
-    if (Number.isNaN(date.getTime())) {
-        return String(value);
+    if (url.protocol !== "https:" && url.protocol !== "http:") {
+      return null;
     }
 
-    return date.toLocaleString(undefined, {
-        dateStyle: "medium",
-        timeStyle: "short"
-    });
+    return url.href;
+  } catch {
+    return null;
+  }
 }
-
-/* APPLICATION CARD */
-
-function createApplicationCard(application) {
-
-    const platform = getPlatformInfo(application.platform);
-    const data = application.data || application;
-
-    const card = document.createElement("article");
-    card.className = "application-card";
-
-    const top = document.createElement("div");
-    top.className = "card-top";
-
-    const platformInfo = document.createElement("div");
-    platformInfo.className = "platform-info";
-
-    const icon = document.createElement("div");
-    icon.className = "platform-icon " + platform.className;
-
-    const iconElement = document.createElement("i");
-    iconElement.className = "bx " + platform.icon;
-
-    icon.appendChild(iconElement);
-
-    const platformText = document.createElement("div");
-
-    platformText.appendChild(
-        makeText("div", "platform-name", platform.name)
-    );
-
-    platformText.appendChild(
-        makeText(
-            "div",
-            "application-date",
-            formatDate(application.createdAt || application.timestamp)
-        )
-    );
-
-    platformInfo.append(icon, platformText);
-
-    const status = makeText("span", "status", "Received");
-
-    top.append(platformInfo, status);
-
-    const grid = document.createElement("div");
-    grid.className = "data-grid";
-
-    addDataField(grid, "Username / Name", data.username || data.name, true);
-    addDataField(grid, "Email", data.email);
-    addDataField(grid, "Audience", data.audience);
-    addDataField(grid, "Profile URL", data.profile, true, true);
-
-    const bottom = document.createElement("div");
-    bottom.className = "card-bottom";
-
-    const id = makeText(
-        "span",
-        "card-id",
-        "ID: " + (application.id || "Unavailable")
-    );
-
-    const copyButton = document.createElement("button");
-    copyButton.className = "copy-button";
-    copyButton.innerHTML = "<i class='bx bx-copy'></i> Copy data";
-
-    copyButton.addEventListener("click", async () => {
-        const text = [
-            "Platform: " + platform.name,
-            "Username: " + (data.username || data.name || ""),
-            "Email: " + (data.email || ""),
-            "Audience: " + (data.audience || ""),
-            "Profile: " + (data.profile || ""),
-            "Date: " + formatDate(application.createdAt || application.timestamp),
-            "ID: " + (application.id || "")
-        ].join("\n");
-
-        try {
-            await navigator.clipboard.writeText(text);
-            copyButton.innerHTML = "<i class='bx bx-check'></i> Copied!";
-        } catch {
-            copyButton.textContent = "Copy unavailable";
-        }
-    });
-
-    bottom.append(id, copyButton);
-
-    card.append(top, grid, bottom);
-
-    return card;
-}
-
-function addDataField(parent, title, value, full = false, isUrl = false) {
-
-    const item = document.createElement("div");
-    item.className = "data-item" + (full ? " full" : "");
-
-    item.appendChild(makeText("small", "", title));
-
-    const content = document.createElement("p");
-
-    if (isUrl && value) {
-        try {
-            const url = new URL(value);
-
-            if (url.protocol === "https:" || url.protocol === "http:") {
-                const link = document.createElement("a");
-                link.href = url.href;
-                link.target = "_blank";
-                link.rel = "noopener noreferrer";
-                link.textContent = value;
-                content.appendChild(link);
-            } else {
-                content.textContent = value;
-            }
-        } catch {
-            content.textContent = value;
-        }
-    } else {
-        content.textContent = value || "Not provided";
-    }
-
-    item.appendChild(content);
-    parent.appendChild(item);
-}
-
-/* FILTER AND SEARCH */
-
-document.getElementById("filters").addEventListener("click", event => {
-    const button = event.target.closest("button[data-platform]");
-
-    if (!button) return;
-
-    activeFilter = button.dataset.platform;
-
-    document.querySelectorAll(".filter button").forEach(item => {
-        item.classList.toggle("active", item === button);
-    });
-
-    renderApplications();
-});
-
-document.getElementById("searchInput").addEventListener("input", () => {
-    renderApplications();
-});
-
-/* RENDER */
 
 function renderApplications() {
+  $("totalApplications").textContent = applications.length;
 
-    const search = document.getElementById("searchInput")
-        .value.trim().toLowerCase();
+  $("instagramCount").textContent = applications.filter(
+    a => a.platform === "Instagram"
+  ).length;
 
-    const filtered = applications.filter(application => {
+  $("tiktokCount").textContent = applications.filter(
+    a => a.platform === "TikTok"
+  ).length;
 
-        const platform = String(application.platform || "").toLowerCase();
-        const data = application.data || application;
+  const query = $("search").value.toLowerCase();
 
-        const matchesPlatform =
-            activeFilter === "All" ||
-            platform === activeFilter.toLowerCase();
+  const filtered = applications.filter(app => {
+    const data = app.data || {};
+    const platform = app.platform || "";
 
-        const searchable = [
-            platform,
-            data.username,
-            data.name,
-            data.email,
-            data.profile,
-            data.audience
-        ].join(" ").toLowerCase();
+    const matchesFilter =
+      activeFilter === "All" || platform === activeFilter;
 
-        return matchesPlatform && searchable.includes(search);
-    });
+    const searchable = [
+      platform,
+      data.username,
+      data.email,
+      data.profile,
+      data.audience
+    ].join(" ").toLowerCase();
 
-    applicationList.replaceChildren();
+    return matchesFilter && searchable.includes(query);
+  });
 
-    filtered.forEach(application => {
-        applicationList.appendChild(createApplicationCard(application));
-    });
+  const list = $("applicationList");
+  list.replaceChildren();
 
-    emptyState.style.display = filtered.length ? "none" : "block";
+  if (!filtered.length) {
+    const empty = document.createElement("div");
+    empty.className = "empty";
+    empty.textContent = "No applications found.";
+    list.appendChild(empty);
+    return;
+  }
 
-    document.getElementById("visibleCount").textContent =
-        filtered.length + (filtered.length === 1 ? " result" : " results");
+  filtered.forEach(app => {
+    const data = app.data || {};
 
-    updateStats();
-}
+    const card = document.createElement("article");
+    card.className = "application";
 
-/* STATISTICS */
+    const top = document.createElement("div");
+    top.className = "application-top";
 
-function updateStats() {
+    const username = document.createElement("strong");
+    username.textContent = data.username || "Unknown user";
 
-    const count = platform =>
-        applications.filter(item =>
-            String(item.platform || "").toLowerCase() === platform.toLowerCase()
-        ).length;
+    const platform = document.createElement("span");
+    platform.className = "platform";
+    platform.textContent = app.platform || "Unknown platform";
 
-    document.getElementById("totalCount").textContent =
-        applications.length;
+    top.append(username, platform);
 
-    document.getElementById("facebookCount").textContent =
-        count("Facebook");
+    const email = document.createElement("p");
+    email.textContent = "Email: " + (data.email || "Not provided");
 
-    document.getElementById("instagramCount").textContent =
-        count("Instagram");
+    const audience = document.createElement("p");
+    audience.textContent = "Audience: " + (data.audience || "Not provided");
 
-    document.getElementById("otherCount").textContent =
-        count("Roblox") + count("TikTok");
-}
+    const profile = document.createElement("p");
+    profile.append("Profile: ");
 
-/* DISCONNECT */
+    const href = safeProfileLink(data.profile);
 
-document.getElementById("logoutButton").addEventListener("click", () => {
-    authenticated = false;
-    adminToken = "";
-    applications = [];
-
-    if (socket) {
-        socket.close();
-        socket = null;
+    if (href) {
+      const link = document.createElement("a");
+      link.href = href;
+      link.target = "_blank";
+      link.rel = "noopener noreferrer";
+      link.textContent = data.profile;
+      profile.appendChild(link);
+    } else {
+      profile.append(data.profile || "Not provided");
     }
 
-    dashboard.style.display = "none";
-    loginArea.style.display = "block";
+    const bottom = document.createElement("div");
+    bottom.className = "application-bottom";
 
-    document.getElementById("adminToken").value = "";
+    const date = document.createElement("span");
+    date.textContent = formatDate(app.createdAt);
 
-    loginButton.disabled = false;
-    loginButton.textContent = "Connect to dashboard";
+    const id = document.createElement("span");
+    id.textContent = "ID: " + (app.id || "N/A");
 
-    setConnection(false, "Offline");
+    bottom.append(date, id);
+
+    card.append(top, email, audience, profile, bottom);
+    list.appendChild(card);
+  });
+}
+
+$("loginButton").addEventListener("click", connectAdmin);
+
+$("adminToken").addEventListener("keydown", event => {
+  if (event.key === "Enter") connectAdmin();
 });
 
-/* LOGIN RESET */
+$("logoutButton").addEventListener("click", () => {
+  if (socket) socket.close();
 
-function resetLogin(message) {
+  socket = null;
+  applications = [];
+  visitsCount = 0;
 
-    authenticated = false;
-    loginButton.disabled = false;
-    loginButton.textContent = "Connect to dashboard";
+  $("totalVisits").textContent = "0";
+  $("totalApplications").textContent = "0";
+  $("instagramCount").textContent = "0";
+  $("tiktokCount").textContent = "0";
 
-    setConnection(false, "Offline");
+  $("visitList").innerHTML =
+    '<div class="empty">Waiting for page visits...</div>';
 
-    showLoginError(message);
+  $("applicationList").innerHTML =
+    '<div class="empty">No applications yet.</div>';
 
-    if (socket && socket.readyState !== WebSocket.CLOSED) {
-        socket.close();
-    }
-}
+  $("dashboard").style.display = "none";
+  $("login").style.display = "block";
+  $("loginButton").disabled = false;
+  $("loginError").textContent = "";
+
+  setStatus(false, "Disconnected");
+});
+
+$("search").addEventListener("input", renderApplications);
+
+document.querySelectorAll(".filter").forEach(button => {
+  button.addEventListener("click", () => {
+    document.querySelectorAll(".filter").forEach(item => {
+      item.classList.remove("active");
+    });
+
+    button.classList.add("active");
+    activeFilter = button.dataset.filter;
+    renderApplications();
+  });
+});
 </script>
 
 </body>

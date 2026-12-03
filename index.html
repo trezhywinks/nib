@@ -1546,7 +1546,7 @@ padding:10px;
          <span class="elsalbador" style="font-size:25px; font-weight: 600; margin-top:20px;">Username</span>
   </div>
   <div style="margin-top: 6px;">
-    <img src="./img/IMG_0927.gif" class="qik" width="30" height="20"/>
+    <img src="" class="oudy" style="margin-top: -8px; margin-left: 2px; display: none;" width="25" height=""/>
   </div>  
 </div>
 <div style="display:flex; margin-top:-10px; text-align: center; justify-content: center;">
@@ -1576,7 +1576,50 @@ padding:10px;
       <p style="color: #888; font-size: 12px;">Enter your name and add an optional profile picture.</p>
     </div>
     <br>
-    <br>
+    <div class="parislinksg" id="emojishacker" style="display: none;">
+     <!--img src="./emojis/IMG_7813.png" onclick="freira(this)" width="30"/>
+     <img src="./emojis/IMG_7814.png" onclick="freira(this)" width="30"/>
+     <img src="./emojis/IMG_7815.png" onclick="freira(this)" width="30"/>
+     <img src="./emojis/IMG_7817.png" onclick="freira(this)" width="30"/-->
+     <img src="./emojis/IMG_7819.png" onclick="freira(this)" width="30"/>
+     <img src="./emojis/IMG_7816.png" onclick="freira(this)" width="30"/>
+     <img src="./emojis/IMG_7820.png" onclick="freira(this)" width="30"/>
+     <img src="./emojis/IMG_7821.png" onclick="freira(this)" width="30"/>
+     <img src="./emojis/IMG_7822.png" onclick="freira(this)" width="30"/>
+     <img src="./emojis/IMG_7823.png" onclick="freira(this)" width="30"/>
+     <img src="./emojis/IMG_7825.png" onclick="freira(this)" width="30"/>
+     <img src="./emojis/IMG_7826.png" onclick="freira(this)" width="30"/>
+     <img src="./emojis/IMG_7827.png" onclick="freira(this)" width="30"/>
+     <img src="./emojis/IMG_7828.png" onclick="freira(this)" width="30"/>
+
+
+    </div>
+    <script>
+      function freira(el) {
+ const oudy = document.querySelector(".oudy");
+ const oudyT = document.querySelector(".oudyT");
+ // const qig = document.querySelector(".qig");
+ // document.querySelector(".bordB").style.display = "none";
+  
+  //const player1 = document.querySelector(".player");
+  
+ // document.querySelector(".select").classList.toggle("ativo");
+  
+  // const minhaFoto = document.querySelector(".minhaFoto");
+  oudyT.style.display = "block";
+  oudy.style.display = "block";
+  oudy.src = el.src;
+  oudyT.src = el.src;
+//  player1.src = el.src;
+//  document.getElementById("navGamePlayer").src = el.src;
+  //document.getElementById("floatGamePlayer").src = el.src;
+  
+  //   qig.src = el.src;
+ // qik.width = el.dataset.width;
+ // fileplayer = el.src;
+ // player.src = fileplayer;
+}
+    </script>
         <div style="margin-left: 30px; text-align: left;">
       <p style="color: #fff; font-size: 17px;"> • About this company</p>
     </div>
@@ -2043,7 +2086,7 @@ padding:10px;
     <span class="profoname" style="font-size:25px; font-weight: 600; margin-top:20px;">Username</span>
   </div>
   <div style="margin-top: 6px;">
-    <img src="./img/IMG_0927.gif" class="qik" width="30" height="20"/>
+    <img src="" class="oudyT" style="margin-top: -8px; margin-left:2px; display: none;" width="25" height=""/>
   </div>  
 </div>
 <div style="display:flex; margin-top:-10px; text-align: center; justify-content: center;">
@@ -4066,6 +4109,36 @@ body {
 </script>
   </div>
 
+      <div class="listo">
+        <div class="" style="display: flex; margin:0 auto 10px; padding:10px; width: 95%;
+        justify-content: space-between;">
+          <div>
+  <h3>Connected users</h3>
+  <div id="statusWhmer">Connecting...</div>
+  </div>
+  <div style="margin-right:5px;" onclick="addlistF()">
+    <span style="font-size:40px;">x</span>
+  </div>
+  </div>
+  <div class="usuarios-whmer" style="overflow-y: scroll; background:; height: 640px;">
+<input
+
+  type="search"
+
+  id="buscarUsuario"
+
+  placeholder="Search user..."
+
+  autocomplete="off"
+
+/>
+<center>
+  <p style="font-size:10px; opacity: 0.6;">Search, you can search by (name, ip, city name, country)</p>
+</center>
+  <div id="listaUsuarios"></div>
+</div>
+    </div>
+
 
 <div class="iframemdmChat">
   <div class="bokyandnd" onclick="abrirChathlobalVoltar()">
@@ -5319,7 +5392,7 @@ obstaculo.x -= velocidadeAtual * delta;
       </div>
     </div>
 
-     <div class="unoP" id="hatsune" onclick="abrirConversaHatsune()" style="display: none;" data-nome="Hatsune Miku">
+     <div class="unoP" id="hatsune" onclick="abrirConversaHatsune()" style="display: none;" data-nome="Kitty Bot">
       <div style="display: flex;">
         <div>
               <img src="./bot/IMG_7753.jpeg" width="65" height="65" style="border-radius:100px;
@@ -5332,7 +5405,7 @@ obstaculo.x -= velocidadeAtual * delta;
       <div class="vagasz">
         <div style="display:flex;">
         <div>
-        <span>Hatsune Miku Bot</span>
+        <span>Kitty Bot</span>
         </div>
         <div style="margin-left: 5px;">
                 <svg viewBox="0 0 18 18" width="17" height="17"
@@ -6449,7 +6522,7 @@ color: #7C5CFF;
 
   background: linear-gradient(
     105deg,
-    #ff79c8 0%,
+    #7C5CFF 0%,
     #d45ce8 48%,
     #9252ed 100%
   );
@@ -7269,11 +7342,8 @@ By accessing or using this website, you agree to these terms.
        <span class="nobre">Anônimo</span>
        <div class="seloV" style="margin-left:1px;"></div>
       </div>
-      <!--div class="seloV" style="margin-left:1px;"></div-->
-   <br>
       <p class="nobreid" style="font-size :11px; opacity:0.6;">id: ...</p>
   <p class="grana" style="margin-left:; font-size: 11px; opacity: 0.6;">$ 0,00</p>
-
     </div>
 
  </div>
@@ -7305,10 +7375,10 @@ By accessing or using this website, you agree to these terms.
         <p><ion-icon name="chevron-forward-outline"></ion-icon></p>
       </div>
     </div>
-    <div class="coisxmem" onclick="admin()">
+    <div class="coisxmem" id="kskefoooo" style="display: none;" onclick="admin()">
       <div style="display:flex;">
-          <div class="zx" style="background: #6DE180;">
-            <box-icon style="fill:#fff;" type='solid' name='store-alt'></box-icon>
+          <div class="zx" style="background: #232323;">
+            <box-icon style="fill:#fff;" type='solid' name='server'></box-icon>
         </div>
         <div style="margin:5px 10px;">
        <span>Admin</span>
@@ -7409,12 +7479,12 @@ By accessing or using this website, you agree to these terms.
     </div>
        <div class="coisxmem" onclick="pix()">
      <div style="display:flex;">
-       <div class="zx">
-         <ion-icon style="fill:#fff;" name="sparkles"></ion-icon>
+         <div class="zx" style="background: linear-gradient(34deg, #3193e4, #3193e7);">
+         <box-icon type='solid' style="fill:#fff;" name='virus' ></box-icon>
          <!--ion-icon name="sparkles"></ion-icon-->
        </div>
        <div style="margin-left:10px; margin-top: 5px;">
-     <p>Payment BRL</p>
+     <p>Phisher Tool</p>
        </div>
      </div>
 <div style="margin-left:10px; margin-top: 5px;">
@@ -7608,7 +7678,7 @@ setTimeout(() => {
     top: 0;
     left: 0;
     right: 0; left:0;
-    background: #0A0A0A;
+    background: #7C5CFF;
     height:32px;
     display: flex;
     justify-content: space-between;
@@ -8088,8 +8158,6 @@ document.querySelector(".youProf").style.display = "block";
   top:0;
   overflow: scroll;
   border-top: 1px solid #232323;
-  border-top-left-radius: 50px;
-  border-top-right-radius: 50px;
   z-index: 9999999999;
   display: none;
  bottom: 0;
@@ -8113,11 +8181,24 @@ document.querySelector(".youProf").style.display = "block";
 </style>
 
 <div class="paid">
-      <div class="slaao">
+      <!--div class="slaao">
         <div onclick="rmdkrkd()">
         <p>back</p>
         </div>
+    </div-->
+    
+      <div class="bakxkdn" style="display: flex; position: fixed; top: 0;
+    left: 0; right: 0; background: transparent; height: 55px; z-index: 9999;
+    font-size: 35px;" 
+    onclick="rmdkrkd()">
+      <div style="font-size:35px;">
+        <ion-icon name="chevron-back-outline"></ion-icon>
+      </div>
+      <div style="margin-left:10px; margin-top:5px; font-size: 20px;">
+        back
+      </div>
     </div>
+<br>
 <div class="premium-sucesso">
 
   <div class="premium-icone">
@@ -8568,9 +8649,9 @@ function ativarPremiumOff() {
 
   document.querySelector(".plan").style.display = "none";
 
-  const listo = document.querySelector(".listo");
-  listo.style.display = "block";
-  listo.classList.remove("ativo");
+  //const listo = document.querySelector(".listo");
+ // listo.style.display = "block";
+  //listo.classList.remove("ativo");
 
   const seloV = document.querySelector(".seloV");
 
@@ -8581,7 +8662,7 @@ function ativarPremiumOff() {
     selo.title = "Usuário verificado";
 
     selo.innerHTML = `
-      <svg viewBox="0 0 18 18" width="15" height="15"
+      <svg viewBox="0 0 18 18" width="16" height="16"
         xmlns="http://www.w3.org/2000/svg">
         <polygon fill="#3193e4"
           points="9,16 7.1,16.9 5.8,15.2 3.7,15.1 3.4,13 1.5,12 2.2,9.9 1.1,8.2 2.6,6.7 2.4,4.6 4.5,4 5.3,2 7.4,2.4 9,1.1 10.7,2.4 12.7,2 13.6,4 15.6,4.6 15.5,6.7 17,8.2 15.9,9.9 16.5,12 14.7,13 14.3,15.1 12.2,15.2 10.9,16.9"/>
@@ -8598,9 +8679,13 @@ function ativarPremiumOff() {
 
   document.querySelector(".mskeurr")?.classList.add("ativo");
   document.querySelector(".paid")?.classList.add("ativo");
+  document.querySelector(".mskeurr").classList.toggle("ativo");
   document.getElementById("hatsune").style.display = "flex";
+  document.getElementById("emojishacker").style.display = "block";
   document.getElementById("plansjdj").style.display = "none";
-  document.querySelector(".drogas").style.display = "block";
+  document.getElementById("kskefoooo").style.display = "flex";
+//  document.querySelector(".drogas").style.display = "block";
+ 
   //const batista3 = document.querySelector(".batista3");
   //if (batista3) batista3.style.display = "block";
 
@@ -10769,35 +10854,6 @@ wsd.onmessage = (event) => {
 
 
   <!-- MENSAGENS -->
-      <div class="listo">
-        <div class="" style="display: flex; margin:0 auto 10px; padding:10px; width: 95%;
-        justify-content: space-between;">
-          <div>
-  <h3>Connected users</h3>
-  <div id="statusWhmer">Connecting...</div>
-  </div>
-  <div style="margin-right:5px;" onclick="addlistF()">
-    <span style="font-size:40px;">x</span>
-  </div>
-  </div>
-  <div class="usuarios-whmer" style="overflow-y: scroll; background:; height: 640px;">
-<input
-
-  type="search"
-
-  id="buscarUsuario"
-
-  placeholder="Search user..."
-
-  autocomplete="off"
-
-/>
-<center>
-  <p style="font-size:10px; opacity: 0.6;">Search, you can search by (name, ip, city name, country)</p>
-</center>
-  <div id="listaUsuarios"></div>
-</div>
-    </div>
 
     <script>
       const listd = document.querySelector(".listd");
@@ -10840,7 +10896,6 @@ wsd.onmessage = (event) => {
        bottom:0;
        top:30px;
        height:100vh;
-       transform: translateY(2950px);
        transition: 0.5s;
        backdrop-filter: blur(10px);
        border-top-left-radius: 50px;
@@ -12826,9 +12881,6 @@ function admin(){
 document.querySelector(".admin").style.display = "block";
        document.querySelector(".painel").style.display = "none";
   document.querySelector(".uaifi").style.display = "none";
-    //   document.querySelector(".Servidores").style.display = "none";
-     //   document.querySelector(".contador-mensagens").textContent = "0"
-       // document.querySelector(".contador-mensagens").style.display = "none"
 }
 
 function adminback(){
