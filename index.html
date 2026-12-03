@@ -5305,25 +5305,245 @@ T7 © 2026 — Todos os direitos reservados.
     <div style="margin: 10px;" onclick="t7StoryAbrirPainel()">
       <img src="" id="setvidoresChat" width="45" height="45" onclick="" style="border-radius: 100px; border: 2px solid #7C5CFF; padding: 2px;"/>
     </div>
-    
-<!--button type="button" onclick="()">
+         </div>
+         <br>
+         <br>
+         <br>
+         <br><!--button type="button" onclick="()">
   Ver meus Stories e visualizações
 </button-->
 
+
+<!-- PAINEL DE ESTATÍSTICAS -->
 <div id="t7StoryPainel">
   <div class="t7-painel-header">
     <div>
       <h2>Meus Stories</h2>
       <p id="t7StoryResumo">Carregando...</p>
     </div>
-
     <button type="button" onclick="t7StoryFecharPainel()">✕</button>
   </div>
 
   <div id="t7StoryPainelLista"></div>
 </div>
+
+<!-- STORIES -->
+<div class="storys" id="storys">
+  <div class="story-item">
+    <div class="story-add" onclick="t7StorySelecionarArquivo()">
+      <img id="myStoryAvatar" class="filestts" src="" alt="Meu Story">
+    </div>
+
+    <p>Meu Story</p>
+
+    <!--button class="t7-story-stats-button"
+      type="button"
+      onclick="t7StoryAbrirPainel()">
+      Estatísticas
+    </button-->
+  </div>
+</div>
+
+<input type="file" id="storyFile" accept="image/*,video/*" hidden>
+
+<!-- VISUALIZADOR -->
+<div id="storyViewer">
+  <div class="story-progress" id="storyProgress"></div>
+
+  <div class="story-top">
+    <span id="storyUser"></span>
+    <button class="story-close" onclick="fecharStory()">✕</button>
+  </div>
+
+  <div id="storyContent"></div>
+
+  <div class="story-nav left" onclick="t7StoryAnterior()"></div>
+  <div class="story-nav right" onclick="t7StoryProximo()"></div>
+</div>
+
+<!-- NOTIFICAÇÃO -->
+<div id="t7StoryToast"></div>
+
 <style>
-  
+.storys {
+  text-align: left;
+  padding: 5px;
+  display: flex;
+  width: 95%;
+  margin: 0 auto 10px;
+  overflow-x: auto;
+  justify-content: flex-start;
+  scrollbar-width: none;
+  gap: 10px;
+}
+
+.storys::-webkit-scrollbar {
+  display: none;
+}
+
+.storys .story-item {
+  text-align: center;
+  font-size: 12px;
+  margin: 10px;
+  flex: 0 0 70px;
+}
+
+.storys .story-item p {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 70px;
+  color: #fff;
+  margin: 5px auto;
+}
+
+.filestts {
+  width: 65px;
+  height: 65px;
+  object-fit: cover;
+  border-radius: 100px;
+  border: 2px solid transparent;
+  padding: 2px;
+  box-sizing: border-box;
+  animation: float 4s ease-in-out infinite;
+  cursor: pointer;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-9px); }
+}
+
+.story-ring {
+  border: 2px solid #a855f7 !important;
+}
+
+#myStoryAvatar.story-ring {
+  border-color: #ec4899 !important;
+}
+
+.story-add {
+  position: relative;
+  cursor: pointer;
+}
+
+.story-add::after {
+  content: "+";
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  background: #ec4899;
+  color: white;
+  width: 21px;
+  height: 21px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 17px;
+  pointer-events: none;
+}
+
+.story-item {
+  position: relative;
+}
+
+.t7-story-stats-button {
+  background: #242424;
+  color: #ddd;
+  border: 1px solid #444;
+  padding: 5px 8px;
+  border-radius: 15px;
+  font-size: 10px;
+  margin-top: 3px;
+}
+
+/* Visualizador */
+#storyViewer {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  background: #000;
+  align-items: center;
+  justify-content: center;
+}
+
+#storyViewer.active {
+  display: flex;
+}
+
+#storyContent {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+#storyContent img,
+#storyContent video {
+  max-width: 100%;
+  max-height: 85vh;
+  object-fit: contain;
+}
+
+.story-top {
+  position: absolute;
+  top: 30px;
+  left: 15px;
+  right: 15px;
+  z-index: 2;
+  display: flex;
+  justify-content: space-between;
+  color: white;
+}
+
+.story-close {
+  background: #292929;
+  color: white;
+  border: none;
+  border-radius: 50%;
+  padding: 10px 14px;
+}
+
+.story-progress {
+  position: absolute;
+  top: 12px;
+  left: 10px;
+  right: 10px;
+  display: flex;
+  gap: 4px;
+  z-index: 3;
+}
+
+.story-progress span {
+  height: 3px;
+  background: #555;
+  border-radius: 10px;
+  flex: 1;
+}
+
+.story-progress span.active {
+  background: white;
+}
+
+.story-nav {
+  position: absolute;
+  top: 60px;
+  bottom: 0;
+  width: 35%;
+  z-index: 2;
+}
+
+.story-nav.left {
+  left: 0;
+}
+
+.story-nav.right {
+  right: 0;
+}
+
+/* Painel */
 #t7StoryPainel {
   position: fixed;
   inset: 0;
@@ -5333,7 +5553,7 @@ T7 © 2026 — Todos os direitos reservados.
   overflow-y: auto;
   display: none;
   font-family: inherit;
-  z-index: 99999;
+  z-index: 100001;
 }
 
 #t7StoryPainel.active {
@@ -5464,190 +5684,58 @@ T7 © 2026 — Todos os direitos reservados.
 .t7-story-vazio {
   color: #999;
   text-align: center;
-  padding: 35px 10px;
+  padding: 25px 10px;
   font-size: 14px;
 }
 
-</style>
-
-    </div>
-    <br>
-    <br>
-    <br>
-    <br>
-
-
-<style>
-.storys {
-  text-align: left;
-  padding: 5px;
-  display: flex;
-  width: 95%;
-  margin: 0 auto 10px;
-  overflow-x: auto;
-  justify-content: flex-start;
-  scrollbar-width: none;
-  gap: 10px;
-}
-
-.storys::-webkit-scrollbar {
-  display: none;
-}
-
-.storys .story-item {
-  text-align: center;
-  font-size: 12px;
-  margin: 10px;
-  flex: 0 0 70px;
-}
-
-.storys .story-item p {
+/* Stories de outros usuários */
+.t7-story-meta {
+  display: block;
+  font-size: 9px;
+  color: #aaa;
   white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  max-width: 70px;
-  color: #fff;
-  margin: 5px auto;
 }
 
-.filestts {
-  width: 65px;
-  height: 65px;
-  object-fit: cover;
-  border-radius: 100px;
-  border: 2px solid transparent;
-  padding: 2px;
-  box-sizing: border-box;
-  animation: float 4s ease-in-out infinite;
-  cursor: pointer;
-}
-
-@keyframes float {
-  0%,100% { transform: translateY(0); }
-  50% { transform: translateY(-9px); }
-}
-
-.story-ring {
-  border: 2px solid #7C5CFF;
-}
-
-.story-add {
-  position: relative;
-  cursor: pointer;
-}
-
-.story-add::after {
-  content: "+";
-  position: absolute;
-  right: 0;
-  bottom: 0;
-  background: #7C5CFF;
+/* Notificação */
+#t7StoryToast {
+  position: fixed;
+  left: 50%;
+  bottom: 35px;
+  transform: translate(-50%, 20px);
+  background: #252525;
   color: white;
-  width: 21px;
-  height: 21px;
-  border-radius: 50%;
-  display: grid;
-  align-items: center;
-  place-items: center;
-  font-size: 17px;
+  padding: 13px 20px;
+  border-radius: 30px;
+  font-size: 13px;
+  z-index: 100002;
+  opacity: 0;
+  visibility: hidden;
+  transition: .3s ease;
+  box-shadow: 0 5px 25px #0006;
+  white-space: nowrap;
   pointer-events: none;
 }
 
-.story-item {
-  position: relative;
+#t7StoryToast.active {
+  opacity: 1;
+  visibility: visible;
+  transform: translate(-50%, 0);
 }
 
-#storyViewer {
-  display: none;
-  position: fixed;
-  inset: 0;
-  z-index: 99999;
-  background: #000;
-  align-items: center;
-  justify-content: center;
+#t7StoryToast.success {
+  border: 1px solid #ec4899;
 }
 
-#storyViewer.active {
-  display: flex;
+#t7StoryToast.error {
+  border: 1px solid #ef4444;
 }
 
-#storyContent img,
-#storyContent video {
-  max-width: 100%;
-  max-height: 85vh;
-  object-fit: contain;
-}
-
-.story-top {
-  position: absolute;
-  top: 20px;
-  left: 15px;
-  right: 15px;
-  z-index: 2;
-  display: flex;
-  justify-content: space-between;
-  color: white;
-}
-
-.story-close {
-  background: #292929;
-  color: white;
-  border: none;
-  border-radius: 50%;
-  padding: 10px 14px;
-}
-
-.story-progress {
-  position: absolute;
-  top: 12px;
-  left: 10px;
-  right: 10px;
-  display: flex;
-  gap: 4px;
-}
-
-.story-progress span {
-  height: 3px;
-  background: #555;
-  border-radius: 10px;
-  flex: 1;
-}
-
-.story-progress span.active {
-  background: white;
+#t7StoryToast.loading {
+  border: 1px solid #a855f7;
 }
 </style>
-
-<div class="storys" id="storys">
-
-  <div class="story-item">
-    <div class="story-add" onclick="document.getElementById('storyFile').click()">
-      <img
-        id="myStoryAvatar"
-        class="filestts"
-        src=""
-      >
-    </div>
-    <p>Meu Story</p>
-  </div>
-
-</div>
-
-<input type="file" id="storyFile" accept="image/*,video/*" hidden>
-
-<div id="storyViewer">
-  <div class="story-progress" id="storyProgress"></div>
-
-  <div class="story-top">
-    <span id="storyUser"></span>
-    <button class="story-close" onclick="fecharStory()">✕</button>
-  </div>
-
-  <div id="storyContent"></div>
-</div>
-
 <script>
-
+  
 (() => {
   const T7_STORY_WS = "wss://t7-stories.onrender.com/ws";
   const T7_STORY_ID_KEY = "t7_story_user_id";
@@ -5674,11 +5762,12 @@ T7 © 2026 — Todos os direitos reservados.
 
   const t7StoryMeuID = t7StoryObterID();
 
-  const t7StoryLista = document.getElementById("t7StoryList");
-  const t7StoryInput = document.getElementById("t7StoryArquivo");
-  const t7StoryMinhaImagem = document.getElementById("t7StoryMinhaImagem");
-  const t7StoryViewer = document.getElementById("t7StoryViewer");
-  const t7StoryContent = document.getElementById("t7StoryContent");
+  // IDs correspondentes ao seu HTML.
+  const t7StoryLista = document.getElementById("storys");
+  const t7StoryInput = document.getElementById("storyFile");
+  const t7StoryMinhaImagem = document.getElementById("myStoryAvatar");
+  const t7StoryViewer = document.getElementById("storyViewer");
+  const t7StoryContent = document.getElementById("storyContent");
 
   if (
     !t7StoryLista ||
@@ -5694,6 +5783,9 @@ T7 © 2026 — Todos os direitos reservados.
   let t7StorySocket = null;
   let t7StoryReconectar = true;
   let t7StoryTimer = null;
+  let t7StoryToastTimer = null;
+  let t7StoryEnvioTimer = null;
+  let t7StoryEnvioPendente = false;
 
   const t7StoryUsuarios = new Map();
   const t7StoryVisualizacoesEnviadas = new Set();
@@ -5706,6 +5798,26 @@ T7 © 2026 — Todos os direitos reservados.
 
   if (t7StoryFoto) {
     t7StoryMinhaImagem.src = t7StoryFoto;
+  } else {
+    t7StoryMinhaImagem.src = t7StoryFallback;
+  }
+
+  function t7StoryToast(mensagem, tipo = "success") {
+    const toast = document.getElementById("t7StoryToast");
+    if (!toast) return;
+
+    clearTimeout(t7StoryToastTimer);
+
+    toast.textContent = mensagem;
+    toast.className = tipo;
+
+    requestAnimationFrame(() => {
+      toast.classList.add("active");
+    });
+
+    t7StoryToastTimer = setTimeout(() => {
+      toast.classList.remove("active");
+    }, 3000);
   }
 
   function t7StoryData(data) {
@@ -5720,20 +5832,37 @@ T7 © 2026 — Todos os direitos reservados.
     });
   }
 
+  function t7StoryEnviar(dados) {
+    if (
+      !t7StorySocket ||
+      t7StorySocket.readyState !== WebSocket.OPEN
+    ) {
+      return false;
+    }
+
+    t7StorySocket.send(JSON.stringify(dados));
+    return true;
+  }
+
   function t7StoryConectar() {
     if (!t7StoryReconectar) return;
 
-    t7StorySocket = new WebSocket(T7_STORY_WS);
+    try {
+      t7StorySocket = new WebSocket(T7_STORY_WS);
+    } catch (erro) {
+      console.error("Falha ao iniciar WebSocket:", erro);
+      return;
+    }
 
     t7StorySocket.onopen = () => {
       console.log("T7 Stories conectado.");
 
-      t7StorySocket.send(JSON.stringify({
+      t7StoryEnviar({
         tipo: "conectar_usuario",
         userId: t7StoryMeuID,
         nome: t7StoryNome,
         foto: t7StoryFoto
-      }));
+      });
     };
 
     t7StorySocket.onmessage = event => {
@@ -5758,6 +5887,18 @@ T7 © 2026 — Todos os direitos reservados.
           t7StoryReceber(dados.story);
         }
 
+        if (dados.tipo === "status_publicado") {
+          clearTimeout(t7StoryEnvioTimer);
+          t7StoryEnvioPendente = false;
+
+          t7StoryToast(
+            "✓ Story publicado com sucesso!",
+            "success"
+          );
+
+          console.log("Story confirmado:", dados.storyId);
+        }
+
         if (dados.tipo === "atualizar_visualizacoes") {
           t7StoryAtualizarVisualizacoes(dados);
         }
@@ -5771,20 +5912,26 @@ T7 © 2026 — Todos os direitos reservados.
       }
     };
 
-    t7StorySocket.onclose = () => {
+    t7StorySocket.onclose = event => {
+      console.log(
+        "Stories desconectado:",
+        event.code,
+        event.reason
+      );
+
       if (t7StoryReconectar) {
         setTimeout(t7StoryConectar, 3000);
       }
     };
 
     t7StorySocket.onerror = erro => {
-      console.error("WebSocket Stories:", erro);
+      console.error("Erro no servidor de Stories:", erro);
     };
   }
 
   t7StoryConectar();
 
-  // Selecionar mídia.
+  // Abrir seletor de mídia.
   window.t7StorySelecionarArquivo = () => {
     t7StoryInput.click();
   };
@@ -5798,13 +5945,19 @@ T7 © 2026 — Todos os direitos reservados.
       !arquivo.type.startsWith("image/") &&
       !arquivo.type.startsWith("video/")
     ) {
-      alert("Selecione uma imagem ou vídeo.");
+      t7StoryToast("Arquivo não suportado.", "error");
       t7StoryInput.value = "";
       return;
     }
 
     if (arquivo.size > T7_STORY_MAX_SIZE) {
-      alert("O arquivo deve ter no máximo 7 MB.");
+      t7StoryToast("O arquivo ultrapassa 7 MB.", "error");
+      t7StoryInput.value = "";
+      return;
+    }
+
+    if (t7StoryEnvioPendente) {
+      t7StoryToast("Aguarde o envio anterior.", "loading");
       t7StoryInput.value = "";
       return;
     }
@@ -5813,27 +5966,57 @@ T7 © 2026 — Todos os direitos reservados.
       !t7StorySocket ||
       t7StorySocket.readyState !== WebSocket.OPEN
     ) {
-      alert("Servidor de Stories desconectado.");
+      t7StoryToast("Servidor desconectado.", "error");
       t7StoryInput.value = "";
       return;
     }
 
+    t7StoryToast("Enviando seu Story...", "loading");
+
     const leitor = new FileReader();
 
     leitor.onload = () => {
-      t7StorySocket.send(JSON.stringify({
-        tipo: "publicar_status",
-        media: leitor.result,
-        mediaType: arquivo.type.startsWith("video/")
-          ? "video"
-          : "image"
-      }));
+      if (
+        !t7StorySocket ||
+        t7StorySocket.readyState !== WebSocket.OPEN
+      ) {
+        t7StoryToast("Conexão perdida durante o envio.", "error");
+        t7StoryInput.value = "";
+        return;
+      }
+
+      try {
+        t7StoryEnvioPendente = true;
+
+        t7StorySocket.send(JSON.stringify({
+          tipo: "publicar_status",
+          media: leitor.result,
+          mediaType: arquivo.type.startsWith("video/")
+            ? "video"
+            : "image"
+        }));
+
+        t7StoryEnvioTimer = setTimeout(() => {
+          if (t7StoryEnvioPendente) {
+            t7StoryEnvioPendente = false;
+            t7StoryToast(
+              "O servidor não confirmou a publicação.",
+              "error"
+            );
+          }
+        }, 15000);
+
+      } catch (erro) {
+        t7StoryEnvioPendente = false;
+        console.error("Erro ao enviar mídia:", erro);
+        t7StoryToast("Não foi possível enviar.", "error");
+      }
 
       t7StoryInput.value = "";
     };
 
     leitor.onerror = () => {
-      alert("Não foi possível carregar o arquivo.");
+      t7StoryToast("Erro ao carregar o arquivo.", "error");
       t7StoryInput.value = "";
     };
 
@@ -5915,29 +6098,24 @@ T7 © 2026 — Todos os direitos reservados.
       item.appendChild(nome);
       item.appendChild(info);
 
-      item.onclick = () => {
-        t7StoryAbrir(usuario.userId);
-      };
+      item.onclick = () => t7StoryAbrir(usuario.userId);
 
       t7StoryLista.appendChild(item);
     }
 
-    const imagem = item.querySelector("img");
-    const nome = item.querySelector("p");
-    const info = item.querySelector(".t7-story-meta");
+    item.querySelector("img").src =
+      usuario.foto || t7StoryFallback;
 
-    imagem.src = usuario.foto || t7StoryFallback;
-    nome.textContent = usuario.nome;
+    item.querySelector("p").textContent = usuario.nome;
 
     const ultimo = usuario.stories[usuario.stories.length - 1];
 
-    info.textContent =
+    item.querySelector(".t7-story-meta").textContent =
       usuario.stories.length +
       " mídia(s) • " +
       t7StoryData(ultimo.data);
   }
 
-  // Abrir um grupo de Stories.
   function t7StoryAbrir(userId) {
     const usuario = t7StoryUsuarios.get(userId);
 
@@ -5960,29 +6138,24 @@ T7 © 2026 — Todos os direitos reservados.
 
     clearTimeout(t7StoryTimer);
 
-    // Registrar visualização apenas para Stories de outras pessoas.
     if (
       story.userId !== t7StoryMeuID &&
       !t7StoryVisualizacoesEnviadas.has(story.id) &&
       t7StorySocket &&
       t7StorySocket.readyState === WebSocket.OPEN
     ) {
-      t7StoryVisualizacoesEnviadas.add(story.id);
-
-      t7StorySocket.send(JSON.stringify({
+      if (t7StoryEnviar({
         tipo: "visualizar_status",
         storyId: story.id
-      }));
+      })) {
+        t7StoryVisualizacoesEnviadas.add(story.id);
+      }
     }
 
-    const nomeElemento = document.getElementById("t7StoryNome");
+    document.getElementById("storyUser").textContent =
+      usuario.nome;
 
-    if (nomeElemento) {
-      nomeElemento.textContent = usuario.nome;
-    }
-
-    const progresso = document.getElementById("t7StoryProgress");
-
+    const progresso = document.getElementById("storyProgress");
     progresso.innerHTML = "";
 
     usuario.stories.forEach((item, indice) => {
@@ -6024,14 +6197,13 @@ T7 © 2026 — Todos os direitos reservados.
 
   window.t7StoryProximo = () => {
     const usuario = t7StoryUsuarios.get(t7StoryUsuarioAtual);
-
     if (!usuario) return;
 
     if (t7StoryIndice < usuario.stories.length - 1) {
       t7StoryIndice++;
       t7StoryMostrar();
     } else {
-      window.t7StoryFechar();
+      window.fecharStory();
     }
   };
 
@@ -6042,11 +6214,10 @@ T7 © 2026 — Todos os direitos reservados.
     }
   };
 
-  window.t7StoryFechar = () => {
+  window.fecharStory = () => {
     clearTimeout(t7StoryTimer);
 
     const video = t7StoryContent.querySelector("video");
-
     if (video) video.pause();
 
     t7StoryContent.innerHTML = "";
@@ -6056,7 +6227,6 @@ T7 © 2026 — Todos os direitos reservados.
     t7StoryIndice = 0;
   };
 
-  // Atualização das visualizações recebidas do servidor.
   function t7StoryAtualizarVisualizacoes(dados) {
     for (const usuario of t7StoryUsuarios.values()) {
       const story = usuario.stories.find(
@@ -6087,9 +6257,7 @@ T7 © 2026 — Todos os direitos reservados.
         t7StoryUsuarios.delete(userId);
 
         if (userId !== t7StoryMeuID) {
-          document
-            .getElementById("t7-story-" + userId)
-            ?.remove();
+          document.getElementById("t7-story-" + userId)?.remove();
         }
       } else if (userId !== t7StoryMeuID) {
         t7StoryAtualizarOutro(usuario);
@@ -6102,7 +6270,7 @@ T7 © 2026 — Todos os direitos reservados.
       const usuario = t7StoryUsuarios.get(t7StoryUsuarioAtual);
 
       if (!usuario) {
-        window.t7StoryFechar();
+        window.fecharStory();
       } else if (t7StoryIndice >= usuario.stories.length) {
         t7StoryIndice = Math.max(0, usuario.stories.length - 1);
         t7StoryMostrar();
@@ -6115,14 +6283,14 @@ T7 © 2026 — Todos os direitos reservados.
   // Painel de estatísticas.
   window.t7StoryAbrirPainel = () => {
     document.getElementById("t7StoryPainel")
-      ?.classList.add("active");
+      .classList.add("active");
 
     t7StoryAtualizarPainel();
   };
 
   window.t7StoryFecharPainel = () => {
     document.getElementById("t7StoryPainel")
-      ?.classList.remove("active");
+      .classList.remove("active");
   };
 
   function t7StoryCriarElemento(tag, classe, texto) {
@@ -6145,21 +6313,6 @@ T7 © 2026 — Todos os direitos reservados.
     const meusStories =
       t7StoryUsuarios.get(t7StoryMeuID)?.stories || [];
 
-    const todosStories = [];
-
-    for (const usuario of t7StoryUsuarios.values()) {
-      usuario.stories.forEach(story => {
-        todosStories.push({
-          usuario,
-          story
-        });
-      });
-    }
-
-    todosStories.sort(
-      (a, b) => b.story.data - a.story.data
-    );
-
     const totalVisualizacoes = meusStories.reduce(
       (total, story) =>
         total + (story.totalVisualizacoes || 0),
@@ -6168,82 +6321,80 @@ T7 © 2026 — Todos os direitos reservados.
 
     resumo.textContent =
       meusStories.length +
-      " mídia(s) publicadas por você • " +
+      " mídia(s) publicadas • " +
       totalVisualizacoes +
       " visualizações somadas";
 
-    if (!todosStories.length) {
+    if (!meusStories.length) {
       lista.appendChild(
         t7StoryCriarElemento(
           "div",
           "t7-story-vazio",
-          "Nenhum Story publicado no momento."
+          "Você ainda não publicou nenhum Story."
         )
       );
 
       return;
     }
 
-    todosStories.forEach(({ usuario, story }) => {
-      const ehMeu = usuario.userId === t7StoryMeuID;
+    meusStories
+      .slice()
+      .sort((a, b) => b.data - a.data)
+      .forEach(story => {
+        const card = t7StoryCriarElemento(
+          "div",
+          "t7-story-card"
+        );
 
-      const card = t7StoryCriarElemento("div", "t7-story-card");
+        const topo = t7StoryCriarElemento(
+          "div",
+          "t7-story-card-top"
+        );
 
-      const topo = t7StoryCriarElemento(
-        "div",
-        "t7-story-card-top"
-      );
+        const thumb = document.createElement("img");
+        thumb.className = "t7-story-thumb";
+        thumb.src = story.mediaType === "image"
+          ? story.media
+          : t7StoryFallback;
 
-      const thumb = document.createElement("img");
-      thumb.className = "t7-story-thumb";
-      thumb.src = story.mediaType === "image"
-        ? story.media
-        : t7StoryFallback;
+        const info = t7StoryCriarElemento(
+          "div",
+          "t7-story-info"
+        );
 
-      const info = t7StoryCriarElemento(
-        "div",
-        "t7-story-info"
-      );
+        info.appendChild(
+          t7StoryCriarElemento("strong", "", "Meu Story")
+        );
 
-      info.appendChild(
-        t7StoryCriarElemento(
-          "strong",
-          "",
-          ehMeu ? "Meu Story" : usuario.nome
-        )
-      );
+        info.appendChild(
+          t7StoryCriarElemento(
+            "span",
+            "",
+            "Enviado: " + t7StoryData(story.data)
+          )
+        );
 
-      info.appendChild(
-        t7StoryCriarElemento(
-          "span",
-          "",
-          "Enviado: " + t7StoryData(story.data)
-        )
-      );
+        info.appendChild(
+          t7StoryCriarElemento(
+            "span",
+            "",
+            story.mediaType === "video" ? "Vídeo" : "Imagem"
+          )
+        );
 
-      info.appendChild(
-        t7StoryCriarElemento(
-          "span",
-          "",
-          story.mediaType === "video" ? "Vídeo" : "Imagem"
-        )
-      );
+        info.appendChild(
+          t7StoryCriarElemento(
+            "span",
+            "",
+            (story.totalVisualizacoes || 0) +
+            " visualização(ões)"
+          )
+        );
 
-      info.appendChild(
-        t7StoryCriarElemento(
-          "span",
-          "",
-          (story.totalVisualizacoes || 0) +
-          " visualização(ões)"
-        )
-      );
+        topo.appendChild(thumb);
+        topo.appendChild(info);
+        card.appendChild(topo);
 
-      topo.appendChild(thumb);
-      topo.appendChild(info);
-      card.appendChild(topo);
-
-      // Lista de pessoas que viram: somente o autor recebe os dados.
-      if (ehMeu) {
         const secao = t7StoryCriarElemento(
           "div",
           "t7-story-viewers"
@@ -6308,21 +6459,23 @@ T7 © 2026 — Todos os direitos reservados.
         }
 
         card.appendChild(secao);
-      }
-
-      lista.appendChild(card);
-    });
+        lista.appendChild(card);
+      });
   }
 
   window.t7StoryDesconectar = () => {
     t7StoryReconectar = false;
+
     clearTimeout(t7StoryTimer);
+    clearTimeout(t7StoryToastTimer);
+    clearTimeout(t7StoryEnvioTimer);
 
     if (t7StorySocket) {
       t7StorySocket.close();
     }
   };
 })();
+
 </script>
         <input type="search" placeholder="Search"
     id="busfc" oninput="buscarUsuario(this.value)"/>
