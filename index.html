@@ -130,7 +130,7 @@ background: #7C5CFF;
 border-radius: 50px;
 overflow: visible;
 backdrop-filter: blur(10px);
-z-index:99998;
+z-index:9998;
 }
 
 .uaifi div {
@@ -384,7 +384,7 @@ box-sizing:border-box;
     font-family:var(--font);
     overflow-x: hidden;
     height:100%;
-background:#0A0A0A;
+background:#000;
     width: 100%;
     font-weight:500;
     font-size:17px;
@@ -413,8 +413,17 @@ background:#0A0A0A;
   
   .server{
     text-align:center;
+    transition:0.5s;
     width: 100%;
   }
+  
+  .server.ativo{
+    transform: translateX(140px);
+    overflow: hidden;
+    transition:0.5s;
+  }
+ 
+  
   .botttom{
     position:fixed;
     bottom:0;
@@ -584,7 +593,8 @@ background:#0A0A0A;
         }
       .joguin{
         display:none;
-      }  
+      }
+      
  #conteudo{
   display: none;
  }
@@ -618,7 +628,7 @@ background:#0A0A0A;
    height: 100vh;
    overflow: auto;
    padding: 10px;
-   z-index: 9999;
+   z-index: 999;
    display: none;
  }
  
@@ -2005,7 +2015,7 @@ padding:10px;
     </div>
 <div class="campos-links">
   <input type="url" id="instagramInput" placeholder="URL Instagram">
-  <input type="url" id="whatsappInput" placeholder="URL WhatsApp">
+  <input type="url" id="tiktokInput" placeholder="URL Tiktok">
   <input type="url" id="telegramInput" placeholder="URL Telegram">
   <input type="url" id="githubInput" placeholder="URL GitHub">
   <input type="url" id="youtubeInput" placeholder="URL YouTube">
@@ -2126,7 +2136,7 @@ padding:10px;
   </div>
   </div>
   <br>
-      <div style="margin-left: 30px; text-align: left;">
+      <div class="conects" style="margin-left: 20px; text-align: left; display: none;">
       <p style="color: #fff; font-size: 17px;">• Connections</p>
     </div>
 <!--div class="campos-links">
@@ -2149,14 +2159,14 @@ padding:10px;
       <box-icon type="logo" name="instagram"></box-icon>
     </div>
     
-    <div class="rudo" id="whatsappCard" style="display:none;">
+    <div class="rudo" id="tiktokCard" style="display:none;">
       <img class="foto-preview" alt="">
       <div class="urlbotar">
         <strong class="nome-preview"></strong>
         <p class="link-preview"></p>
         <span class="status-preview"></span>
       </div>
-      <box-icon type="logo" name="whatsapp"></box-icon>
+      <box-icon type="logo" name="tiktok"></box-icon>
     </div>
     
     <div class="rudo" id="telegramCard" style="display:none;">
@@ -2314,12 +2324,12 @@ const perfis = {
     dominios: ["instagram.com"]
   },
 
-  whatsapp: {
-    input: "whatsappInput",
-    card: "whatsappCard",
-    storage: "whatsappT7",
-    dados: "whatsappDadosT7",
-    dominios: ["wa.me", "whatsapp.com"]
+ tiktok: {
+    input: "tiktokInput",
+    card: "tiktokCard",
+    storage: "tiktokT7",
+    dados: "tiktokDadosT7",
+    dominios: ["tiktok.com"]
   },
 
   telegram: {
@@ -2397,6 +2407,7 @@ function validarLink(valor, dominios) {
 
 // Atualizar visibilidade do container
 function atualizarVisibilidade() {
+  const conects = document.querySelector(".conects");
   if (!linksVisiveis) return;
 
   const existe = Object.values(perfis).some(perfil =>
@@ -2404,6 +2415,8 @@ function atualizarVisibilidade() {
   );
 
   linksVisiveis.style.display = existe ? "block" : "none";
+  conects.style.display = existe ? "block" : "none";
+
 }
 
 
@@ -2428,13 +2441,13 @@ function mostrarCarregando(perfil, url) {
 // Mostrar dados recebidos da API
 function mostrarDados(perfil, dados) {
   const card = perfil.card;
-
   card.classList.remove("carregando");
 
   card.querySelector(".nome-preview").textContent =
     dados.title || dados.url;
 
   card.querySelector(".link-preview").textContent = dados.url;
+  
 
   card.querySelector(".status-preview").textContent =
     dados.description || "Perfil disponível";
@@ -5189,7 +5202,7 @@ obstaculo.x -= velocidadeAtual * delta;
   <div class="initgames">
     <div style="display: flex; position:fixed; top:0; left:0; right:0; height:65px;
     background:#000;
-    justify-content: space-between; z-index:999999;
+    justify-content: space-between; z-index:99;
     width:; padding: 10px;">
       <div style="font-size: 40px;" onclick="">
             <div style="padding: 10px;">
@@ -5210,19 +5223,7 @@ obstaculo.x -= velocidadeAtual * delta;
     <br>
   <br>
   <br>
-      <!--div style="text-align: center;">
-    <div >
-      <img src="./IMG_7411.png" width="90%" height="auto" style="border: 1px solid #232323;"/>
-    </div>
-    <div style="margin-top: -30px;">
-      <button class="ser" onclick="quebradodois()" >Play</button>
-    </div>
-    <br>
-    <p style="opacity: 0.6; font-size: 11px;">Get more points, climb higher, have fun in this starry world.</p>
-<br>
-  </div-->
-  
-    <div style="text-align: center;">
+    <div style="text-align: center; display: none;">
     <div >
       <img src="./trs/IMG_7511.png" width="150" height="160" style=""/>
     </div>
@@ -5233,6 +5234,21 @@ obstaculo.x -= velocidadeAtual * delta;
     <br>
     <p style="opacity: 0.6; font-size: 11px;">Get more points, climb higher, have fun in this starry world.</p>
 <br>
+  </div>
+  <div class="criacaodegamws">
+    <img src="./bot/dc737439-53a8-a315-cc6e-bcb6c03e7b42.jpeg" width="320" alt="" />
+ <h2>Estamos trabalhando nesse sistema de jogos</h2>
+ <p>T7 está trabalhando aqui, fique ligado em atualizacoes que podem ser em um piscar de olhos.</p>
+<br>
+<p>3 jogos Hentai vao ser tragos para os usuarios adultos, vamos trazendo um por um.</p>
+<br>
+<br>
+<center>
+<p style="color: #888; font-size: 11px; font-weight: 500;">de T7 para você — Feito com ❤️ para você<br>
+T7 © 2026 — Todos os direitos reservados.
+</p>
+
+</center>
   </div>
   <div style="text-align: center; display:none; opacity:0.4;">
     <div >
@@ -5294,13 +5310,58 @@ obstaculo.x -= velocidadeAtual * delta;
     <br>
     <br>
     <br>
+    <style>
+    .storys {
+      text-align: left;
+      padding: 5px;
+      display: flex;
+      width: 95%;
+      margin: 0 auto 10px;
+      overflow: hidden;
+      overflow-x: scroll;
+      justify-content: space-around;
+    }
+    .storys div{
+      text-align: center;
+      font-size: 12px;
+      margin: 10px;
+    }
+    .storys div p{
+    white-space: nowrap;
+overflow: hidden;
+text-overflow: ellipsis;
+max-width: 65px;
+color:#fff;
+}
+      .filestts{
+        border-radius: 100px;
+        border: 2px solid transparent;
+        padding: 2px;
+        animation: float 4s ease-in-out infinite;
+      }
+      
+      @keyframes float {
+    0%,100% { transform: translateY(0); }
+    50% { transform: translateY(-9px); }
+}
+
+    </style>
+    <div class="storys">
+      <div class="">
+        <img src="./bot/124c1d40-ddd9-36fb-0ea4-a9b133901a35.jpeg" width="65" height="65" class="filestts" alt="" />
+      <p>Meu Story</p>
+      </div>
+     <div class="">
+        <img src="./bot/124c1d40-ddd9-36fb-0ea4-a9b133901a35.jpeg" width="65" height="65" class="filestts" alt="" />
+    <p>Meu</p>
+     </div>
+    </div>
         <input type="search" placeholder="Search"
     id="busfc" oninput="buscarUsuario(this.value)"/>
     <br>
     <div style="padding: 10px; display: none;" class="mzkenfm">
   <p style="opacity: 0.6; display:; font-size: 12px;" class="">Nenhum servidor emcontrado.</p>
     </div>
-    <br>
     <br>
     <div class="unoP" onclick="abrirChathlobal()" data-nome="t7000">
       <div style="display: flex;">
@@ -5445,6 +5506,7 @@ obstaculo.x -= velocidadeAtual * delta;
         document.querySelector(".Servidores").style.display = "none";
 document.querySelector(".timeB").style.display = "none"
   document.querySelector(".painel").style.display = "block";
+  document.querySelector(".uaifi").style.background = "#7C5CFF";
 //document.querySelector(".joguin").style.display = "nne";
 document.querySelector(".initgames").style.display = "none";
 document.querySelector(".youProf").style.display = "none";
@@ -7447,6 +7509,11 @@ By accessing or using this website, you agree to these terms.
     <script>
       function siroque(){
         document.querySelector(".mskeurr").classList.toggle("ativo");
+        document.querySelector(".todos").classList.toggle("ativo");
+        document.querySelector(".server").classList.toggle("ativo");
+            document.querySelector(".borjxjdnn").style.display = "none";
+   
+      //  homer();
       }
     </script>
         <div class="coisxmem" id="plansjdj" onclick="andorid()">
@@ -7658,7 +7725,7 @@ setTimeout(() => {
 
   <div class="server">
     <br>
-    <div class="armas" style="display: flex; height: 59px; margin-left:; ">
+    <header class="armas" style="display: flex; height: 59px; margin-left:; ">
 <div style="display: flex; margin-left: 20px;">
 <div class="home" onclick="homer()" style="margin-top:10px;">
   <style type="text/css" media="all">
@@ -7782,12 +7849,13 @@ padding-bottom:120px;
     
     .borjxjdnn{
       background: #00000070;
+      backdrop-filter: blur(10px);
       position: fixed;
       top: 0;
       left: 0;
       right: 0;
       height: 100vh;
-      z-index: 80;
+      z-index: 9999;
       display:none;
     }
     .todos{
@@ -7827,10 +7895,12 @@ padding-bottom:120px;
               <script>
              function homer(){
                document.querySelector(".todos").classList.toggle("ativo");
-            document.querySelector(".borjxjdnn").style.display = "block"
+               document.querySelector(".server").classList.toggle("ativo");
+            document.querySelector(".borjxjdnn").style.display = "block";
              }
              document.querySelector(".borjxjdnn").addEventListener("click", () => {
              document.querySelector(".borjxjdnn").style.display = "none";
+             document.querySelector(".server").classList.toggle("ativo");
              document.querySelector(".todos").classList.toggle("ativo");
              });
            </script>
@@ -7838,7 +7908,7 @@ padding-bottom:120px;
     <!--h2 style="color:#fff; font-size:12px; opacity: 0.6;">Certain things are not official</h2>
    -->
    </div>
-       </div>
+       </header>
         <center>
           <div class="bordB">
           </div>
@@ -7939,7 +8009,9 @@ padding-bottom:120px;
 }
 
  </style>
- <br>
+ <main class="sarra">
+   <br>
+
        <div class="slider">
       <div class="slides" id="slides">
        <img src="./bot/drx.jpeg" class="" />
@@ -8018,6 +8090,43 @@ padding-bottom:120px;
      <!--p style="color:#fff; font-size:14px;">Init Chat</p-->
     </div>
     </div>
+    <div class="zfast">
+     <div class="bottom" style="display:; text-align:center; width: 100%; background:;">
+           <div class="mzeiudii">
+             <img src="https://count.getloli.com/@Trezhywinks?name=Trezhywinks&theme=booru-lisu&padding=7&offset=0&align=top&scale=1&pixelated=1&darkmode=auto" width="160"/>
+       </div>
+       <div class="nasjdj" style="margin-top:-20px; display:none; margin-left: 10px; text-align: left;">
+       <h3 style="color:red; font-family:;"><span style="color:white;">Section 01</span></h3>
+        <p style="font-size:11px; opacity:0.6;">Developed by whmer for you<br>All rights reserved
+        <br>&copy; Copyright 2014 - 2026 | Section 01
+        </p>
+       </div>
+      </div>
+      <span style="font-size:12px; margin-right:20px; opacity: 0.6;">• Help</span>
+      <span class="fim" style="font-size:12px; opacity: 0.6;"> • Redeem code</span>
+    <span style="font-size:12px; margin-left:20px; opacity: 0.6;"> • Chat</span>
+    <span style="font-size:12px; margin-left:20px; opacity: 0.6;"> • Terms</span>
+    <span style="font-size:12px; margin-left:20px; opacity: 0.6;"> • Docs</span><br>
+    <span style="font-size:12px; margin-left:20px; opacity: 0.6;"> • Contact</span>
+    <span style="font-size:12px; margin-left:20px; opacity: 0.6;"> • Status</span>
+    <span style="font-size:12px; margin-left:20px; opacity: 0.6;"> • Privacy</span>
+    <span style="font-size:12px; margin-left:20px; opacity: 0.6;"> • Games</span>
+    <br>
+    <br>
+
+   </div>
+   <style>
+   .sarra{
+     flex: 1;
+  display: flex;
+  align-items: stretch;
+  flex-direction: column;
+  gap: 12px;
+  overflow-y: auto;
+   }
+   
+    </style>
+ </main>
     <script>
     function chatbRicha(){
     document.querySelector(".painel").style.display = "none";
@@ -8027,6 +8136,7 @@ padding-bottom:120px;
   document.querySelector(".timeB").style.display = "none"
   document.querySelector(".painel").style.display = "block";
 document.querySelector(".initgames").style.display = "none";
+document.querySelector(".uaifi").style.background = "transparent";
     }
     
   function youProf(){
@@ -8037,6 +8147,7 @@ document.querySelector(".initgames").style.display = "none";
   document.querySelector(".painel").style.display = "none";
 document.querySelector(".initgames").style.display = "none";
 document.querySelector(".youProf").style.display = "block";
+document.querySelector(".uaifi").style.background = "#7C5CFF";
 
   }
     </script>
@@ -8548,7 +8659,6 @@ function pixR(){
            left:0;
            height: 100vh;
            right:0;
-           z-index:999999;
            background:#000;
            border-top: 1px solid #000;
            padding: 10px;
@@ -8556,6 +8666,7 @@ function pixR(){
            border-top-right-radius: 50px;*/
            transform: translateY(2970px);
            transition:0.5s;
+           z-index:999999999;
            display:;
          }
          
@@ -8732,31 +8843,6 @@ inputCodigo.addEventListener("input", () => {
     padding-bottom: 120px
   }
 </style>
-<div class="zfast">
-     <div class="bottom" style="display:; text-align:center; width: 100%; background:;">
-           <div class="mzeiudii">
-             <img src="https://count.getloli.com/@Trezhywinks?name=Trezhywinks&theme=booru-lisu&padding=7&offset=0&align=top&scale=1&pixelated=1&darkmode=auto" width="160"/>
-       </div>
-       <div class="nasjdj" style="margin-top:-20px; display:none; margin-left: 10px; text-align: left;">
-       <h3 style="color:red; font-family:;"><span style="color:white;">Section 01</span></h3>
-        <p style="font-size:11px; opacity:0.6;">Developed by whmer for you<br>All rights reserved
-        <br>&copy; Copyright 2014 - 2026 | Section 01
-        </p>
-       </div>
-      </div>
-      <span style="font-size:12px; margin-right:20px; opacity: 0.6;">• Help</span>
-      <span class="fim" style="font-size:12px; opacity: 0.6;"> • Redeem code</span>
-    <span style="font-size:12px; margin-left:20px; opacity: 0.6;"> • Chat</span>
-    <span style="font-size:12px; margin-left:20px; opacity: 0.6;"> • Terms</span>
-    <span style="font-size:12px; margin-left:20px; opacity: 0.6;"> • Docs</span><br>
-    <span style="font-size:12px; margin-left:20px; opacity: 0.6;"> • Contact</span>
-    <span style="font-size:12px; margin-left:20px; opacity: 0.6;"> • Status</span>
-    <span style="font-size:12px; margin-left:20px; opacity: 0.6;"> • Privacy</span>
-    <span style="font-size:12px; margin-left:20px; opacity: 0.6;"> • Games</span>
-    <br>
-    <br>
-
-   </div>
   <div class="damcinha" style="display: none;">
   <div class="damcinha-faixa"></div>
   <div class="damcinha-faixa"></div>
@@ -12920,7 +13006,9 @@ function HatsuneVoltar(){
 //document.querySelector(".start").addEventListener("click", () => {
   function gamexoxoxta(){
     document.querySelector(".youProf").style.display = "none";
+    document.querySelector(".uaifi").style.background = "#7C5CFF";
   document.querySelector(".painel").style.display = "none";
+  document.querySelector(".Servidores").style.display = "none";
   // document.querySelector(".joguin").style.display = "block";
   document.querySelector(".initgames").style.display = "block";
   }
