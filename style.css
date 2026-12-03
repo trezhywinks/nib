@@ -55,7 +55,6 @@ body {
   display: flex;
   flex-direction: column;
   background-color:#000;
-  background-image:url("./bot/IMG_7589.png");
   background-size:cover;
 }
 
@@ -72,7 +71,7 @@ body {
   background: #000000;
   display: flex;
   height: 55px;
-  border-bottom: 1px solid #292929;
+  border-bottom: 1px solid #1A1A1A70;
   font-weight: bold;
 }
 
@@ -938,7 +937,8 @@ width: 100%;
 .mensagem-wrapper.outra .bubble .texto-mensagem,
 .mensagem-wrapper.outra .bubble .link-mensagem {
   text-align: left !important;
-  color: #55aaff !important;
+  color: #fff;
+/*  color: #55aaff !important;*/
 }
 
 .mensagem-wrapper.outra .bubble .preview-link {
@@ -947,7 +947,8 @@ width: 100%;
   margin-right: auto !important;
   align-self: flex-start !important;
   text-align: left !important;
-  background: #9321E40F !important;
+/*  background: #9321E40F !important;*/
+  background: #242626 !important;
   color: white !important;
 }
 
