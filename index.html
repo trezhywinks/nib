@@ -5310,52 +5310,464 @@ T7 © 2026 — Todos os direitos reservados.
     <br>
     <br>
     <br>
-    <style>
-    .storys {
-      text-align: left;
-      padding: 5px;
-      display: flex;
-      width: 95%;
-      margin: 0 auto 10px;
-      overflow: hidden;
-      overflow-x: scroll;
-      justify-content: space-around;
-    }
-    .storys div{
-      text-align: center;
-      font-size: 12px;
-      margin: 10px;
-    }
-    .storys div p{
-    white-space: nowrap;
-overflow: hidden;
-text-overflow: ellipsis;
-max-width: 65px;
-color:#fff;
-}
-      .filestts{
-        border-radius: 100px;
-        border: 2px solid transparent;
-        padding: 2px;
-        animation: float 4s ease-in-out infinite;
-      }
-      
-      @keyframes float {
-    0%,100% { transform: translateY(0); }
-    50% { transform: translateY(-9px); }
+
+
+<style>
+.storys {
+  text-align: left;
+  padding: 5px;
+  display: flex;
+  width: 95%;
+  margin: 0 auto 10px;
+  overflow-x: auto;
+  justify-content: flex-start;
+  scrollbar-width: none;
+  gap: 10px;
 }
 
-    </style>
-    <div class="storys">
-      <div class="">
-        <img src="./bot/124c1d40-ddd9-36fb-0ea4-a9b133901a35.jpeg" width="65" height="65" class="filestts" alt="" />
-      <p>Meu Story</p>
-      </div>
-     <div class="">
-        <img src="./bot/124c1d40-ddd9-36fb-0ea4-a9b133901a35.jpeg" width="65" height="65" class="filestts" alt="" />
-    <p>Meu</p>
-     </div>
+.storys::-webkit-scrollbar {
+  display: none;
+}
+
+.storys .story-item {
+  text-align: center;
+  font-size: 12px;
+  margin: 10px;
+  flex: 0 0 70px;
+}
+
+.storys .story-item p {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 70px;
+  color: #fff;
+  margin: 5px auto;
+}
+
+.filestts {
+  width: 65px;
+  height: 65px;
+  object-fit: cover;
+  border-radius: 100px;
+  border: 2px solid transparent;
+  padding: 2px;
+  box-sizing: border-box;
+  animation: float 4s ease-in-out infinite;
+  cursor: pointer;
+}
+
+@keyframes float {
+  0%,100% { transform: translateY(0); }
+  50% { transform: translateY(-9px); }
+}
+
+.story-ring {
+  border: 2px solid #a855f7;
+}
+
+.story-add {
+  position: relative;
+  cursor: pointer;
+}
+
+.story-add::after {
+  content: "+";
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  background: #a855f7;
+  color: white;
+  width: 21px;
+  height: 21px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 17px;
+  pointer-events: none;
+}
+
+.story-item {
+  position: relative;
+}
+
+#storyViewer {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  background: #000;
+  align-items: center;
+  justify-content: center;
+}
+
+#storyViewer.active {
+  display: flex;
+}
+
+#storyContent img,
+#storyContent video {
+  max-width: 100%;
+  max-height: 85vh;
+  object-fit: contain;
+}
+
+.story-top {
+  position: absolute;
+  top: 20px;
+  left: 15px;
+  right: 15px;
+  z-index: 2;
+  display: flex;
+  justify-content: space-between;
+  color: white;
+}
+
+.story-close {
+  background: #292929;
+  color: white;
+  border: none;
+  border-radius: 50%;
+  padding: 10px 14px;
+}
+
+.story-progress {
+  position: absolute;
+  top: 12px;
+  left: 10px;
+  right: 10px;
+  display: flex;
+  gap: 4px;
+}
+
+.story-progress span {
+  height: 3px;
+  background: #555;
+  border-radius: 10px;
+  flex: 1;
+}
+
+.story-progress span.active {
+  background: white;
+}
+</style>
+
+<div class="storys" id="storys">
+
+  <div class="story-item">
+    <div class="story-add" onclick="document.getElementById('storyFile').click()">
+      <img
+        id="myStoryAvatar"
+        class="filestts"
+        src="./bot/124c1d40-ddd9-36fb-0ea4-a9b133901a35.jpeg"
+      >
     </div>
+    <p>Meu Story</p>
+  </div>
+
+</div>
+
+<input type="file" id="storyFile" accept="image/*,video/*" hidden>
+
+<div id="storyViewer">
+  <div class="story-progress" id="storyProgress"></div>
+
+  <div class="story-top">
+    <span id="storyUser"></span>
+    <button class="story-close" onclick="fecharStory()">✕</button>
+  </div>
+
+  <div id="storyContent"></div>
+</div>
+
+<script>
+const WS_STORIES = "wss://t7-stories.onrender.com/ws";
+
+// IDENTIDADE ÚNICA DO USUÁRIO
+function obterIdUsuario() {
+  let id = localStorage.getItem("idUsuario");
+
+  if (!id) {
+    id = crypto.randomUUID();
+    localStorage.setItem("idUsuario", id);
+  }
+
+  return id;
+}
+
+const meuId = obterIdUsuario();
+
+const meuNome =
+  localStorage.getItem("nomeUsuario") ||
+  localStorage.getItem("meuNome") ||
+  "Visitante";
+
+const minhaFoto =
+  localStorage.getItem("fotoUsuario") || "";
+
+const storyFile = document.getElementById("storyFile");
+const storyList = document.getElementById("storys");
+
+let storiesSocket;
+
+const storiesUsuarios = new Map();
+
+let usuarioAtual = null;
+let indiceAtual = 0;
+
+if (minhaFoto) {
+  document.getElementById("myStoryAvatar").src = minhaFoto;
+}
+
+// CONEXÃO
+function conectarStories() {
+  storiesSocket = new WebSocket(WS_STORIES);
+
+  storiesSocket.onopen = () => {
+    console.log("T7 Stories conectado:", meuId);
+  };
+
+  storiesSocket.onmessage = event => {
+    try {
+      const dados = JSON.parse(event.data);
+
+      if (dados.tipo === "novo_status") {
+        receberStory(dados);
+      }
+    } catch (e) {
+      console.error("Erro ao receber Story:", e);
+    }
+  };
+
+  storiesSocket.onclose = () => {
+    setTimeout(conectarStories, 3000);
+  };
+
+  storiesSocket.onerror = error => {
+    console.error("Erro WebSocket:", error);
+  };
+}
+
+conectarStories();
+
+// PUBLICAR STORY
+storyFile.addEventListener("change", () => {
+  const arquivo = storyFile.files[0];
+
+  if (!arquivo) return;
+
+  if (
+    !arquivo.type.startsWith("image/") &&
+    !arquivo.type.startsWith("video/")
+  ) {
+    alert("Arquivo inválido.");
+    storyFile.value = "";
+    return;
+  }
+
+  if (arquivo.size > 7 * 1024 * 1024) {
+    alert("Máximo de 7 MB.");
+    storyFile.value = "";
+    return;
+  }
+
+  const leitor = new FileReader();
+
+  leitor.onload = () => {
+    if (
+      !storiesSocket ||
+      storiesSocket.readyState !== WebSocket.OPEN
+    ) {
+      alert("Servidor desconectado.");
+      storyFile.value = "";
+      return;
+    }
+
+    storiesSocket.send(JSON.stringify({
+      tipo: "publicar_status",
+      userId: meuId,
+      nome: meuNome,
+      foto: minhaFoto,
+      media: leitor.result,
+      mediaType: arquivo.type.startsWith("video/")
+        ? "video"
+        : "image"
+    }));
+
+    storyFile.value = "";
+  };
+
+  leitor.onerror = () => {
+    alert("Erro ao carregar arquivo.");
+    storyFile.value = "";
+  };
+
+  leitor.readAsDataURL(arquivo);
+});
+
+// RECEBER STORY
+function receberStory(dados) {
+
+  if (!dados.userId || !dados.id) return;
+
+  // Agrupa pelo ID, nunca pelo nome
+  if (!storiesUsuarios.has(dados.userId)) {
+    storiesUsuarios.set(dados.userId, {
+      userId: dados.userId,
+      nome: dados.nome,
+      foto: dados.foto,
+      stories: [],
+      ids: new Set()
+    });
+  }
+
+  const usuario = storiesUsuarios.get(dados.userId);
+
+  // Evita duplicações
+  if (usuario.ids.has(dados.id)) return;
+
+  usuario.ids.add(dados.id);
+  usuario.nome = dados.nome;
+  usuario.foto = dados.foto || usuario.foto;
+
+  usuario.stories.push(dados);
+
+  // É o próprio usuário?
+  if (dados.userId === meuId) {
+    atualizarMeuStory(usuario);
+  } else {
+    atualizarStoryUsuario(usuario);
+  }
+}
+
+// MEU BALÃO
+function atualizarMeuStory(usuario) {
+  const avatar = document.getElementById("myStoryAvatar");
+
+  if (usuario.foto) {
+    avatar.src = usuario.foto;
+  }
+
+  avatar.classList.add("story-ring");
+}
+
+// BALÃO DOS OUTROS USUÁRIOS
+function atualizarStoryUsuario(usuario) {
+
+  const id = "story-" + usuario.userId;
+
+  let item = document.getElementById(id);
+
+  if (!item) {
+    item = document.createElement("div");
+    item.className = "story-item";
+    item.id = id;
+
+    const imagem = document.createElement("img");
+    imagem.className = "filestts story-ring";
+
+    const nome = document.createElement("p");
+
+    item.appendChild(imagem);
+    item.appendChild(nome);
+
+    item.onclick = () => abrirSequencia(usuario.userId);
+
+    storyList.appendChild(item);
+  }
+
+  item.querySelector("img").src =
+    usuario.foto ||
+    "./bot/124c1d40-ddd9-36fb-0ea4-a9b133901a35.jpeg";
+
+  item.querySelector("p").textContent = usuario.nome;
+}
+
+// ABRIR SEQUÊNCIA
+function abrirSequencia(userId) {
+  usuarioAtual = userId;
+  indiceAtual = 0;
+  mostrarStory();
+}
+
+// MOSTRAR STORY
+function mostrarStory() {
+
+  const usuario = storiesUsuarios.get(usuarioAtual);
+
+  if (!usuario || !usuario.stories.length) return;
+
+  const story = usuario.stories[indiceAtual];
+
+  document.getElementById("storyUser").textContent =
+    usuario.nome;
+
+  const progress = document.getElementById("storyProgress");
+  progress.innerHTML = "";
+
+  usuario.stories.forEach((s, i) => {
+    const barra = document.createElement("span");
+
+    if (i <= indiceAtual) {
+      barra.classList.add("active");
+    }
+
+    progress.appendChild(barra);
+  });
+
+  const content = document.getElementById("storyContent");
+  content.innerHTML = "";
+
+  let elemento;
+
+  if (story.mediaType === "video") {
+    elemento = document.createElement("video");
+    elemento.autoplay = true;
+    elemento.controls = true;
+    elemento.playsInline = true;
+  } else {
+    elemento = document.createElement("img");
+  }
+
+  elemento.src = story.media;
+
+  content.appendChild(elemento);
+
+  document.getElementById("storyViewer").classList.add("active");
+}
+
+// PRÓXIMO STORY
+function proximoStory() {
+  const usuario = storiesUsuarios.get(usuarioAtual);
+
+  if (!usuario) return;
+
+  if (indiceAtual < usuario.stories.length - 1) {
+    indiceAtual++;
+    mostrarStory();
+  } else {
+    fecharStory();
+  }
+}
+
+// FECHAR
+function fecharStory() {
+  const content = document.getElementById("storyContent");
+  const video = content.querySelector("video");
+
+  if (video) video.pause();
+
+  content.innerHTML = "";
+
+  document.getElementById("storyViewer").classList.remove("active");
+}
+
+// AVANÇAR AO TOCAR
+document.getElementById("storyContent").addEventListener(
+  "click",
+  proximoStory
+);
+</script>
         <input type="search" placeholder="Search"
     id="busfc" oninput="buscarUsuario(this.value)"/>
     <br>
