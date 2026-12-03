@@ -5737,412 +5737,517 @@ T7 © 2026 — Todos os direitos reservados.
 <script>
   
 (() => {
-  const T7_STORY_WS = "wss://t7-stories.onrender.com/ws";
-  const T7_STORY_ID_KEY = "t7_story_user_id";
-  const T7_STORY_MAX_SIZE = 7 * 1024 * 1024;
+  "use strict";
 
-  const t7StoryNome =
-    localStorage.getItem("nomeUsuario") ||
-    localStorage.getItem("meuNome") ||
-    "Visitante";
+  // ==========================================
+  // CONFIGURAÇÃO
+  // ==========================================
 
-  const t7StoryFoto =
-    localStorage.getItem("fotoUsuario") || "";
+  const T7_STORY_WS_URL = "wss://t7-stories.onrender.com/ws";
+  const T7_STORY_MAX_FILE_SIZE = 7 * 1024 * 1024;
 
-  function t7StoryObterID() {
-    let id = localStorage.getItem(T7_STORY_ID_KEY);
+  // ==========================================
+  // IDENTIFICAÇÃO DO USUÁRIO
+  // ==========================================
 
-    if (!id) {
-      id = crypto.randomUUID();
-      localStorage.setItem(T7_STORY_ID_KEY, id);
-    }
+  let t7StoryUserId = localStorage.getItem("t7_story_user_id");
 
-    return id;
+  if (!t7StoryUserId) {
+    t7StoryUserId = crypto.randomUUID();
+    localStorage.setItem("t7_story_user_id", t7StoryUserId);
   }
 
-  const t7StoryMeuID = t7StoryObterID();
+  function t7StoryLerPerfil() {
+    return {
+      userId: t7StoryUserId,
+      nome:
+        localStorage.getItem("nomeUsuario") ||
+        localStorage.getItem("meuNome") ||
+        "Visitante",
 
-  // IDs correspondentes ao seu HTML.
-  const t7StoryLista = document.getElementById("storys");
-  const t7StoryInput = document.getElementById("storyFile");
-  const t7StoryMinhaImagem = document.getElementById("myStoryAvatar");
-  const t7StoryViewer = document.getElementById("storyViewer");
-  const t7StoryContent = document.getElementById("storyContent");
+      foto:
+        localStorage.getItem("fotoUsuario") ||
+        localStorage.getItem("minhaFotoSalva") ||
+        localStorage.getItem("meuNomeFoto") ||
+        ""
+    };
+  }
 
-  if (
-    !t7StoryLista ||
-    !t7StoryInput ||
-    !t7StoryMinhaImagem ||
-    !t7StoryViewer ||
-    !t7StoryContent
-  ) {
-    console.error("Elementos do T7 Stories não encontrados.");
+  // ==========================================
+  // ELEMENTOS HTML
+  // ==========================================
+
+  const t7StoryElementos = {
+    lista: document.getElementById("storys"),
+    arquivo: document.getElementById("storyFile"),
+    meuAvatar: document.getElementById("myStoryAvatar"),
+    viewer: document.getElementById("storyViewer"),
+    conteudo: document.getElementById("storyContent"),
+    nome: document.getElementById("storyUser"),
+    progresso: document.getElementById("storyProgress"),
+    painel: document.getElementById("t7StoryPainel"),
+    resumo: document.getElementById("t7StoryResumo"),
+    painelLista: document.getElementById("t7StoryPainelLista"),
+    toast: document.getElementById("t7StoryToast")
+  };
+
+  const E = t7StoryElementos;
+
+  if (!E.lista || !E.arquivo || !E.viewer || !E.conteudo) {
+    console.error("[T7 Stories] Elementos HTML não encontrados.");
     return;
   }
+
+  // ==========================================
+  // ESTADO
+  // ==========================================
 
   let t7StorySocket = null;
   let t7StoryReconectar = true;
   let t7StoryTimer = null;
-  let t7StoryToastTimer = null;
-  let t7StoryEnvioTimer = null;
-  let t7StoryEnvioPendente = false;
+  let t7StoryAtual = null;
+  let t7StoryIndice = 0;
+  let t7StoryUsuarioAtual = null;
+  let t7StoryEnviando = false;
 
-  const t7StoryUsuarios = new Map();
+  const t7Stories = new Map();
   const t7StoryVisualizacoesEnviadas = new Set();
 
-  let t7StoryUsuarioAtual = null;
-  let t7StoryIndice = 0;
+  // ==========================================
+  // NOTIFICAÇÕES
+  // ==========================================
 
-  const t7StoryFallback =
-    "./bot/124c1d40-ddd9-36fb-0ea4-a9b133901a35.jpeg";
+  function t7StoryToast(mensagem, tipo = "") {
+    if (!E.toast) return;
 
-  if (t7StoryFoto) {
-    t7StoryMinhaImagem.src = t7StoryFoto;
-  } else {
-    t7StoryMinhaImagem.src = t7StoryFallback;
+    E.toast.textContent = mensagem;
+    E.toast.className = "active " + tipo;
+
+    clearTimeout(t7StoryToast.timer);
+
+    t7StoryToast.timer = setTimeout(() => {
+      E.toast.className = "";
+    }, 3500);
   }
 
-  function t7StoryToast(mensagem, tipo = "success") {
-    const toast = document.getElementById("t7StoryToast");
-    if (!toast) return;
-
-    clearTimeout(t7StoryToastTimer);
-
-    toast.textContent = mensagem;
-    toast.className = tipo;
-
-    requestAnimationFrame(() => {
-      toast.classList.add("active");
-    });
-
-    t7StoryToastTimer = setTimeout(() => {
-      toast.classList.remove("active");
-    }, 3000);
-  }
-
-  function t7StoryData(data) {
-    if (!data) return "Data indisponível";
-
-    return new Date(data).toLocaleString("pt-BR", {
-      day: "2-digit",
-      month: "2-digit",
-      year: "numeric",
-      hour: "2-digit",
-      minute: "2-digit"
-    });
-  }
+  // ==========================================
+  // ENVIO WEBSOCKET
+  // ==========================================
 
   function t7StoryEnviar(dados) {
-    if (
-      !t7StorySocket ||
-      t7StorySocket.readyState !== WebSocket.OPEN
-    ) {
+    if (!t7StorySocket || t7StorySocket.readyState !== WebSocket.OPEN) {
       return false;
     }
 
-    t7StorySocket.send(JSON.stringify(dados));
-    return true;
+    try {
+      t7StorySocket.send(JSON.stringify(dados));
+      return true;
+    } catch (erro) {
+      console.error("[T7 Stories] Erro ao enviar:", erro);
+      return false;
+    }
   }
 
-  function t7StoryConectar() {
-    if (!t7StoryReconectar) return;
+  // ==========================================
+  // CONECTAR AO SERVIDOR
+  // ==========================================
 
-    try {
-      t7StorySocket = new WebSocket(T7_STORY_WS);
-    } catch (erro) {
-      console.error("Falha ao iniciar WebSocket:", erro);
-      return;
-    }
+  function t7StoryConectar() {
+    if (
+      t7StorySocket &&
+      (t7StorySocket.readyState === WebSocket.OPEN ||
+       t7StorySocket.readyState === WebSocket.CONNECTING)
+    ) return;
+
+    t7StorySocket = new WebSocket(T7_STORY_WS_URL);
 
     t7StorySocket.onopen = () => {
-      console.log("T7 Stories conectado.");
+      console.log("[T7 Stories] Conectado.");
 
+      const perfil = t7StoryLerPerfil();
+
+      // Envia a foto Base64 ao servidor.
       t7StoryEnviar({
         tipo: "conectar_usuario",
-        userId: t7StoryMeuID,
-        nome: t7StoryNome,
-        foto: t7StoryFoto
+        userId: perfil.userId,
+        nome: perfil.nome,
+        foto: perfil.foto
       });
     };
 
-    t7StorySocket.onmessage = event => {
+    t7StorySocket.onmessage = (event) => {
+      let dados;
+
       try {
-        const dados = JSON.parse(event.data);
-
-        if (dados.tipo === "lista_status") {
-          t7StoryUsuarios.clear();
-
-          document
-            .querySelectorAll(".t7-generated-story")
-            .forEach(item => item.remove());
-
-          (dados.stories || []).forEach(story => {
-            t7StoryReceber(story);
-          });
-
-          t7StoryAtualizarPainel();
-        }
-
-        if (dados.tipo === "novo_status") {
-          t7StoryReceber(dados.story);
-        }
-
-        if (dados.tipo === "status_publicado") {
-          clearTimeout(t7StoryEnvioTimer);
-          t7StoryEnvioPendente = false;
-
-          t7StoryToast(
-            "✓ Story publicado com sucesso!",
-            "success"
-          );
-
-          console.log("Story confirmado:", dados.storyId);
-        }
-
-        if (dados.tipo === "atualizar_visualizacoes") {
-          t7StoryAtualizarVisualizacoes(dados);
-        }
-
-        if (dados.tipo === "story_expirado") {
-          t7StoryRemover(dados.storyId);
-        }
-
+        dados = JSON.parse(event.data);
       } catch (erro) {
-        console.error("Erro ao receber Story:", erro);
+        console.error("[T7 Stories] Mensagem inválida:", erro);
+        return;
       }
+
+      t7StoryReceber(dados);
     };
 
-    t7StorySocket.onclose = event => {
-      console.log(
-        "Stories desconectado:",
-        event.code,
-        event.reason
-      );
+    t7StorySocket.onerror = (erro) => {
+      console.error("[T7 Stories] Erro WebSocket:", erro);
+    };
+
+    t7StorySocket.onclose = () => {
+      console.log("[T7 Stories] Conexão encerrada.");
 
       if (t7StoryReconectar) {
         setTimeout(t7StoryConectar, 3000);
       }
     };
-
-    t7StorySocket.onerror = erro => {
-      console.error("Erro no servidor de Stories:", erro);
-    };
   }
 
-  t7StoryConectar();
+  // ==========================================
+  // RECEBER DADOS DO SERVIDOR
+  // ==========================================
 
-  // Abrir seletor de mídia.
+  function t7StoryReceber(dados) {
+    switch (dados.tipo) {
+
+      case "lista_status": {
+        t7Stories.clear();
+
+        (dados.stories || []).forEach(story => {
+          t7StoryGuardar(story);
+        });
+
+        t7StoryRenderizar();
+        break;
+      }
+
+      case "novo_status": {
+        if (dados.story) {
+          t7StoryGuardar(dados.story);
+          t7StoryRenderizar();
+        }
+        break;
+      }
+
+      case "atualizar_visualizacoes": {
+        const story = t7StoryEncontrar(dados.storyId);
+
+        if (story) {
+          story.totalVisualizacoes = dados.totalVisualizacoes || 0;
+          story.visualizacoes = dados.visualizacoes || [];
+
+          t7StoryRenderizarPainel();
+        }
+        break;
+      }
+
+      case "status_publicado": {
+        t7StoryEnviando = false;
+        t7StoryToast("Seu Story foi publicado!", "success");
+        break;
+      }
+
+      case "story_expirado": {
+        t7StoryRemover(dados.storyId);
+        break;
+      }
+
+      case "erro": {
+        t7StoryEnviando = false;
+        t7StoryToast(dados.mensagem || "Não foi possível realizar a operação.", "error");
+        break;
+      }
+    }
+  }
+
+  // ==========================================
+  // ARMAZENAR STORY RECEBIDO
+  // ==========================================
+
+  function t7StoryGuardar(story) {
+    if (!story || !story.id || !story.userId) return;
+
+    if (!t7Stories.has(story.userId)) {
+      t7Stories.set(story.userId, []);
+    }
+
+    const lista = t7Stories.get(story.userId);
+    const indice = lista.findIndex(item => item.id === story.id);
+
+    if (indice >= 0) {
+      lista[indice] = { ...lista[indice], ...story };
+    } else {
+      lista.push(story);
+    }
+
+    lista.sort((a, b) => (a.data || 0) - (b.data || 0));
+  }
+
+  function t7StoryEncontrar(id) {
+    for (const lista of t7Stories.values()) {
+      const story = lista.find(item => item.id === id);
+      if (story) return story;
+    }
+    return null;
+  }
+
+  function t7StoryRemover(id) {
+    for (const [userId, lista] of t7Stories.entries()) {
+      const novaLista = lista.filter(story => story.id !== id);
+
+      if (novaLista.length) {
+        t7Stories.set(userId, novaLista);
+      } else {
+        t7Stories.delete(userId);
+      }
+    }
+
+    t7StoryRenderizar();
+
+    if (t7StoryAtual && !t7StoryEncontrar(t7StoryAtual.id)) {
+      t7StoryFecharViewer();
+    }
+  }
+
+  // ==========================================
+  // AVATAR
+  // ==========================================
+
+  function t7StoryAvatar(foto, nome) {
+    const img = document.createElement("img");
+
+    img.alt = nome || "Usuário";
+    img.src = t7StoryFotoValida(foto)
+      ? foto
+      : "data:image/svg+xml;charset=UTF-8," +
+        encodeURIComponent(
+          `<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100">
+            <rect width="100%" height="100%" fill="#292929"/>
+            <text x="50%" y="55%" font-size="38" text-anchor="middle" fill="white">
+              ${(nome || "?").charAt(0).toUpperCase()}
+            </text>
+          </svg>`
+        );
+
+    img.onerror = () => {
+      img.onerror = null;
+      img.src = "";
+    };
+
+    return img;
+  }
+
+  function t7StoryFotoValida(foto) {
+    return typeof foto === "string" &&
+      (
+        foto.startsWith("data:image/") ||
+        foto.startsWith("https://") ||
+        foto.startsWith("http://")
+      );
+  }
+
+  // ==========================================
+  // RENDERIZAR STORIES
+  // ==========================================
+
+  function t7StoryRenderizar() {
+    const perfil = t7StoryLerPerfil();
+
+    if (E.meuAvatar) {
+      E.meuAvatar.src = perfil.foto || "";
+    }
+
+    // Remove somente os balões gerados pelo script.
+    E.lista.querySelectorAll("[data-t7-story-user]").forEach(el => el.remove());
+
+    for (const [userId, lista] of t7Stories.entries()) {
+      if (!lista.length || userId === t7StoryUserId) continue;
+
+      const ultimo = lista[lista.length - 1];
+
+      const item = document.createElement("div");
+      item.className = "story-item";
+      item.dataset.t7StoryUser = userId;
+
+      const bolha = document.createElement("div");
+      bolha.className = "story-add";
+
+      const avatar = t7StoryAvatar(ultimo.foto, ultimo.nome);
+      avatar.className = "filestts story-ring";
+
+      bolha.appendChild(avatar);
+
+      const nome = document.createElement("p");
+      nome.textContent = ultimo.nome || "Visitante";
+
+      item.appendChild(bolha);
+      item.appendChild(nome);
+
+      bolha.addEventListener("click", () => {
+        t7StoryAbrirUsuario(userId);
+      });
+
+      E.lista.appendChild(item);
+    }
+
+    const meusStories = t7Stories.get(t7StoryUserId) || [];
+
+    if (meusStories.length && E.meuAvatar) {
+      E.meuAvatar.classList.add("story-ring");
+    } else if (E.meuAvatar) {
+      E.meuAvatar.classList.remove("story-ring");
+    }
+
+    t7StoryRenderizarPainel();
+  }
+
+  // ==========================================
+  // SELECIONAR E PUBLICAR MÍDIA
+  // ==========================================
+
   window.t7StorySelecionarArquivo = () => {
-    t7StoryInput.click();
+    if (t7StoryEnviando) return;
+    E.arquivo.click();
   };
 
-  t7StoryInput.addEventListener("change", () => {
-    const arquivo = t7StoryInput.files[0];
+  E.arquivo.addEventListener("change", () => {
+    const arquivo = E.arquivo.files?.[0];
 
     if (!arquivo) return;
 
-    if (
-      !arquivo.type.startsWith("image/") &&
-      !arquivo.type.startsWith("video/")
-    ) {
-      t7StoryToast("Arquivo não suportado.", "error");
-      t7StoryInput.value = "";
+    if (!arquivo.type.startsWith("image/") &&
+        !arquivo.type.startsWith("video/")) {
+      t7StoryToast("Selecione uma imagem ou vídeo.", "error");
+      E.arquivo.value = "";
       return;
     }
 
-    if (arquivo.size > T7_STORY_MAX_SIZE) {
-      t7StoryToast("O arquivo ultrapassa 7 MB.", "error");
-      t7StoryInput.value = "";
+    if (arquivo.size > T7_STORY_MAX_FILE_SIZE) {
+      t7StoryToast("O arquivo deve ter no máximo 7 MB.", "error");
+      E.arquivo.value = "";
       return;
     }
-
-    if (t7StoryEnvioPendente) {
-      t7StoryToast("Aguarde o envio anterior.", "loading");
-      t7StoryInput.value = "";
-      return;
-    }
-
-    if (
-      !t7StorySocket ||
-      t7StorySocket.readyState !== WebSocket.OPEN
-    ) {
-      t7StoryToast("Servidor desconectado.", "error");
-      t7StoryInput.value = "";
-      return;
-    }
-
-    t7StoryToast("Enviando seu Story...", "loading");
 
     const leitor = new FileReader();
 
     leitor.onload = () => {
-      if (
-        !t7StorySocket ||
-        t7StorySocket.readyState !== WebSocket.OPEN
-      ) {
-        t7StoryToast("Conexão perdida durante o envio.", "error");
-        t7StoryInput.value = "";
+      const perfil = t7StoryLerPerfil();
+
+      const enviado = t7StoryEnviar({
+        tipo: "publicar_status",
+        userId: perfil.userId,
+        nome: perfil.nome,
+        foto: perfil.foto,
+        media: leitor.result,
+        mediaType: arquivo.type.startsWith("video/") ? "video" : "image"
+      });
+
+      if (!enviado) {
+        t7StoryToast("Você está desconectado do servidor.", "error");
         return;
       }
 
-      try {
-        t7StoryEnvioPendente = true;
+      t7StoryEnviando = true;
+      t7StoryToast("Enviando seu Story...", "loading");
 
-        t7StorySocket.send(JSON.stringify({
-          tipo: "publicar_status",
-          media: leitor.result,
-          mediaType: arquivo.type.startsWith("video/")
-            ? "video"
-            : "image"
-        }));
+      clearTimeout(t7StoryPublicacaoTimeout);
 
-        t7StoryEnvioTimer = setTimeout(() => {
-          if (t7StoryEnvioPendente) {
-            t7StoryEnvioPendente = false;
-            t7StoryToast(
-              "O servidor não confirmou a publicação.",
-              "error"
-            );
-          }
-        }, 15000);
-
-      } catch (erro) {
-        t7StoryEnvioPendente = false;
-        console.error("Erro ao enviar mídia:", erro);
-        t7StoryToast("Não foi possível enviar.", "error");
-      }
-
-      t7StoryInput.value = "";
+      t7StoryPublicacaoTimeout = setTimeout(() => {
+        if (t7StoryEnviando) {
+          t7StoryEnviando = false;
+          t7StoryToast("O servidor não confirmou a publicação.", "error");
+        }
+      }, 15000);
     };
 
     leitor.onerror = () => {
-      t7StoryToast("Erro ao carregar o arquivo.", "error");
-      t7StoryInput.value = "";
+      t7StoryToast("Não foi possível ler o arquivo.", "error");
     };
 
     leitor.readAsDataURL(arquivo);
+    E.arquivo.value = "";
   });
 
-  // Receber e agrupar Stories por usuário.
-  function t7StoryReceber(story) {
-    if (!story || !story.userId || !story.id) return;
+  let t7StoryPublicacaoTimeout = null;
 
-    let usuario = t7StoryUsuarios.get(story.userId);
+  // ==========================================
+  // ABRIR STORIES
+  // ==========================================
 
-    if (!usuario) {
-      usuario = {
-        userId: story.userId,
-        nome: story.nome || "Visitante",
-        foto: story.foto || "",
-        stories: []
-      };
+  function t7StoryAbrirUsuario(userId) {
+    const lista = t7Stories.get(userId);
 
-      t7StoryUsuarios.set(story.userId, usuario);
-    }
-
-    const existente = usuario.stories.find(
-      item => item.id === story.id
-    );
-
-    if (existente) {
-      Object.assign(existente, story);
-    } else {
-      usuario.stories.push(story);
-    }
-
-    usuario.nome = story.nome || usuario.nome;
-    usuario.foto = story.foto || usuario.foto;
-
-    usuario.stories.sort((a, b) => a.data - b.data);
-
-    if (story.userId === t7StoryMeuID) {
-      t7StoryAtualizarMeu(usuario);
-    } else {
-      t7StoryAtualizarOutro(usuario);
-    }
-
-    if (t7StoryUsuarioAtual === story.userId) {
-      t7StoryMostrar();
-    }
-
-    t7StoryAtualizarPainel();
-  }
-
-  function t7StoryAtualizarMeu(usuario) {
-    if (usuario.foto) {
-      t7StoryMinhaImagem.src = usuario.foto;
-    }
-
-    t7StoryMinhaImagem.classList.add("story-ring");
-  }
-
-  function t7StoryAtualizarOutro(usuario) {
-    const idElemento = "t7-story-" + usuario.userId;
-
-    let item = document.getElementById(idElemento);
-
-    if (!item) {
-      item = document.createElement("div");
-      item.className = "story-item t7-generated-story";
-      item.id = idElemento;
-
-      const imagem = document.createElement("img");
-      imagem.className = "filestts story-ring";
-
-      const nome = document.createElement("p");
-
-      const info = document.createElement("span");
-      info.className = "t7-story-meta";
-
-      item.appendChild(imagem);
-      item.appendChild(nome);
-      item.appendChild(info);
-
-      item.onclick = () => t7StoryAbrir(usuario.userId);
-
-      t7StoryLista.appendChild(item);
-    }
-
-    item.querySelector("img").src =
-      usuario.foto || t7StoryFallback;
-
-    item.querySelector("p").textContent = usuario.nome;
-
-    const ultimo = usuario.stories[usuario.stories.length - 1];
-
-    item.querySelector(".t7-story-meta").textContent =
-      usuario.stories.length +
-      " mídia(s) • " +
-      t7StoryData(ultimo.data);
-  }
-
-  function t7StoryAbrir(userId) {
-    const usuario = t7StoryUsuarios.get(userId);
-
-    if (!usuario || !usuario.stories.length) return;
+    if (!lista || !lista.length) return;
 
     t7StoryUsuarioAtual = userId;
     t7StoryIndice = 0;
 
-    t7StoryMostrar();
+    E.viewer.style.display = "flex";
+    E.viewer.classList.add("active");
+
+    t7StoryMostrarAtual();
   }
 
-  function t7StoryMostrar() {
-    const usuario = t7StoryUsuarios.get(t7StoryUsuarioAtual);
-
-    if (!usuario || !usuario.stories.length) return;
-
-    const story = usuario.stories[t7StoryIndice];
-
-    if (!story) return;
-
+  function t7StoryMostrarAtual() {
     clearTimeout(t7StoryTimer);
 
+    const lista = t7Stories.get(t7StoryUsuarioAtual);
+
+    if (!lista || !lista[t7StoryIndice]) {
+      t7StoryFecharViewer();
+      return;
+    }
+
+    const story = lista[t7StoryIndice];
+
+    t7StoryAtual = story;
+
+    E.conteudo.innerHTML = "";
+
+    E.nome.textContent = story.nome || "Visitante";
+
+    if (E.progresso) {
+      E.progresso.innerHTML = "";
+
+      lista.forEach((item, indice) => {
+        const barra = document.createElement("div");
+        barra.className = "story-progress-item";
+
+        const preenchimento = document.createElement("div");
+
+        if (indice < t7StoryIndice) {
+          preenchimento.style.width = "100%";
+        }
+
+        barra.appendChild(preenchimento);
+        E.progresso.appendChild(barra);
+      });
+    }
+
+    if (story.mediaType === "video") {
+      const video = document.createElement("video");
+
+      video.src = story.media;
+      video.autoplay = true;
+      video.controls = true;
+      video.playsInline = true;
+
+      video.onended = t7StoryProximo;
+
+      E.conteudo.appendChild(video);
+    } else {
+      const imagem = document.createElement("img");
+
+      imagem.src = story.media;
+      imagem.alt = "Story";
+
+      E.conteudo.appendChild(imagem);
+
+      t7StoryTimer = setTimeout(t7StoryProximo, 5000);
+    }
+
+    // Registra visualização somente uma vez por Story.
     if (
-      story.userId !== t7StoryMeuID &&
-      !t7StoryVisualizacoesEnviadas.has(story.id) &&
-      t7StorySocket &&
-      t7StorySocket.readyState === WebSocket.OPEN
+      story.userId !== t7StoryUserId &&
+      !t7StoryVisualizacoesEnviadas.has(story.id)
     ) {
       if (t7StoryEnviar({
         tipo: "visualizar_status",
@@ -6151,330 +6256,161 @@ T7 © 2026 — Todos os direitos reservados.
         t7StoryVisualizacoesEnviadas.add(story.id);
       }
     }
-
-    document.getElementById("storyUser").textContent =
-      usuario.nome;
-
-    const progresso = document.getElementById("storyProgress");
-    progresso.innerHTML = "";
-
-    usuario.stories.forEach((item, indice) => {
-      const barra = document.createElement("span");
-
-      if (indice <= t7StoryIndice) {
-        barra.classList.add("active");
-      }
-
-      progresso.appendChild(barra);
-    });
-
-    t7StoryContent.innerHTML = "";
-
-    let elemento;
-
-    if (story.mediaType === "video") {
-      elemento = document.createElement("video");
-      elemento.autoplay = true;
-      elemento.controls = true;
-      elemento.playsInline = true;
-    } else {
-      elemento = document.createElement("img");
-    }
-
-    elemento.src = story.media;
-    t7StoryContent.appendChild(elemento);
-
-    t7StoryViewer.classList.add("active");
-
-    if (story.mediaType === "video") {
-      elemento.onended = () => window.t7StoryProximo();
-    } else {
-      t7StoryTimer = setTimeout(() => {
-        window.t7StoryProximo();
-      }, 5000);
-    }
   }
 
   window.t7StoryProximo = () => {
-    const usuario = t7StoryUsuarios.get(t7StoryUsuarioAtual);
-    if (!usuario) return;
+    const lista = t7Stories.get(t7StoryUsuarioAtual) || [];
 
-    if (t7StoryIndice < usuario.stories.length - 1) {
+    if (t7StoryIndice < lista.length - 1) {
       t7StoryIndice++;
-      t7StoryMostrar();
+      t7StoryMostrarAtual();
     } else {
-      window.fecharStory();
+      t7StoryFecharViewer();
     }
   };
 
   window.t7StoryAnterior = () => {
     if (t7StoryIndice > 0) {
       t7StoryIndice--;
-      t7StoryMostrar();
+      t7StoryMostrarAtual();
     }
   };
 
   window.fecharStory = () => {
-    clearTimeout(t7StoryTimer);
-
-    const video = t7StoryContent.querySelector("video");
-    if (video) video.pause();
-
-    t7StoryContent.innerHTML = "";
-    t7StoryViewer.classList.remove("active");
-
-    t7StoryUsuarioAtual = null;
-    t7StoryIndice = 0;
+    t7StoryFecharViewer();
   };
 
-  function t7StoryAtualizarVisualizacoes(dados) {
-    for (const usuario of t7StoryUsuarios.values()) {
-      const story = usuario.stories.find(
-        item => item.id === dados.storyId
-      );
+  function t7StoryFecharViewer() {
+    clearTimeout(t7StoryTimer);
 
-      if (!story) continue;
+    E.viewer.classList.remove("active");
+    E.viewer.style.display = "none";
+    E.conteudo.innerHTML = "";
 
-      story.totalVisualizacoes = dados.totalVisualizacoes;
-
-      if (usuario.userId === t7StoryMeuID) {
-        story.visualizacoes = dados.visualizacoes || [];
-      }
-
-      break;
-    }
-
-    t7StoryAtualizarPainel();
+    t7StoryAtual = null;
+    t7StoryUsuarioAtual = null;
+    t7StoryIndice = 0;
   }
 
-  function t7StoryRemover(storyId) {
-    for (const [userId, usuario] of t7StoryUsuarios) {
-      usuario.stories = usuario.stories.filter(
-        story => story.id !== storyId
-      );
+  // ==========================================
+  // PAINEL DE ESTATÍSTICAS
+  // ==========================================
 
-      if (!usuario.stories.length) {
-        t7StoryUsuarios.delete(userId);
-
-        if (userId !== t7StoryMeuID) {
-          document.getElementById("t7-story-" + userId)?.remove();
-        }
-      } else if (userId !== t7StoryMeuID) {
-        t7StoryAtualizarOutro(usuario);
-      }
-    }
-
-    t7StoryVisualizacoesEnviadas.delete(storyId);
-
-    if (t7StoryUsuarioAtual) {
-      const usuario = t7StoryUsuarios.get(t7StoryUsuarioAtual);
-
-      if (!usuario) {
-        window.fecharStory();
-      } else if (t7StoryIndice >= usuario.stories.length) {
-        t7StoryIndice = Math.max(0, usuario.stories.length - 1);
-        t7StoryMostrar();
-      }
-    }
-
-    t7StoryAtualizarPainel();
-  }
-
-  // Painel de estatísticas.
   window.t7StoryAbrirPainel = () => {
-    document.getElementById("t7StoryPainel")
-      .classList.add("active");
+    if (!E.painel) return;
 
-    t7StoryAtualizarPainel();
+    t7StoryRenderizarPainel();
+    E.painel.classList.add("active");
   };
 
   window.t7StoryFecharPainel = () => {
-    document.getElementById("t7StoryPainel")
-      .classList.remove("active");
+    E.painel?.classList.remove("active");
   };
 
-  function t7StoryCriarElemento(tag, classe, texto) {
-    const elemento = document.createElement(tag);
+  function t7StoryRenderizarPainel() {
+    if (!E.painelLista || !E.resumo) return;
 
-    if (classe) elemento.className = classe;
-    if (texto !== undefined) elemento.textContent = texto;
-
-    return elemento;
-  }
-
-  function t7StoryAtualizarPainel() {
-    const lista = document.getElementById("t7StoryPainelLista");
-    const resumo = document.getElementById("t7StoryResumo");
-
-    if (!lista || !resumo) return;
-
-    lista.innerHTML = "";
-
-    const meusStories =
-      t7StoryUsuarios.get(t7StoryMeuID)?.stories || [];
+    const meusStories = t7Stories.get(t7StoryUserId) || [];
 
     const totalVisualizacoes = meusStories.reduce(
-      (total, story) =>
-        total + (story.totalVisualizacoes || 0),
+      (total, story) => total + (story.totalVisualizacoes || 0),
       0
     );
 
-    resumo.textContent =
-      meusStories.length +
-      " mídia(s) publicadas • " +
-      totalVisualizacoes +
-      " visualizações somadas";
+    E.resumo.textContent =
+      `${meusStories.length} mídias publicadas • ${totalVisualizacoes} visualizações`;
+
+    E.painelLista.innerHTML = "";
 
     if (!meusStories.length) {
-      lista.appendChild(
-        t7StoryCriarElemento(
-          "div",
-          "t7-story-vazio",
-          "Você ainda não publicou nenhum Story."
-        )
-      );
-
+      E.painelLista.textContent = "Você ainda não publicou Stories.";
       return;
     }
 
-    meusStories
-      .slice()
-      .sort((a, b) => b.data - a.data)
-      .forEach(story => {
-        const card = t7StoryCriarElemento(
-          "div",
-          "t7-story-card"
+    meusStories.slice().reverse().forEach(story => {
+      const card = document.createElement("div");
+      card.className = "t7-story-stat-card";
+
+      const titulo = document.createElement("p");
+      titulo.textContent =
+        `${story.mediaType === "video" ? "Vídeo" : "Imagem"} • ` +
+        new Date(story.data).toLocaleString();
+
+      const total = document.createElement("p");
+      total.textContent =
+        `${story.totalVisualizacoes || 0} visualizações`;
+
+      card.appendChild(titulo);
+      card.appendChild(total);
+
+      const visualizacoes = story.visualizacoes || [];
+
+      visualizacoes.forEach(pessoa => {
+        const linha = document.createElement("div");
+        linha.className = "t7-story-viewer";
+
+        linha.appendChild(
+          t7StoryAvatar(pessoa.foto, pessoa.nome)
         );
 
-        const topo = t7StoryCriarElemento(
-          "div",
-          "t7-story-card-top"
-        );
+        const info = document.createElement("span");
+        info.textContent =
+          `${pessoa.nome || "Visitante"} • ` +
+          (pessoa.data
+            ? new Date(pessoa.data).toLocaleString()
+            : "Visualizou");
 
-        const thumb = document.createElement("img");
-        thumb.className = "t7-story-thumb";
-        thumb.src = story.mediaType === "image"
-          ? story.media
-          : t7StoryFallback;
-
-        const info = t7StoryCriarElemento(
-          "div",
-          "t7-story-info"
-        );
-
-        info.appendChild(
-          t7StoryCriarElemento("strong", "", "Meu Story")
-        );
-
-        info.appendChild(
-          t7StoryCriarElemento(
-            "span",
-            "",
-            "Enviado: " + t7StoryData(story.data)
-          )
-        );
-
-        info.appendChild(
-          t7StoryCriarElemento(
-            "span",
-            "",
-            story.mediaType === "video" ? "Vídeo" : "Imagem"
-          )
-        );
-
-        info.appendChild(
-          t7StoryCriarElemento(
-            "span",
-            "",
-            (story.totalVisualizacoes || 0) +
-            " visualização(ões)"
-          )
-        );
-
-        topo.appendChild(thumb);
-        topo.appendChild(info);
-        card.appendChild(topo);
-
-        const secao = t7StoryCriarElemento(
-          "div",
-          "t7-story-viewers"
-        );
-
-        secao.appendChild(
-          t7StoryCriarElemento(
-            "h4",
-            "",
-            "Quem visualizou este Story"
-          )
-        );
-
-        const visualizacoes = story.visualizacoes || [];
-
-        if (!visualizacoes.length) {
-          secao.appendChild(
-            t7StoryCriarElemento(
-              "div",
-              "t7-story-vazio",
-              "Ninguém visualizou este Story ainda."
-            )
-          );
-        } else {
-          visualizacoes
-            .slice()
-            .sort((a, b) => b.data - a.data)
-            .forEach(pessoa => {
-              const linha = t7StoryCriarElemento(
-                "div",
-                "t7-viewer"
-              );
-
-              const foto = document.createElement("img");
-              foto.src = pessoa.foto || t7StoryFallback;
-
-              const dadosPessoa = t7StoryCriarElemento(
-                "div",
-                "t7-viewer-info"
-              );
-
-              dadosPessoa.appendChild(
-                t7StoryCriarElemento(
-                  "strong",
-                  "",
-                  pessoa.nome || "Visitante"
-                )
-              );
-
-              dadosPessoa.appendChild(
-                t7StoryCriarElemento(
-                  "span",
-                  "",
-                  "Visualizou em " + t7StoryData(pessoa.data)
-                )
-              );
-
-              linha.appendChild(foto);
-              linha.appendChild(dadosPessoa);
-              secao.appendChild(linha);
-            });
-        }
-
-        card.appendChild(secao);
-        lista.appendChild(card);
+        linha.appendChild(info);
+        card.appendChild(linha);
       });
+
+      E.painelLista.appendChild(card);
+    });
   }
+
+  // ==========================================
+  // ATUALIZAR PERFIL E FOTO
+  // ==========================================
+
+  window.t7StoryAtualizarPerfil = () => {
+    const perfil = t7StoryLerPerfil();
+
+    if (E.meuAvatar) {
+      E.meuAvatar.src = perfil.foto || "";
+    }
+
+    // Atualiza os dados no servidor.
+    t7StoryEnviar({
+      tipo: "conectar_usuario",
+      userId: perfil.userId,
+      nome: perfil.nome,
+      foto: perfil.foto
+    });
+
+    t7StoryRenderizar();
+  };
+
+  // ==========================================
+  // INICIALIZAÇÃO
+  // ==========================================
+
+  t7StoryRenderizar();
+  t7StoryConectar();
+
+  // ==========================================
+  // DESCONECTAR MANUALMENTE
+  // ==========================================
 
   window.t7StoryDesconectar = () => {
     t7StoryReconectar = false;
-
-    clearTimeout(t7StoryTimer);
-    clearTimeout(t7StoryToastTimer);
-    clearTimeout(t7StoryEnvioTimer);
 
     if (t7StorySocket) {
       t7StorySocket.close();
     }
   };
+
 })();
+
 
 </script>
         <input type="search" placeholder="Search"
