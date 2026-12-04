@@ -5316,55 +5316,80 @@ T7 © 2026 — Todos os direitos reservados.
 
 <!-- PAINEL DE ESTATÍSTICAS -->
 <div id="t7StoryPainel">
+
   <div class="t7-painel-header">
-    <div>
-      <h2>Meus Stories</h2>
-      <p id="t7StoryResumo">Carregando...</p>
+    <div class="t7-painel-heading">
+      <div class="t7-painel-icon">
+        <i class="bx bx-bar-chart-alt-2"></i>
+      </div>
+
+      <div>
+        <h2>Meus Stories</h2>
+        <p id="t7StoryResumo">Carregando estatísticas...</p>
+      </div>
     </div>
-    <button type="button" onclick="t7StoryFecharPainel()">✕</button>
+
+    <button type="button"
+      class="t7-painel-fechar"
+      onclick="t7StoryFecharPainel()"
+      aria-label="Fechar">
+      <i class="bx bx-x"></i>
+    </button>
+  </div>
+
+  <div class="t7-story-section-title">
+    <span>Suas publicações</span>
+    <i class="bx bx-images"></i>
   </div>
 
   <div id="t7StoryPainelLista"></div>
+
 </div>
 
 <!-- STORIES -->
 <div class="storys" id="storys">
   <div class="story-item">
+
     <div class="story-add" onclick="t7StorySelecionarArquivo()">
       <img id="myStoryAvatar" class="filestts" src="" alt="Meu Story">
     </div>
 
     <p>Meu Story</p>
 
-    <!--button class="t7-story-stats-button"
-      type="button"
-      onclick="t7StoryAbrirPainel()">
-      Estatísticas
-    </button-->
   </div>
 </div>
 
-<input type="file" id="storyFile" accept="image/*,video/*" hidden>
+<input type="file" id="storyFile"
+  accept="image/*,video/*" hidden>
 
 <!-- VISUALIZADOR -->
 <div id="storyViewer">
+
   <div class="story-progress" id="storyProgress"></div>
 
   <div class="story-top">
     <span id="storyUser"></span>
-    <button class="story-close" onclick="fecharStory()">✕</button>
+
+    <button class="story-close" onclick="fecharStory()">
+      <i class="bx bx-x"></i>
+    </button>
   </div>
 
   <div id="storyContent"></div>
 
   <div class="story-nav left" onclick="t7StoryAnterior()"></div>
   <div class="story-nav right" onclick="t7StoryProximo()"></div>
+
 </div>
 
 <!-- NOTIFICAÇÃO -->
 <div id="t7StoryToast"></div>
-
 <style>
+  
+/* =====================================
+   LISTA DE STORIES
+===================================== */
+
 .storys {
   text-align: left;
   padding: 5px;
@@ -5443,21 +5468,10 @@ T7 © 2026 — Todos os direitos reservados.
   pointer-events: none;
 }
 
-.story-item {
-  position: relative;
-}
+/* =====================================
+   VISUALIZADOR
+===================================== */
 
-.t7-story-stats-button {
-  background: #242424;
-  color: #ddd;
-  border: 1px solid #444;
-  padding: 5px 8px;
-  border-radius: 15px;
-  font-size: 10px;
-  margin-top: 3px;
-}
-
-/* Visualizador */
 #storyViewer {
   display: none;
   position: fixed;
@@ -5503,7 +5517,9 @@ T7 © 2026 — Todos os direitos reservados.
   color: white;
   border: none;
   border-radius: 50%;
-  padding: 10px 14px;
+  width: 38px;
+  height: 38px;
+  font-size: 20px;
 }
 
 .story-progress {
@@ -5516,15 +5532,18 @@ T7 © 2026 — Todos os direitos reservados.
   z-index: 3;
 }
 
-.story-progress span {
+.story-progress-item {
   height: 3px;
   background: #555;
   border-radius: 10px;
   flex: 1;
+  overflow: hidden;
 }
 
-.story-progress span.active {
+.story-progress-item div {
+  height: 100%;
   background: white;
+  border-radius: inherit;
 }
 
 .story-nav {
@@ -5535,36 +5554,36 @@ T7 © 2026 — Todos os direitos reservados.
   z-index: 2;
 }
 
-.story-nav.left {
-  left: 0;
-}
+.story-nav.left { left: 0; }
+.story-nav.right { right: 0; }
 
-.story-nav.right {
-  right: 0;
-}
+/* =====================================
+   PAINEL DE ESTATÍSTICAS
+===================================== */
 
-/* Painel */
 #t7StoryPainel {
   position: fixed;
   inset: 0;
   background: #101010;
   color: white;
-  padding: 22px 16px;
+  padding: 22px 16px 40px;
   overflow-y: auto;
   display: none;
   font-family: inherit;
   z-index: 100001;
+  box-sizing: border-box;
+  overscroll-behavior: contain;
 }
 
 #t7StoryPainel.active {
   display: block;
-  animation: t7PainelEntrada .25s ease;
+  animation: t7PainelEntrada .28s ease;
 }
 
 @keyframes t7PainelEntrada {
   from {
     opacity: 0;
-    transform: translateY(15px);
+    transform: translateY(18px);
   }
   to {
     opacity: 1;
@@ -5576,49 +5595,143 @@ T7 © 2026 — Todos os direitos reservados.
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-bottom: 22px;
+  margin-bottom: 27px;
+  padding-top: 5px;
+}
+
+.t7-painel-heading {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+}
+
+.t7-painel-icon {
+  width: 46px;
+  height: 46px;
+  border-radius: 15px;
+  background: #ec48991a;
+  border: 1px solid #ec489933;
+  display: grid;
+  place-items: center;
+  color: #ec4899;
+  font-size: 23px;
 }
 
 .t7-painel-header h2 {
   margin: 0;
-  font-size: 21px;
+  font-size: 20px;
+  font-weight: 700;
+  color: #fff;
 }
 
 .t7-painel-header p {
   color: #999;
-  font-size: 13px;
-  margin: 6px 0 0;
+  font-size: 12px;
+  margin: 5px 0 0;
 }
 
-.t7-painel-header button {
-  background: #252525;
+.t7-painel-fechar {
+  background: #242424;
   color: white;
-  border: 0;
+  border: 1px solid #353535;
   border-radius: 50%;
-  width: 38px;
-  height: 38px;
-  font-size: 18px;
+  width: 39px;
+  height: 39px;
+  font-size: 23px;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
 }
+
+.t7-painel-fechar:active {
+  transform: scale(.92);
+}
+
+.t7-story-section-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: #ddd;
+  font-size: 13px;
+  font-weight: 600;
+  margin-bottom: 14px;
+}
+
+.t7-story-section-title i {
+  color: #ec4899;
+  font-size: 19px;
+}
+
+/* =====================================
+   CARDS DE STORIES
+===================================== */
 
 .t7-story-card {
-  background: #1c1c1c;
-  border-radius: 15px;
-  padding: 13px;
+  background: #1a1a1a;
+  border: 1px solid #292929;
+  border-radius: 17px;
+  padding: 12px;
   margin-bottom: 13px;
+  overflow: hidden;
+  animation: t7CardEntrada .3s ease both;
+}
+
+@keyframes t7CardEntrada {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 .t7-story-card-top {
   display: flex;
-  gap: 12px;
+  gap: 13px;
   align-items: center;
 }
 
+.t7-story-preview {
+  position: relative;
+  width: 78px;
+  height: 94px;
+  flex-shrink: 0;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #292929;
+  cursor: pointer;
+}
+
 .t7-story-thumb {
-  width: 66px;
-  height: 82px;
+  width: 100%;
+  height: 100%;
   object-fit: cover;
-  border-radius: 9px;
-  background: #303030;
+  display: block;
+}
+
+.t7-story-play {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: white;
+  background: #0003;
+  font-size: 29px;
+  pointer-events: none;
+  text-shadow: 0 2px 8px #000;
+}
+
+.t7-story-type {
+  position: absolute;
+  bottom: 6px;
+  left: 6px;
+  padding: 3px 6px;
+  border-radius: 6px;
+  background: #000a;
+  color: white;
+  font-size: 9px;
 }
 
 .t7-story-info {
@@ -5629,74 +5742,155 @@ T7 © 2026 — Todos os direitos reservados.
 .t7-story-info strong {
   display: block;
   font-size: 14px;
-  margin-bottom: 6px;
+  margin-bottom: 7px;
+  color: #fff;
 }
 
 .t7-story-info span {
-  display: block;
-  font-size: 12px;
-  color: #aaa;
-  margin-top: 4px;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11px;
+  color: #999;
+  margin-top: 6px;
 }
 
+.t7-story-info span i {
+  font-size: 15px;
+  color: #ec4899;
+}
+
+.t7-story-open {
+  border: none;
+  background: #292929;
+  color: #ddd;
+  border-radius: 10px;
+  width: 35px;
+  height: 35px;
+  font-size: 19px;
+  flex-shrink: 0;
+  cursor: pointer;
+}
+
+.t7-story-open:active {
+  transform: scale(.92);
+}
+
+/* =====================================
+   DIVISOR E VISUALIZADORES
+===================================== */
+
 .t7-story-viewers {
-  border-top: 1px solid #333;
+  border-top: 1px solid #303030;
   margin-top: 13px;
   padding-top: 12px;
 }
 
-.t7-story-viewers h4 {
-  margin: 0 0 12px;
-  font-size: 13px;
+.t7-story-viewers-title {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+  font-size: 12px;
+  color: #ddd;
+}
+
+.t7-story-viewers-title span {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.t7-story-viewers-title i {
+  font-size: 17px;
+  color: #ec4899;
+}
+
+.t7-story-viewers-title small {
+  color: #999;
+  font-size: 11px;
 }
 
 .t7-viewer {
   display: flex;
   align-items: center;
   gap: 10px;
-  padding: 8px 0;
+  padding: 9px 0;
 }
 
 .t7-viewer img {
-  width: 36px;
-  height: 36px;
+  width: 37px;
+  height: 37px;
   border-radius: 50%;
   object-fit: cover;
   background: #333;
+  flex-shrink: 0;
 }
 
 .t7-viewer-info {
   flex: 1;
+  min-width: 0;
 }
 
 .t7-viewer-info strong {
   display: block;
-  font-size: 13px;
+  font-size: 12px;
+  color: #eee;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .t7-viewer-info span {
   display: block;
-  font-size: 11px;
-  color: #999;
-  margin-top: 3px;
+  font-size: 10px;
+  color: #888;
+  margin-top: 4px;
 }
+
+.t7-viewer-check {
+  color: #ec4899;
+  font-size: 18px;
+}
+
+.t7-story-sem-viewers {
+  color: #888;
+  font-size: 11px;
+  padding: 8px 0 2px;
+}
+
+/* =====================================
+   ESTADO VAZIO
+===================================== */
 
 .t7-story-vazio {
   color: #999;
   text-align: center;
-  padding: 25px 10px;
-  font-size: 14px;
+  padding: 45px 15px;
+  font-size: 13px;
+  background: #191919;
+  border: 1px dashed #333;
+  border-radius: 16px;
 }
 
-/* Stories de outros usuários */
-.t7-story-meta {
+.t7-story-vazio i {
   display: block;
-  font-size: 9px;
-  color: #aaa;
-  white-space: nowrap;
+  font-size: 38px;
+  color: #ec4899;
+  margin-bottom: 12px;
 }
 
-/* Notificação */
+.t7-story-vazio strong {
+  display: block;
+  color: #eee;
+  font-size: 14px;
+  margin-bottom: 6px;
+}
+
+/* =====================================
+   NOTIFICAÇÃO
+===================================== */
+
 #t7StoryToast {
   position: fixed;
   left: 50%;
@@ -5733,7 +5927,27 @@ T7 © 2026 — Todos os direitos reservados.
 #t7StoryToast.loading {
   border: 1px solid #a855f7;
 }
+
 </style>
+<!--
+
+  function t7StoryLerNomeReal() {
+    const possibilidades = [
+      localStorage.getItem("nomeUsuario"),
+      localStorage.getItem("meuNome"),
+      localStorage.getItem("name")
+    ];
+
+    for (const valor of possibilidades) {
+      if (typeof valor === "string" && valor.trim()) {
+        return valor.trim();
+      }
+    }
+
+    return "Visitante";
+  }
+
+-->
 <script>
   
 (() => {
@@ -5745,6 +5959,7 @@ T7 © 2026 — Todos os direitos reservados.
 
   const T7_STORY_WS_URL = "wss://t7-stories.onrender.com/ws";
   const T7_STORY_MAX_FILE_SIZE = 7 * 1024 * 1024;
+  const T7_STORY_RECONNECT_TIME = 3000;
 
   // ==========================================
   // IDENTIFICAÇÃO DO USUÁRIO
@@ -5757,19 +5972,39 @@ T7 © 2026 — Todos os direitos reservados.
     localStorage.setItem("t7_story_user_id", t7StoryUserId);
   }
 
+  // Lê o nome verdadeiro do perfil.
+
+  function t7StoryLerNomeReal() {
+  const meuNomeSalvo = localStorage.getItem("whmer_nome") || "usuário sem nome";
+  const meuNome = meuNomeSalvo;
+  
+  return meuNome.trim();
+}
+  
+  
+
+  // Lê a foto do perfil em Base64.
+  function t7StoryLerFotoReal() {
+    const possibilidades = [
+      localStorage.getItem("fotoUsuario"),
+      localStorage.getItem("minhaFotoSalva"),
+      localStorage.getItem("meuNomeFoto")
+    ];
+
+    for (const valor of possibilidades) {
+      if (typeof valor === "string" && valor.trim()) {
+        return valor.trim();
+      }
+    }
+
+    return "";
+  }
+
   function t7StoryLerPerfil() {
     return {
       userId: t7StoryUserId,
-      nome:
-        localStorage.getItem("nomeUsuario") ||
-        localStorage.getItem("meuNome") ||
-        "Visitante",
-
-      foto:
-        localStorage.getItem("fotoUsuario") ||
-        localStorage.getItem("minhaFotoSalva") ||
-        localStorage.getItem("meuNomeFoto") ||
-        ""
+      nome: t7StoryLerNomeReal(),
+      foto: t7StoryLerFotoReal()
     };
   }
 
@@ -5809,9 +6044,51 @@ T7 © 2026 — Todos os direitos reservados.
   let t7StoryIndice = 0;
   let t7StoryUsuarioAtual = null;
   let t7StoryEnviando = false;
+  let t7StoryPublicacaoTimeout = null;
+  let t7StoryUltimoPerfilEnviado = "";
 
   const t7Stories = new Map();
   const t7StoryVisualizacoesEnviadas = new Set();
+
+  // ==========================================
+  // FUNÇÕES AUXILIARES
+  // ==========================================
+
+  function t7StoryEscaparTexto(texto) {
+    return String(texto || "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
+  }
+
+  function t7StoryFotoValida(foto) {
+    return typeof foto === "string" &&
+      (
+        foto.startsWith("data:image/") ||
+        foto.startsWith("https://") ||
+        foto.startsWith("http://")
+      );
+  }
+
+  function t7StoryDataValida(data) {
+    const valor = Number(data);
+    return Number.isFinite(valor) && valor > 0;
+  }
+
+  function t7StoryFormatarData(data) {
+    if (!t7StoryDataValida(data)) {
+      return "Data indisponível";
+    }
+
+    return new Date(Number(data)).toLocaleString("pt-BR", {
+      day: "2-digit",
+      month: "short",
+      hour: "2-digit",
+      minute: "2-digit"
+    });
+  }
 
   // ==========================================
   // NOTIFICAÇÕES
@@ -5835,7 +6112,8 @@ T7 © 2026 — Todos os direitos reservados.
   // ==========================================
 
   function t7StoryEnviar(dados) {
-    if (!t7StorySocket || t7StorySocket.readyState !== WebSocket.OPEN) {
+    if (!t7StorySocket ||
+        t7StorySocket.readyState !== WebSocket.OPEN) {
       return false;
     }
 
@@ -5849,14 +6127,45 @@ T7 © 2026 — Todos os direitos reservados.
   }
 
   // ==========================================
+  // ENVIAR PERFIL AO SERVIDOR
+  // ==========================================
+
+  function t7StoryEnviarPerfil(forcar = false) {
+    const perfil = t7StoryLerPerfil();
+
+    const assinatura = JSON.stringify({
+      userId: perfil.userId,
+      nome: perfil.nome,
+      foto: perfil.foto
+    });
+
+    if (!forcar && assinatura === t7StoryUltimoPerfilEnviado) {
+      return;
+    }
+
+    const enviado = t7StoryEnviar({
+      tipo: "conectar_usuario",
+      userId: perfil.userId,
+      nome: perfil.nome,
+      foto: perfil.foto
+    });
+
+    if (enviado) {
+      t7StoryUltimoPerfilEnviado = assinatura;
+    }
+  }
+
+  // ==========================================
   // CONECTAR AO SERVIDOR
   // ==========================================
 
   function t7StoryConectar() {
     if (
       t7StorySocket &&
-      (t7StorySocket.readyState === WebSocket.OPEN ||
-       t7StorySocket.readyState === WebSocket.CONNECTING)
+      (
+        t7StorySocket.readyState === WebSocket.OPEN ||
+        t7StorySocket.readyState === WebSocket.CONNECTING
+      )
     ) return;
 
     t7StorySocket = new WebSocket(T7_STORY_WS_URL);
@@ -5864,15 +6173,10 @@ T7 © 2026 — Todos os direitos reservados.
     t7StorySocket.onopen = () => {
       console.log("[T7 Stories] Conectado.");
 
-      const perfil = t7StoryLerPerfil();
+      t7StoryUltimoPerfilEnviado = "";
 
-      // Envia a foto Base64 ao servidor.
-      t7StoryEnviar({
-        tipo: "conectar_usuario",
-        userId: perfil.userId,
-        nome: perfil.nome,
-        foto: perfil.foto
-      });
+      // Envia nome e foto reais.
+      t7StoryEnviarPerfil(true);
     };
 
     t7StorySocket.onmessage = (event) => {
@@ -5895,8 +6199,10 @@ T7 © 2026 — Todos os direitos reservados.
     t7StorySocket.onclose = () => {
       console.log("[T7 Stories] Conexão encerrada.");
 
+      t7StoryUltimoPerfilEnviado = "";
+
       if (t7StoryReconectar) {
-        setTimeout(t7StoryConectar, 3000);
+        setTimeout(t7StoryConectar, T7_STORY_RECONNECT_TIME);
       }
     };
   }
@@ -5931,8 +6237,14 @@ T7 © 2026 — Todos os direitos reservados.
         const story = t7StoryEncontrar(dados.storyId);
 
         if (story) {
-          story.totalVisualizacoes = dados.totalVisualizacoes || 0;
-          story.visualizacoes = dados.visualizacoes || [];
+          story.totalVisualizacoes =
+            Number(dados.totalVisualizacoes) || 0;
+
+          // O servidor envia a lista completa somente ao autor.
+          story.visualizacoes =
+            Array.isArray(dados.visualizacoes)
+              ? dados.visualizacoes
+              : story.visualizacoes || [];
 
           t7StoryRenderizarPainel();
         }
@@ -5941,6 +6253,8 @@ T7 © 2026 — Todos os direitos reservados.
 
       case "status_publicado": {
         t7StoryEnviando = false;
+        clearTimeout(t7StoryPublicacaoTimeout);
+
         t7StoryToast("Seu Story foi publicado!", "success");
         break;
       }
@@ -5952,7 +6266,12 @@ T7 © 2026 — Todos os direitos reservados.
 
       case "erro": {
         t7StoryEnviando = false;
-        t7StoryToast(dados.mensagem || "Não foi possível realizar a operação.", "error");
+        clearTimeout(t7StoryPublicacaoTimeout);
+
+        t7StoryToast(
+          dados.mensagem || "Não foi possível realizar a operação.",
+          "error"
+        );
         break;
       }
     }
@@ -5973,7 +6292,10 @@ T7 © 2026 — Todos os direitos reservados.
     const indice = lista.findIndex(item => item.id === story.id);
 
     if (indice >= 0) {
-      lista[indice] = { ...lista[indice], ...story };
+      lista[indice] = {
+        ...lista[indice],
+        ...story
+      };
     } else {
       lista.push(story);
     }
@@ -5986,6 +6308,7 @@ T7 © 2026 — Todos os direitos reservados.
       const story = lista.find(item => item.id === id);
       if (story) return story;
     }
+
     return null;
   }
 
@@ -6002,7 +6325,7 @@ T7 © 2026 — Todos os direitos reservados.
 
     t7StoryRenderizar();
 
-    if (t7StoryAtual && !t7StoryEncontrar(t7StoryAtual.id)) {
+    if (t7StoryAtual && t7StoryAtual.id === id) {
       t7StoryFecharViewer();
     }
   }
@@ -6015,33 +6338,56 @@ T7 © 2026 — Todos os direitos reservados.
     const img = document.createElement("img");
 
     img.alt = nome || "Usuário";
-    img.src = t7StoryFotoValida(foto)
-      ? foto
-      : "data:image/svg+xml;charset=UTF-8," +
-        encodeURIComponent(
-          `<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100">
-            <rect width="100%" height="100%" fill="#292929"/>
-            <text x="50%" y="55%" font-size="38" text-anchor="middle" fill="white">
-              ${(nome || "?").charAt(0).toUpperCase()}
-            </text>
-          </svg>`
-        );
+
+    if (t7StoryFotoValida(foto)) {
+      img.src = foto;
+    } else {
+      const inicial = (nome || "?").trim().charAt(0).toUpperCase();
+
+      const svg = `
+        <svg xmlns="http://www.w3.org/2000/svg" width="100" height="100">
+          <rect width="100%" height="100%" fill="#292929"/>
+          <text x="50%" y="55%" font-size="38"
+            text-anchor="middle" fill="white">
+            ${t7StoryEscaparTexto(inicial)}
+          </text>
+        </svg>
+      `;
+
+      img.src = "data:image/svg+xml;charset=UTF-8," +
+        encodeURIComponent(svg);
+    }
 
     img.onerror = () => {
       img.onerror = null;
-      img.src = "";
     };
 
     return img;
   }
 
-  function t7StoryFotoValida(foto) {
-    return typeof foto === "string" &&
-      (
-        foto.startsWith("data:image/") ||
-        foto.startsWith("https://") ||
-        foto.startsWith("http://")
-      );
+  // ==========================================
+  // CRIAR BOTÃO DE ESTATÍSTICAS
+  // ==========================================
+
+  function t7StoryCriarBotaoEstatisticas() {
+    const item = E.lista.querySelector(".story-item");
+
+    if (!item || item.querySelector(".t7-story-stats-button")) {
+      return;
+    }
+
+    const botao = document.createElement("button");
+
+    botao.type = "button";
+    botao.className = "t7-story-stats-button";
+    botao.style.display = "none"
+    botao.innerHTML = '<i class="bx bx-bar-chart-alt-2"></i> Estatísticas';
+
+    botao.addEventListener("click", () => {
+      window.t7StoryAbrirPainel();
+    });
+
+    item.appendChild(botao);
   }
 
   // ==========================================
@@ -6055,8 +6401,9 @@ T7 © 2026 — Todos os direitos reservados.
       E.meuAvatar.src = perfil.foto || "";
     }
 
-    // Remove somente os balões gerados pelo script.
-    E.lista.querySelectorAll("[data-t7-story-user]").forEach(el => el.remove());
+    // Remove somente os balões criados pelo script.
+    E.lista.querySelectorAll("[data-t7-story-user]")
+      .forEach(el => el.remove());
 
     for (const [userId, lista] of t7Stories.entries()) {
       if (!lista.length || userId === t7StoryUserId) continue;
@@ -6070,7 +6417,11 @@ T7 © 2026 — Todos os direitos reservados.
       const bolha = document.createElement("div");
       bolha.className = "story-add";
 
-      const avatar = t7StoryAvatar(ultimo.foto, ultimo.nome);
+      const avatar = t7StoryAvatar(
+        ultimo.foto,
+        ultimo.nome
+      );
+
       avatar.className = "filestts story-ring";
 
       bolha.appendChild(avatar);
@@ -6090,12 +6441,14 @@ T7 © 2026 — Todos os direitos reservados.
 
     const meusStories = t7Stories.get(t7StoryUserId) || [];
 
-    if (meusStories.length && E.meuAvatar) {
-      E.meuAvatar.classList.add("story-ring");
-    } else if (E.meuAvatar) {
-      E.meuAvatar.classList.remove("story-ring");
+    if (E.meuAvatar) {
+      E.meuAvatar.classList.toggle(
+        "story-ring",
+        meusStories.length > 0
+      );
     }
 
+    t7StoryCriarBotaoEstatisticas();
     t7StoryRenderizarPainel();
   }
 
@@ -6105,6 +6458,13 @@ T7 © 2026 — Todos os direitos reservados.
 
   window.t7StorySelecionarArquivo = () => {
     if (t7StoryEnviando) return;
+
+    if (!t7StorySocket ||
+        t7StorySocket.readyState !== WebSocket.OPEN) {
+      t7StoryToast("Conectando ao servidor...", "loading");
+      return;
+    }
+
     E.arquivo.click();
   };
 
@@ -6113,8 +6473,10 @@ T7 © 2026 — Todos os direitos reservados.
 
     if (!arquivo) return;
 
-    if (!arquivo.type.startsWith("image/") &&
-        !arquivo.type.startsWith("video/")) {
+    if (
+      !arquivo.type.startsWith("image/") &&
+      !arquivo.type.startsWith("video/")
+    ) {
       t7StoryToast("Selecione uma imagem ou vídeo.", "error");
       E.arquivo.value = "";
       return;
@@ -6126,10 +6488,18 @@ T7 © 2026 — Todos os direitos reservados.
       return;
     }
 
+    if (t7StoryEnviando) {
+      E.arquivo.value = "";
+      return;
+    }
+
     const leitor = new FileReader();
 
     leitor.onload = () => {
       const perfil = t7StoryLerPerfil();
+
+      // Atualiza nome e foto antes de publicar.
+      t7StoryEnviarPerfil();
 
       const enviado = t7StoryEnviar({
         tipo: "publicar_status",
@@ -6137,7 +6507,9 @@ T7 © 2026 — Todos os direitos reservados.
         nome: perfil.nome,
         foto: perfil.foto,
         media: leitor.result,
-        mediaType: arquivo.type.startsWith("video/") ? "video" : "image"
+        mediaType: arquivo.type.startsWith("video/")
+          ? "video"
+          : "image"
       });
 
       if (!enviado) {
@@ -6146,6 +6518,7 @@ T7 © 2026 — Todos os direitos reservados.
       }
 
       t7StoryEnviando = true;
+
       t7StoryToast("Enviando seu Story...", "loading");
 
       clearTimeout(t7StoryPublicacaoTimeout);
@@ -6153,7 +6526,11 @@ T7 © 2026 — Todos os direitos reservados.
       t7StoryPublicacaoTimeout = setTimeout(() => {
         if (t7StoryEnviando) {
           t7StoryEnviando = false;
-          t7StoryToast("O servidor não confirmou a publicação.", "error");
+
+          t7StoryToast(
+            "O servidor não confirmou a publicação.",
+            "error"
+          );
         }
       }, 15000);
     };
@@ -6165,8 +6542,6 @@ T7 © 2026 — Todos os direitos reservados.
     leitor.readAsDataURL(arquivo);
     E.arquivo.value = "";
   });
-
-  let t7StoryPublicacaoTimeout = null;
 
   // ==========================================
   // ABRIR STORIES
@@ -6230,7 +6605,7 @@ T7 © 2026 — Todos os direitos reservados.
       video.controls = true;
       video.playsInline = true;
 
-      video.onended = t7StoryProximo;
+      video.onended = () => window.t7StoryProximo();
 
       E.conteudo.appendChild(video);
     } else {
@@ -6241,10 +6616,13 @@ T7 © 2026 — Todos os direitos reservados.
 
       E.conteudo.appendChild(imagem);
 
-      t7StoryTimer = setTimeout(t7StoryProximo, 5000);
+      t7StoryTimer = setTimeout(
+        () => window.t7StoryProximo(),
+        5000
+      );
     }
 
-    // Registra visualização somente uma vez por Story.
+    // Registra visualização somente uma vez.
     if (
       story.userId !== t7StoryUserId &&
       !t7StoryVisualizacoesEnviadas.has(story.id)
@@ -6307,63 +6685,267 @@ T7 © 2026 — Todos os direitos reservados.
     E.painel?.classList.remove("active");
   };
 
+  // ==========================================
+  // ABRIR UMA MÍDIA ESPECÍFICA
+  // ==========================================
+
+  function t7StoryAbrirStoryPorId(storyId) {
+    const lista = t7Stories.get(t7StoryUserId) || [];
+
+    const indice = lista.findIndex(
+      story => story.id === storyId
+    );
+
+    if (indice < 0) return;
+
+    t7StoryUsuarioAtual = t7StoryUserId;
+    t7StoryIndice = indice;
+
+    E.painel?.classList.remove("active");
+
+    E.viewer.style.display = "flex";
+    E.viewer.classList.add("active");
+
+    t7StoryMostrarAtual();
+  }
+
+  // ==========================================
+  // ÍCONES
+  // ==========================================
+
+  function t7StoryIcon(nome) {
+    const icones = {
+      eye: '<i class="bx bx-show"></i>',
+      image: '<i class="bx bx-image"></i>',
+      video: '<i class="bx bx-video"></i>',
+      calendar: '<i class="bx bx-calendar"></i>',
+      play: '<i class="bx bx-play-circle"></i>',
+      check: '<i class="bx bx-check-circle"></i>'
+    };
+
+    return icones[nome] || "";
+  }
+
+  // ==========================================
+  // RENDERIZAR PAINEL DE ESTATÍSTICAS
+  // ==========================================
+
   function t7StoryRenderizarPainel() {
     if (!E.painelLista || !E.resumo) return;
 
     const meusStories = t7Stories.get(t7StoryUserId) || [];
 
     const totalVisualizacoes = meusStories.reduce(
-      (total, story) => total + (story.totalVisualizacoes || 0),
+      (total, story) =>
+        total + (Number(story.totalVisualizacoes) || 0),
       0
     );
 
     E.resumo.textContent =
-      `${meusStories.length} mídias publicadas • ${totalVisualizacoes} visualizações`;
+      `${meusStories.length} mídias publicadas • ` +
+      `${totalVisualizacoes} visualizações`;
 
     E.painelLista.innerHTML = "";
 
     if (!meusStories.length) {
-      E.painelLista.textContent = "Você ainda não publicou Stories.";
+      const vazio = document.createElement("div");
+
+      vazio.className = "t7-story-vazio";
+
+      vazio.innerHTML = `
+        <i class="bx bx-images"></i>
+        <strong>Nenhum Story publicado</strong>
+        Suas fotos e vídeos publicados aparecerão aqui.
+      `;
+
+      E.painelLista.appendChild(vazio);
       return;
     }
 
     meusStories.slice().reverse().forEach(story => {
       const card = document.createElement("div");
-      card.className = "t7-story-stat-card";
+      card.className = "t7-story-card";
 
-      const titulo = document.createElement("p");
-      titulo.textContent =
-        `${story.mediaType === "video" ? "Vídeo" : "Imagem"} • ` +
-        new Date(story.data).toLocaleString();
+      // --------------------------------------
+      // TOPO DO CARD
+      // --------------------------------------
 
-      const total = document.createElement("p");
-      total.textContent =
-        `${story.totalVisualizacoes || 0} visualizações`;
+      const topo = document.createElement("div");
+      topo.className = "t7-story-card-top";
 
-      card.appendChild(titulo);
-      card.appendChild(total);
+      // Miniatura
+      const preview = document.createElement("div");
+      preview.className = "t7-story-preview";
+      preview.title = "Abrir Story";
 
-      const visualizacoes = story.visualizacoes || [];
+      if (story.mediaType === "video") {
+        const video = document.createElement("video");
 
-      visualizacoes.forEach(pessoa => {
-        const linha = document.createElement("div");
-        linha.className = "t7-story-viewer";
+        video.className = "t7-story-thumb";
+        video.src = story.media;
+        video.muted = true;
+        video.playsInline = true;
+        video.preload = "metadata";
 
-        linha.appendChild(
-          t7StoryAvatar(pessoa.foto, pessoa.nome)
-        );
+        preview.appendChild(video);
 
-        const info = document.createElement("span");
-        info.textContent =
-          `${pessoa.nome || "Visitante"} • ` +
-          (pessoa.data
-            ? new Date(pessoa.data).toLocaleString()
-            : "Visualizou");
+        const play = document.createElement("div");
+        play.className = "t7-story-play";
+        play.innerHTML = t7StoryIcon("play");
 
-        linha.appendChild(info);
-        card.appendChild(linha);
+        preview.appendChild(play);
+      } else {
+        const imagem = document.createElement("img");
+
+        imagem.className = "t7-story-thumb";
+        imagem.src = story.media;
+        imagem.alt = "Prévia do Story";
+        imagem.loading = "lazy";
+
+        preview.appendChild(imagem);
+      }
+
+      const tipo = document.createElement("span");
+      tipo.className = "t7-story-type";
+      tipo.textContent =
+        story.mediaType === "video" ? "VÍDEO" : "FOTO";
+
+      preview.appendChild(tipo);
+
+      preview.addEventListener("click", () => {
+        t7StoryAbrirStoryPorId(story.id);
       });
 
+      // Informações
+      const info = document.createElement("div");
+      info.className = "t7-story-info";
+
+      const titulo = document.createElement("strong");
+      titulo.textContent =
+        story.mediaType === "video"
+          ? "Story em vídeo"
+          : "Story em imagem";
+
+      const data = document.createElement("span");
+      data.innerHTML = t7StoryIcon("calendar");
+
+      data.appendChild(
+        document.createTextNode(
+          t7StoryFormatarData(story.data)
+        )
+      );
+
+      const total = Number(story.totalVisualizacoes) || 0;
+
+      const views = document.createElement("span");
+      views.innerHTML = t7StoryIcon("eye");
+
+      views.appendChild(
+        document.createTextNode(
+          `${total} ${total === 1 ? "visualização" : "visualizações"}`
+        )
+      );
+
+      info.appendChild(titulo);
+      info.appendChild(data);
+      info.appendChild(views);
+
+      // Botão abrir
+      const abrir = document.createElement("button");
+
+      abrir.type = "button";
+      abrir.className = "t7-story-open";
+      abrir.innerHTML = '<i class="bx bx-chevron-right"></i>';
+      abrir.title = "Visualizar Story";
+
+      abrir.addEventListener("click", () => {
+        t7StoryAbrirStoryPorId(story.id);
+      });
+
+      topo.appendChild(preview);
+      topo.appendChild(info);
+      topo.appendChild(abrir);
+
+      card.appendChild(topo);
+
+      // --------------------------------------
+      // LISTA DE VISUALIZADORES
+      // --------------------------------------
+
+      const areaViews = document.createElement("div");
+      areaViews.className = "t7-story-viewers";
+
+      const cabecalho = document.createElement("div");
+      cabecalho.className = "t7-story-viewers-title";
+
+      const tituloViews = document.createElement("span");
+
+      tituloViews.innerHTML =
+        `${t7StoryIcon("eye")} Pessoas que visualizaram`;
+
+      const quantidade = document.createElement("small");
+      quantidade.textContent = `${total} pessoas`;
+
+      cabecalho.appendChild(tituloViews);
+      cabecalho.appendChild(quantidade);
+
+      areaViews.appendChild(cabecalho);
+
+      const visualizacoes = Array.isArray(story.visualizacoes)
+        ? story.visualizacoes
+        : [];
+
+      if (!visualizacoes.length) {
+        const semViews = document.createElement("div");
+
+        semViews.className = "t7-story-sem-viewers";
+
+        semViews.textContent =
+          total > 0
+            ? "Os detalhes dos visualizadores ainda não chegaram."
+            : "Seu Story ainda não recebeu visualizações.";
+
+        areaViews.appendChild(semViews);
+      } else {
+        visualizacoes
+          .slice()
+          .sort((a, b) => (b.data || 0) - (a.data || 0))
+          .forEach(pessoa => {
+            const linha = document.createElement("div");
+            linha.className = "t7-viewer";
+
+            const avatar = t7StoryAvatar(
+              pessoa.foto,
+              pessoa.nome
+            );
+
+            const dados = document.createElement("div");
+            dados.className = "t7-viewer-info";
+
+            const nome = document.createElement("strong");
+            nome.textContent = pessoa.nome || "Visitante";
+
+            const horario = document.createElement("span");
+            horario.textContent = pessoa.data
+              ? t7StoryFormatarData(pessoa.data)
+              : "Visualizou seu Story";
+
+            const check = document.createElement("i");
+            check.className =
+              "bx bx-check-circle t7-viewer-check";
+
+            dados.appendChild(nome);
+            dados.appendChild(horario);
+
+            linha.appendChild(avatar);
+            linha.appendChild(dados);
+            linha.appendChild(check);
+
+            areaViews.appendChild(linha);
+          });
+      }
+
+      card.appendChild(areaViews);
       E.painelLista.appendChild(card);
     });
   }
@@ -6379,13 +6961,9 @@ T7 © 2026 — Todos os direitos reservados.
       E.meuAvatar.src = perfil.foto || "";
     }
 
-    // Atualiza os dados no servidor.
-    t7StoryEnviar({
-      tipo: "conectar_usuario",
-      userId: perfil.userId,
-      nome: perfil.nome,
-      foto: perfil.foto
-    });
+    // Atualiza o perfil no servidor.
+    t7StoryUltimoPerfilEnviado = "";
+    t7StoryEnviarPerfil(true);
 
     t7StoryRenderizar();
   };
@@ -6404,12 +6982,16 @@ T7 © 2026 — Todos os direitos reservados.
   window.t7StoryDesconectar = () => {
     t7StoryReconectar = false;
 
+    clearTimeout(t7StoryTimer);
+    clearTimeout(t7StoryPublicacaoTimeout);
+
     if (t7StorySocket) {
       t7StorySocket.close();
     }
   };
 
 })();
+
 
 
 </script>
