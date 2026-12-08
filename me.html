@@ -1,0 +1,1265 @@
+
+<!DOCTYPE html>
+<!--
+     _                       
+  __| |_ _ ___ __ ___ ___  _ 
+ / _` | '_/ -_) _` \ \ / || |
+ \__,_|_| \___\__, /_\_\\_, |
+                 |_|    |__/ 
+-->
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="stylesheet" href="./style.css">
+ <script type="module" src="https://unpkg.com/ionicons@8.0.13/dist/ionicons/ionicons.esm.js"></script>
+ <script nomodule src="https://unpkg.com/ionicons@8.0.13/dist/ionicons/ionicons.js"></script>
+ <script src="https://unpkg.com/boxicons@2.1.4/dist/boxicons.js"></script>
+<title>Me</title>
+
+<style>
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #080808;
+  color: white;
+  font-family: Arial, sans-serif;
+}
+/*
+
+.chat {
+  width: 100%;
+  max-width: 999px;
+  height: 100dvh;
+  margin: auto;
+  display: flex;
+  flex-direction: column;
+}
+
+.topo {
+  padding: 16px;
+  background: #111;
+  border-bottom: 1px solid #222;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.status {
+  font-size: 12px;
+  color: #888;
+}
+
+.status.online {
+  color: #35c879;
+}
+
+.convers {
+  flex: 1;
+  overflow-y: auto;
+  padding: 15px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  scroll-behavior: auto;
+}
+
+.linha {
+  display: flex;
+  width: 100%;
+}
+
+.linha.esquerda {
+  justify-content: flex-start;
+}
+
+.linha.direita {
+  justify-content: flex-end;
+}
+
+.bubble {
+  position: relative;
+  max-width: 80%;
+  padding: 10px 13px;
+  border-radius: 12px;
+  font-size: 14px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+  opacity: 0;
+  transform: translate3d(-18px, 18px, 0) scale(.15);
+  transform-origin: left bottom;
+  transition:
+    opacity .35s ease,
+    transform .6s cubic-bezier(.16, 1.3, .3, 1);
+  will-change: transform, opacity;
+}
+
+.bubble.visivel {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+}
+
+.bubble.bot {
+  background: #222;
+  border-radius: 12px 12px 12px 3px;
+}
+
+.bubble.bot::after {
+  content: "";
+  position: absolute;
+  bottom: 3px;
+  left: -12px;
+  width: 22px;
+  height: 22px;
+  background: #222;
+  border-radius: 0 0 18px 18px;
+  clip-path: path("M 22 0 C 22 12 15 22 0 22 C 10 22 12 12 12 0 Z");
+}
+
+.bubble.user {
+  background: #3193e4;
+  border-radius: 12px 12px 3px 12px;
+  transform-origin: right bottom;
+}
+
+.bubble.user:not(.visivel) {
+  transform: translate3d(18px, 18px, 0) scale(.15);
+}
+
+.bubble.user.visivel {
+  transform: translate3d(0, 0, 0) scale(1);
+}
+
+.bubble.user::after {
+  content: "";
+  position: absolute;
+  bottom: 3px;
+  right: -12px;
+  width: 22px;
+  height: 22px;
+  background: #3193e4;
+  border-radius: 0 0 18px 18px;
+  clip-path: path("M 0 0 C 0 12 7 22 22 22 C 12 22 10 12 10 0 Z");
+}
+
+.sender {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  font-weight: bold;
+  margin-bottom: 4px;
+  opacity: .8;
+}
+
+.sender img {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.texto {
+  white-space: pre-wrap;
+}
+
+.hora {
+  font-size: 10px;
+  opacity: .6;
+  text-align: right;
+  margin-top: 4px;
+}
+
+.entrada {
+  padding: 12px;
+  display: flex;
+  gap: 8px;
+  background: #111;
+  border-top: 1px solid #222;
+}
+
+.entrada input {
+  flex: 1;
+  min-width: 0;
+  background: #222;
+  border: 0;
+  outline: none;
+  color: white;
+  padding: 13px;
+  border-radius: 20px;
+  font-size: 14px;
+}
+
+.entrada button {
+  border: 0;
+  border-radius: 50%;
+  width: 45px;
+  height: 45px;
+  background: #3193e4;
+  color: white;
+  font-size: 18px;
+  cursor: pointer;
+}
+
+.sticker-chat {
+  max-width: 160px;
+  max-height: 160px;
+  object-fit: contain;
+  display: block;
+}*/
+   .global{
+          width: 95%;
+          text-align: center;
+          margin: 0 auto 10px;
+          border-radius: 20px;
+          height: auto;
+          background: #121212C7;
+          border: 1px solid #232323;
+          display: none;
+        }
+        
+        #btnMedia {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  background: transparent;
+  padding: 0;
+  cursor: pointer;
+}
+
+#modalMedia {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: rgba(0, 0, 0, .92);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+}
+
+#modalMedia.aberto {
+  display: flex;
+}
+
+.media-conteudo {
+  width: 100%;
+  max-width: 500px;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+#fecharMedia {
+  align-self: flex-end;
+  background: #292929;
+  color: white;
+  border: none;
+  border-radius: 50%;
+  width: 38px;
+  height: 38px;
+  font-size: 25px;
+}
+
+#visualizarMedia {
+  width: 100%;
+  min-height: 250px;
+  max-height: 65vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+#visualizarMedia img,
+#visualizarMedia video {
+  max-width: 100%;
+  max-height: 65vh;
+  object-fit: contain;
+  border-radius: 16px;
+}
+
+.media-acoes {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+#mediaNome {
+  color: #aaa;
+  font-size: 12px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+#confirmarMedia {
+  background: #3193e4;
+  color: white;
+  border: none;
+  border-radius: 25px;
+  padding: 12px 25px;
+  font-weight: bold;
+  cursor: pointer;
+}
+        
+</style>
+</head>
+
+<body>
+
+<!---
+  background-image:url(./bot/IMG_7589.png);
+
+-->
+<div class="chat" style="
+width: 100%;
+  max-width: 600px;
+  height: 100dvh;
+  margin: auto;
+  font-weight: 500;
+  display: flex;
+  flex-direction: column;
+  background-color:#000;
+  background-size:cover;
+">
+
+  <header class="header">
+   <div class="miller">
+    <div style="margin-top:-3px;">
+      <img
+        id="fotoGlobal"
+        src=""
+        width="35"
+        height="35"
+        class="atitude"
+      />
+    </div>
+
+    <div style="display:flex; margin-top:-3px;">
+      <div>
+        <p class="mindkemdnn"></p>
+        <span id="statusGlobal" style="font-size:10px;">
+          Conectando...
+        </span>
+      </div>
+
+      <div style="margin:2px 2px;">
+        <svg viewBox="0 0 18 18" width="15" height="15"
+          xmlns="http://www.w3.org/2000/svg">
+          <polygon fill="#3193e4"
+            points="9,16 7.1,16.9 5.8,15.2 3.7,15.1 3.4,13 1.5,12 2.2,9.9 1.1,8.2 2.6,6.7 2.4,4.6 4.5,4 5.3,2 7.4,2.4 9,1.1 10.7,2.4 12.7,2 13.6,4 15.6,4.6 15.5,6.7 17,8.2 15.9,9.9 16.5,12 14.7,13 14.3,15.1 12.2,15.2 10.9,16.9"/>
+          <polygon fill="#000"
+            points="13.1,7.3 12.2,6.5 8.1,10.6 5.9,8.5 5,9.4 8,12.4"/>
+        </svg>
+      </div>
+    </div>
+    </div>
+  </header>
+
+  <main class="messages" id="messages">
+       <div class="global">
+         <div>
+       <img src="./bot/io.png" width="100%" style="border-top-left-radius: 20px; border-top-right-radius:20px;"/>
+         </div>
+         <!--img src="./bot/124c1d40-ddd9-36fb-0ea4-a9b133901a35.jpeg" alt="" 
+         style="border-radius: 100px; border: 3px solid #191919; padding:; margin-top:-70%;" weight="120" height="120"
+         /-->
+         <div style="display:flex; justify-content: center; margin-top: -10%;">
+           <div>
+             <h4>WELCOME TO SERVER GLOBAL</h4>
+           </div>
+           <div style="display:none;">
+             <img src="./toq/IMG_7308.png" width="15"/>
+           </div>
+       
+         </div>
+   <p style="font-size:11px; opacity:0.6;">Server created on 03/06/2026 by dreq</p>
+<p style="font-size:11px; margin-top:5px;">Welcome to the global server, a public server for users to talk about whatever they want. From politics to religion, from life to dust, everything here can be shared<br>
+<br>What you are looking for can be found in forums like this. Just another common day in this place we call it? Have fun! Your fun is what matters.
+</p>
+<br>
+<br>
+<div class="sharedD" style="display:; justify-content: center; width:100%;
+border-top:1px solid #232323; transition: 0.3s ease;
+padding: 6px; border-radius:;
+background: transparent;">
+ <!--div>
+   <ion-icon style="font-size:20px; color:#fff;" name="arrow-redo"></ion-icon>
+ </div--> 
+ <div>
+   <p style="color:#7655dc;">Share server</p>
+   <br>
+ </div>
+</div>
+<script>
+  document.querySelector(".sharedD").addEventListener("click", () => {
+                if (navigator.share) {
+                    navigator.share({
+                        title: 'Check out this link!',
+                        text: 'Take a look at this content:',
+                        url: 'https://peituda-web.onrender.com/'
+                    }).then(() => {
+                        console.log('Successful sharing');
+                    }).catch((error) => {
+                        console.error('Error when sharing', error);
+                    });
+                } else {
+                    alert("Your browser does not support native sharing.");
+                }
+  } );
+
+
+</script>
+ </div>
+  </main>
+<input
+  type="file"
+  id="inputMedia"
+  accept="image/*,video/*"
+  multiple
+  hidden
+>
+
+<div id="modalMedia">
+  <div class="media-conteudo">
+    
+    <button id="fecharMedia" type="button">×</button>
+    
+    <div id="visualizarMedia"></div>
+    
+    <div class="media-acoes">
+      <span id="mediaNome"></span>
+      <button id="confirmarMedia" type="button">
+        Enviar
+      </button>
+    </div>
+    
+  </div>
+</div>
+<footer class="footer" style="background: transparent;">
+<button id="btnMedia" type="button" 
+style="width: 43px;
+height: 43px;
+background: #272727D9;
+border-radius: 100px;
+display: grid;
+place-items: center;
+color: #d5baff;
+font-size: 25px;"
+  >
+  <box-icon type="solid" name="meh" style="fill:#888;width:30px;height:30px;"></box-icon>
+</button>
+  <button id="btnSticker" type="button" style="background: transparent; ;
+  width: 43px;
+height: 43px;
+background: #272727D9;
+border-radius: 100ppx;
+display: grid;
+place-items: center;
+color: #d5baff;
+font-size: 25px;">
+  <box-icon type='' style="fill: #888; opacity: 0.6;  width: 30px; height: 30px;" name='sticker'></box-icon>
+   <!--ion-icon class="pis" name="earth"></ion-icon-->
+  </button>
+<style>
+  .wallet-icon {
+  width: 43px;
+  height: 43px;
+  background: #000;
+  border-radius: 14px;
+  display: grid;
+  place-items: center;
+  color: #d5baff;
+  font-size: 25px;
+}
+
+
+.bubble{
+  animation: float 4s infinite linear;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-4px); }
+}
+
+</style>
+  <input
+    id="input"
+    placeholder="Digite uma mensagem..."
+    autocomplete="off"
+  >
+
+  <button onclick="enviar()" style="display:flex;align-items:center;justify-content:center; background: #272727D9;">
+    <div class="fjjrfjj" style="height:5px;"></div>
+    <div class="fjjrfjj" style="height:12px;"></div>
+    <div class="fjjrfjj"></div>
+    <div class="fjjrfjj" style="height:5px;"></div>
+  </button>
+
+</footer>
+</div>
+<div id="listaStickers"></div>
+<script>
+ 
+</script>
+<script>
+
+
+(() => {
+  "use strict";
+
+  // =====================================
+  // CONFIGURAÇÕES
+  // =====================================
+
+  const STORAGE_KEY = "t7_chat_pessoal_v1";
+  const STICKER_KEY = "t7_stickers_cache";
+
+  const messages = document.getElementById("messages");
+  const input = document.getElementById("input");
+  const statusGlobal = document.getElementById("statusGlobal");
+
+  let meuNome = localStorage.getItem("whmer_nome") || "usuário sem nome";
+
+  const FOTO_PADRAO =
+    "https://raw.githubusercontent.com/trezhywinks/Hash/refs/heads/main/u/IMG_5629.jpeg";
+
+  let fotoSalva = localStorage.getItem("minhaFotoSalva") || FOTO_PADRAO;
+
+  const mindkemdnn = document.querySelector(".mindkemdnn");
+  const atitude = document.querySelector(".atitude");
+
+  if (mindkemdnn) mindkemdnn.textContent = meuNome;
+  if (atitude) atitude.src = fotoSalva;
+
+  if (statusGlobal) {
+    statusGlobal.textContent = "Meu espaço pessoal • Offline";
+  }
+
+  if (!messages || !input) {
+    console.error("Elementos do chat não encontrados.");
+    return;
+  }
+
+  // =====================================
+  // HISTÓRICO LOCAL
+  // =====================================
+
+  let historico = [];
+
+  function gerarId() {
+    return Date.now().toString(36) +
+      Math.random().toString(36).slice(2);
+  }
+
+  function salvarHistorico() {
+    try {
+      localStorage.setItem(
+        STORAGE_KEY,
+        JSON.stringify(historico)
+      );
+      return true;
+    } catch (erro) {
+      console.error("Erro ao salvar:", erro);
+     alert("Armazenamento cheio. Não foi possível salvar esta mensagem.");
+      return false;
+    }
+  }
+
+  function carregarHistorico() {
+    try {
+      historico = JSON.parse(
+        localStorage.getItem(STORAGE_KEY) || "[]"
+      );
+
+      if (!Array.isArray(historico)) historico = [];
+
+    } catch {
+      historico = [];
+    }
+  }
+
+  // =====================================
+  // FIGURINHAS
+  // =====================================
+
+  const listaStickers = document.getElementById("listaStickers");
+  const btnSticker = document.getElementById("btnSticker");
+
+  let stickers = [];
+
+  function mostrarStickers() {
+    if (!listaStickers) return;
+
+    listaStickers.innerHTML = "";
+
+    stickers.forEach(sticker => {
+      const imagem = typeof sticker === "string"
+        ? sticker
+        : sticker.imagem;
+
+      if (!imagem) return;
+
+      const bui = document.createElement("button");
+      const imgt = document.createElement("img");
+
+      bui.className = "sticker";
+      bui.dataset.img = imagem;
+      bui.type = "button";
+
+      imgt.className = "gggggggg";
+      imgt.src = imagem;
+      imgt.style.width = "100%";
+      imgt.style.height = "100%";
+      imgt.style.objectFit = "contain";
+
+      bui.appendChild(imgt);
+      listaStickers.appendChild(bui);
+    });
+  }
+
+  if (btnSticker && listaStickers) {
+
+    btnSticker.addEventListener("click", () => {
+      listaStickers.classList.toggle("aberto");
+    });
+
+    try {
+      stickers = JSON.parse(
+        localStorage.getItem(STICKER_KEY) || "[]"
+      );
+    } catch {
+      stickers = [];
+    }
+
+    mostrarStickers();
+
+    // Atualiza o catálogo quando houver internet.
+    // O catálogo baixado fica guardado localmente.
+    if (!stickers.length) {
+      fetch("https://raw.githubusercontent.com/trezhywinks/sticker-R/refs/heads/main/sticker.json")
+        .then(res => {
+          if (!res.ok) throw new Error("Erro no catálogo");
+          return res.json();
+        })
+        .then(data => {
+          if (!Array.isArray(data.makima)) return;
+
+          stickers = data.makima;
+
+          localStorage.setItem(
+            STICKER_KEY,
+            JSON.stringify(stickers)
+          );
+
+          mostrarStickers();
+        })
+        .catch(err => console.warn("Catálogo offline:", err));
+    }
+
+    listaStickers.addEventListener("click", e => {
+      const botao = e.target.closest(".sticker");
+      if (!botao) return;
+
+      enviarSticker(botao.dataset.img);
+
+      listaStickers.classList.remove("aberto");
+    });
+  }
+
+  // =====================================
+  // OBSERVADOR DE ANIMAÇÃO
+  // =====================================
+
+  const observador = "IntersectionObserver" in window
+    ? new IntersectionObserver(entradas => {
+        entradas.forEach(entrada => {
+          if (entrada.isIntersecting) {
+            entrada.target.classList.add("visivel");
+            observador.unobserve(entrada.target);
+          }
+        });
+      }, {
+        root: messages,
+        threshold: 0.01
+      })
+    : null;
+
+  function observarBalao(elemento) {
+    if (observador) {
+      observador.observe(elemento);
+    } else {
+      elemento.classList.add("visivel");
+    }
+  }
+
+  // =====================================
+  // TEXTO E LINKS
+  // =====================================
+
+  function adicionarTextoComLinks(container, texto) {
+    const area = document.createElement("div");
+    area.className = "texto-mensagem";
+
+    const regex = /(https?:\/\/[^\s]+|www\.[^\s]+)/gi;
+    const partes = String(texto).split(regex);
+
+    partes.forEach(parte => {
+      if (!parte) return;
+
+      if (/^(https?:\/\/|www\.)/i.test(parte)) {
+
+        const urlLimpa = parte.replace(/[.,!?;:]+$/, "");
+        const pontuacao = parte.slice(urlLimpa.length);
+
+        const url = urlLimpa.startsWith("www.")
+          ? "https://" + urlLimpa
+          : urlLimpa;
+
+        const link = document.createElement("a");
+
+        link.href = url;
+        link.textContent = urlLimpa;
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+        link.className = "link-mensagem";
+
+        area.appendChild(link);
+
+        if (pontuacao) {
+          area.appendChild(document.createTextNode(pontuacao));
+        }
+
+      } else {
+        area.appendChild(document.createTextNode(parte));
+      }
+    });
+
+    container.appendChild(area);
+  }
+
+  // =====================================
+  // CRIAR BALÃO
+  // =====================================
+
+  function criarBalao(
+    texto,
+    nome,
+    foto,
+    propria,
+    tipo = "mensagem",
+    horario = new Date().toISOString(),
+    id = ""
+  ) {
+
+    const wrapper = document.createElement("div");
+
+    wrapper.className = propria
+      ? "mensagem-wrapper propria"
+      : "mensagem-wrapper outra";
+
+    if (tipo === "media") {
+      wrapper.classList.add("mensagem-wrapper-media");
+    }
+
+    const bubble = document.createElement("div");
+
+    bubble.className = propria
+      ? "bubble user"
+      : "bubble bot";
+
+    // NOME DE OUTROS USUÁRIOS
+    if (!propria) {
+      const sender = document.createElement("div");
+      sender.className = "sender";
+      sender.textContent = nome || "Anônimo";
+      bubble.appendChild(sender);
+    }
+
+    // FIGURINHA
+    if (tipo === "sticker") {
+
+      bubble.classList.add("bubble-sticker");
+      bubble.style.background = "transparent";
+
+      const img = document.createElement("img");
+      img.src = texto;
+      img.className = "sticker-img";
+
+      bubble.appendChild(img);
+    }
+
+    // MÍDIAS
+    else if (tipo === "media") {
+
+      bubble.classList.add("bubble-media");
+
+      const galeria = document.createElement("div");
+      galeria.className = "galeria-mensagens";
+
+      texto.forEach(midia => {
+
+        const conteudo = midia.conteudo || midia.imagem || "";
+        if (!conteudo) return;
+
+        const item = document.createElement("div");
+        item.className = "galeria-item";
+
+        if (midia.mediaTipo === "video") {
+
+          const container = document.createElement("div");
+          container.className = "video-container";
+
+          const video = document.createElement("video");
+          video.className = "video-mensagem";
+          video.src = conteudo;
+          video.controls = false;
+          video.autoplay = false;
+          video.playsInline = true;
+          video.preload = "metadata";
+
+          const play = document.createElement("button");
+          play.className = "video-play";
+          play.type = "button";
+          play.innerHTML = '<ion-icon name="play"></ion-icon>';
+
+          const fullscreen = document.createElement("button");
+          fullscreen.className = "video-fullscreen";
+          fullscreen.type = "button";
+          fullscreen.innerHTML = '<ion-icon name="expand-outline"></ion-icon>';
+
+          play.onclick = async () => {
+            if (video.paused) {
+              try {
+                await video.play();
+              } catch (erro) {
+                console.error(erro);
+              }
+            } else {
+              video.pause();
+            }
+          };
+
+          video.onclick = () => {
+            if (video.paused) {
+              video.play().catch(() => {});
+            } else {
+              video.pause();
+            }
+          };
+
+          video.onplay = () => {
+            play.innerHTML = '<ion-icon name="pause"></ion-icon>';
+            play.classList.add("tocando");
+          };
+
+          video.onpause = () => {
+            play.innerHTML = '<ion-icon name="play"></ion-icon>';
+            play.classList.remove("tocando");
+          };
+
+          fullscreen.onclick = async () => {
+            try {
+              if (video.webkitEnterFullscreen) {
+                video.webkitEnterFullscreen();
+              } else if (video.requestFullscreen) {
+                await video.requestFullscreen();
+              }
+            } catch (erro) {
+              console.error(erro);
+            }
+          };
+
+          container.append(video, play, fullscreen);
+          item.appendChild(container);
+
+        } else {
+
+          const img = document.createElement("img");
+          img.className = "imagem-mensagem";
+          img.src = conteudo;
+          img.alt = "Imagem salva";
+          img.loading = "lazy";
+
+          item.appendChild(img);
+        }
+
+        galeria.appendChild(item);
+      });
+
+      bubble.appendChild(galeria);
+    }
+
+    // TEXTO
+    else {
+      adicionarTextoComLinks(bubble, texto);
+    }
+
+    // HORÁRIO
+    const hora = document.createElement("div");
+    hora.className = "time";
+
+    hora.textContent = new Date(horario).toLocaleTimeString(
+      "pt-BR",
+      {
+        hour: "2-digit",
+        minute: "2-digit"
+      }
+    );
+
+    bubble.appendChild(hora);
+
+    // BALÃO PRIMEIRO
+    wrapper.appendChild(bubble);
+
+    // FOTO SEMPRE AO LADO DIREITO DO BALÃO
+    const avatar = document.createElement("img");
+
+    avatar.className = "avatar-mensagem";
+    avatar.src = foto || FOTO_PADRAO;
+    avatar.alt = nome || "Minha foto";
+
+    avatar.onerror = () => {
+      avatar.onerror = null;
+      avatar.src = FOTO_PADRAO;
+    };
+
+    wrapper.appendChild(avatar);
+
+    messages.appendChild(wrapper);
+
+    observarBalao(wrapper);
+
+    return wrapper;
+  }
+
+  // =====================================
+  // SALVAR E MOSTRAR MENSAGEM
+  // =====================================
+
+  function adicionarMensagem(tipo, texto) {
+
+    const mensagem = {
+      id: gerarId(),
+      tipo,
+      texto,
+      nome: meuNome,
+      foto: fotoSalva,
+      horario: new Date().toISOString()
+    };
+
+    historico.push(mensagem);
+
+    if (!salvarHistorico()) {
+      historico.pop();
+      return false;
+    }
+
+    criarBalao(
+      mensagem.texto,
+      mensagem.nome,
+      mensagem.foto,
+      true,
+      mensagem.tipo,
+      mensagem.horario,
+      mensagem.id
+    );
+
+    messages.scrollTop = messages.scrollHeight;
+
+    return true;
+  }
+
+  // =====================================
+  // ENVIAR TEXTO
+  // =====================================
+
+  function enviar() {
+
+    const texto = input.value.trim();
+
+    if (!texto) return;
+
+    const enviado = adicionarMensagem("mensagem", texto);
+
+    if (enviado) {
+      input.value = "";
+      input.focus();
+    }
+  }
+
+  // Mantém compatibilidade com onclick="enviar()"
+  window.enviar = enviar;
+
+  input.addEventListener("keydown", event => {
+    if (event.key === "Enter" && !event.shiftKey) {
+      event.preventDefault();
+      enviar();
+    }
+  });
+
+  // =====================================
+  // ENVIAR FIGURINHA
+  // =====================================
+
+  function enviarSticker(imagem) {
+    if (!imagem) return;
+    adicionarMensagem("sticker", imagem);
+  }
+
+  // =====================================
+  // ENVIAR MÍDIAS
+  // =====================================
+
+  const btnMedia = document.getElementById("btnMedia");
+  const inputMedia = document.getElementById("inputMedia");
+  const modalMedia = document.getElementById("modalMedia");
+  const visualizarMedia = document.getElementById("visualizarMedia");
+  const confirmarMedia = document.getElementById("confirmarMedia");
+  const fecharMedia = document.getElementById("fecharMedia");
+
+  let arquivosSelecionados = [];
+  let urlsPreview = [];
+
+  if (btnMedia && inputMedia) {
+    btnMedia.onclick = () => inputMedia.click();
+  }
+
+  if (inputMedia) {
+    inputMedia.onchange = () => {
+
+      const arquivos = Array.from(inputMedia.files || []);
+
+      const validos = arquivos.filter(arquivo =>
+        arquivo.type.startsWith("image/") ||
+        arquivo.type.startsWith("video/")
+      );
+
+      if (!validos.length) {
+        alert("Selecione imagens ou vídeos.");
+        inputMedia.value = "";
+        return;
+      }
+
+      arquivosSelecionados = validos;
+
+      urlsPreview.forEach(url => URL.revokeObjectURL(url));
+      urlsPreview = [];
+
+      visualizarMedia.innerHTML = "";
+
+      validos.forEach(arquivo => {
+
+        const url = URL.createObjectURL(arquivo);
+        urlsPreview.push(url);
+
+        const item = document.createElement("div");
+        item.className = "preview-item";
+
+        if (arquivo.type.startsWith("video/")) {
+          const video = document.createElement("video");
+          video.src = url;
+          video.controls = true;
+          video.playsInline = true;
+          video.preload = "metadata";
+          item.appendChild(video);
+        } else {
+          const img = document.createElement("img");
+          img.src = url;
+          item.appendChild(img);
+        }
+
+        visualizarMedia.appendChild(item);
+      });
+
+      modalMedia.classList.add("aberto");
+    };
+  }
+
+  function fecharModalMidia() {
+
+    if (modalMedia) {
+      modalMedia.classList.remove("aberto");
+    }
+
+    urlsPreview.forEach(url => URL.revokeObjectURL(url));
+
+    urlsPreview = [];
+    arquivosSelecionados = [];
+
+    if (inputMedia) inputMedia.value = "";
+    if (visualizarMedia) visualizarMedia.innerHTML = "";
+  }
+
+  if (fecharMedia) {
+    fecharMedia.onclick = fecharModalMidia;
+  }
+
+  async function enviarMidias(arquivos) {
+
+    if (!arquivos.length) return false;
+
+    try {
+
+      const midias = await Promise.all(
+        arquivos.map(arquivo => {
+
+          return new Promise((resolve, reject) => {
+
+            const reader = new FileReader();
+
+            reader.onload = () => {
+              resolve({
+                conteudo: reader.result,
+                mediaTipo: arquivo.type.startsWith("video/")
+                  ? "video"
+                  : "image"
+              });
+            };
+
+            reader.onerror = () => reject(
+              new Error("Erro ao carregar mídia.")
+            );
+
+            reader.readAsDataURL(arquivo);
+          });
+        })
+      );
+
+      return adicionarMensagem("media", midias);
+
+    } catch (erro) {
+      console.error("Erro ao preparar mídias:", erro);
+      alert("Não foi possível carregar as mídias.");
+      return false;
+    }
+  }
+
+  if (confirmarMedia) {
+    confirmarMedia.onclick = async () => {
+
+      if (!arquivosSelecionados.length) return;
+
+      confirmarMedia.disabled = true;
+
+      try {
+        const sucesso = await enviarMidias(arquivosSelecionados);
+
+        if (sucesso) {
+          fecharModalMidia();
+        }
+
+      } finally {
+        confirmarMedia.disabled = false;
+      }
+    };
+  }
+
+  // =====================================
+  // RESTAURAR HISTÓRICO
+  // =====================================
+
+  function restaurarMensagens() {
+
+    carregarHistorico();
+
+    messages.innerHTML = "";
+
+    historico.forEach(mensagem => {
+
+      try {
+
+        criarBalao(
+          mensagem.texto,
+          mensagem.nome,
+          mensagem.foto,
+          true,
+          mensagem.tipo,
+          mensagem.horario,
+          mensagem.id
+        );
+
+      } catch (erro) {
+        console.error("Erro ao recuperar mensagem:", erro);
+      }
+    });
+
+    messages.scrollTop = messages.scrollHeight;
+  }
+
+  // =====================================
+  // APAGAR HISTÓRICO
+  // =====================================
+
+  window.limparChatPessoal = function() {
+
+    if (!confirm("Deseja apagar todas as mensagens deste chat?")) {
+      return;
+    }
+
+    historico = [];
+
+    localStorage.removeItem(STORAGE_KEY);
+
+    messages.innerHTML = "";
+  };
+
+  // =====================================
+  // INICIAR
+  // =====================================
+
+  restaurarMensagens();
+
+  console.log("Chat pessoal iniciado.");
+  console.log("Modo offline ativado.");
+
+})();
+
+
+</script>
+<script>
+  const conversa = document.querySelector(".chat");
+
+const observadorBaloes = new IntersectionObserver((entradas) => {
+entradas.forEach(entrada => {
+if (entrada.isIntersecting) {
+entrada.target.classList.add("visivel");
+}
+});
+}, {
+root: conversa,
+threshold: 0.05
+});
+
+function observarTodosBaloes() {
+document.querySelectorAll(".bubble:not(.visivel)").forEach(bolha => {
+observadorBaloes.observe(bolha);
+});
+}
+
+// Observa os balões existentes
+observarTodosBaloes();
+
+// Detecta automaticamente os novos balões
+const detector = new MutationObserver(() => {
+observarTodosBaloes();
+});
+
+detector.observe(conversa, {
+childList: true,
+subtree: true
+});
+
+</script>
+
+</body>
+</html>
