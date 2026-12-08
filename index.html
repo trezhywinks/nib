@@ -116,9 +116,9 @@
   <style>
 .uaifi {
 position: fixed;
-bottom: 5px;
-left: 5px;
-right: 5px;
+bottom: 0;
+left: 0;
+right:0;
 height: 67px;
 padding: 10px;
 display: flex;
@@ -127,7 +127,6 @@ align-items: center;
 box-shadow: 1px 1px 30px 5px #000;
 
 background: #7C5CFF;
-border-radius: 50px;
 overflow: visible;
 backdrop-filter: blur(10px);
 z-index:9998;
@@ -590,6 +589,7 @@ background:#000;
         
         i{
           font-size:12px;
+          color: #fff;
         }
       .joguin{
         display:none;
@@ -1446,7 +1446,7 @@ padding:10px;
   right: 20px;
   left: 20px;
   height: 25px;
-  backdrop-filter:blur(2px)()
+  /*backdrop-filter:blur(2px);
 }
 
 .cofee{
@@ -4161,6 +4161,14 @@ body {
   </div>
   <iframe src="./chat.html"></iframe>
 </div>
+<div class="iframemdmSalvas">
+  <div class="bokyandnd" onclick="salvasVoltar()">
+   <div style="font-size:40px;">
+        <ion-icon name="chevron-back-outline"></ion-icon>
+      </div>
+  </div>
+  <iframe src="./me.html"></iframe>
+</div>
 
 <div class="iframemdm">
   <div class="bokyandnd" onclick="HatsuneVoltar()">
@@ -4192,7 +4200,7 @@ body {
   z-index: 999999999999;
 }
 
-.iframemdm, .iframemdmChat, .admin {
+.iframemdm, .iframemdmChat, .admin, .iframemdmSalvas {
   position: fixed;
   inset: 0;
   width: 100%;
@@ -4206,7 +4214,7 @@ body {
   z-index: 999999999;
 }
 
-.iframemdm iframe, .iframemdmChat iframe, .admin iframe {
+.iframemdm iframe, .iframemdmChat iframe, .admin iframe, .iframemdmSalvas iframe{
   position: absolute;
   inset: 0;
   width: 100%;
@@ -4219,6 +4227,520 @@ body {
   box-sizing: border-box;
 }
 </style>
+
+<div class="t7-link-center">
+     <div class="" onclick="pixR()" style="display: flex; position:fixed; top:0;
+    left: 0; right: 0; padding: 10px; background:#000; height: 50px; z-index: 999999999;
+    font-size: 35px;">
+           <div style="font-size:35px;">
+             <ion-icon name="chevron-back-outline"></ion-icon>
+           </div>
+           <div style="margin-left:10px; margin-top:5px; font-size: 20px;">
+             back
+           </div>
+         </div>
+         <br>
+  <br>
+  <div class="t7-link-header">
+    <div class="t7-link-symbol">
+      <i class="bx bx-link-alt"></i>
+    </div>
+
+    <span class="t7-link-status">
+      <span></span> T7 LINK CENTER
+    </span>
+
+    <h2>Your Links,<br>All in One Place.</h2>
+
+    <p>
+      Access and copy your favorite platform links.
+      Everything organized in one place by T7.
+    </p>
+  </div>
+
+  <div class="t7-tool-highlight">
+    <div class="t7-tool-top">
+      <div class="t7-tool-icon">
+        <i class="bx bx-shield-quarter"></i>
+      </div>
+      <span>FEATURED TOOL</span>
+    </div>
+
+    <h3>T7 Link Tools</h3>
+
+    <p>
+      Explore T7's link management resources and
+      useful tools for organizing and sharing links.
+    </p>
+
+    <a href="https://example.com" target="_blank"
+       rel="noopener noreferrer" class="t7-tool-button">
+      Explore Tools
+      <i class="bx bx-right-arrow-alt"></i>
+    </a>
+
+    <div class="t7-tool-decoration"></div>
+  </div>
+
+  <div class="t7-platform-heading">
+    <h3>Social Platforms</h3>
+    <span>YOUR QUICK LINKS</span>
+  </div>
+
+  <div class="t7-platform-list">
+
+    <div class="t7-platform">
+      <div class="t7-platform-icon">
+        <i class="bx bxl-roblox"></i>
+      </div>
+
+      <div class="t7-platform-info">
+        <strong>Roblox</strong>
+        <span>Gaming platform</span>
+      </div>
+
+      <button onclick="t7CopyLink('roblox', this)">
+        <i class="bx bx-copy"></i>
+        <span>Copy</span>
+      </button>
+    </div>
+
+    <div class="t7-platform">
+      <div class="t7-platform-icon">
+        <i class="bx bxl-tiktok"></i>
+      </div>
+
+      <div class="t7-platform-info">
+        <strong>TikTok</strong>
+        <span>Short videos</span>
+      </div>
+
+      <button onclick="t7CopyLink('tiktok', this)">
+        <i class="bx bx-copy"></i>
+        <span>Copy</span>
+      </button>
+    </div>
+
+    <div class="t7-platform">
+      <div class="t7-platform-icon">
+        <i class="bx bxl-instagram"></i>
+      </div>
+
+      <div class="t7-platform-info">
+        <strong>Instagram</strong>
+        <span>Social network</span>
+      </div>
+
+      <button onclick="t7CopyLink('instagram', this)">
+        <i class="bx bx-copy"></i>
+        <span>Copy</span>
+      </button>
+    </div>
+
+    <div class="t7-platform">
+      <div class="t7-platform-icon">
+        <i class="bx bxl-facebook"></i>
+      </div>
+
+      <div class="t7-platform-info">
+        <strong>Facebook</strong>
+        <span>Social network</span>
+      </div>
+
+      <button onclick="t7CopyLink('facebook', this)">
+        <i class="bx bx-copy"></i>
+        <span>Copy</span>
+      </button>
+    </div>
+
+  </div>
+<center>
+  <div class="t7-link-footer">
+    <i class="bx bx-info-circle"></i>
+    <span>More T7 resources and links may be added soon.</span>
+  </div>
+</center>
+</div>
+
+<style>
+.t7-link-center {
+  width: 95%;
+  max-width: 480px;
+  margin: 20px auto 10px;
+  padding: 15px 0;
+  color: #fff;
+  font-family: Arial, sans-serif;
+  background: transparent;
+  overflow: hidden;
+  display: none;
+}
+
+.t7-link-header {
+  animation: t7Enter .7s ease both;
+}
+
+.t7-link-symbol {
+  width: 58px;
+  height: 58px;
+  border: 1px solid #ffffff30;
+  border-radius: 19px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 20px;
+  animation: t7Float 3s ease-in-out infinite;
+}
+
+.t7-link-symbol i {
+  font-size: 30px;
+  color: #fff;
+}
+
+.t7-link-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 10px;
+  letter-spacing: 1.5px;
+  font-weight: bold;
+  color: #ccc;
+}
+
+.t7-link-status span {
+  width: 7px;
+  height: 7px;
+  background: #fff;
+  border-radius: 50%;
+  box-shadow: 0 0 10px #fff;
+}
+
+.t7-link-header h2 {
+  font-size: 30px;
+  line-height: 1.15;
+  margin: 16px 0 12px;
+  letter-spacing: -1px;
+}
+
+.t7-link-header p {
+  color: #999;
+  font-size: 13px;
+  line-height: 1.7;
+  max-width: 330px;
+}
+
+/* FEATURED TOOL */
+
+.t7-tool-highlight {
+  position: relative;
+  overflow: hidden;
+  padding: 22px;
+  margin: 28px 0;
+  border: 1px solid #ffffff35;
+  border-radius: 22px;
+  background: linear-gradient(
+    120deg,
+    #181818,
+    #101010,
+    #202020
+  );
+  animation: t7Enter .8s ease .15s both;
+}
+
+.t7-tool-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.t7-tool-icon {
+  width: 43px;
+  height: 43px;
+  border: 1px solid #ffffff40;
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.t7-tool-icon i {
+  color: #fff;
+  font-size: 23px;
+}
+
+.t7-tool-top span {
+  font-size: 9px;
+  letter-spacing: 1.5px;
+  color: #ccc;
+  font-weight: bold;
+}
+
+.t7-tool-highlight h3 {
+  font-size: 23px;
+  margin: 20px 0 9px;
+  position: relative;
+  z-index: 1;
+}
+
+.t7-tool-highlight p {
+  font-size: 12px;
+  line-height: 1.7;
+  color: #aaa;
+  max-width: 300px;
+  position: relative;
+  z-index: 1;
+}
+
+.t7-tool-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 14px;
+  padding: 12px 17px;
+  background: #fff;
+  color: #000;
+  text-decoration: none;
+  border-radius: 12px;
+  font-size: 12px;
+  font-weight: bold;
+  position: relative;
+  z-index: 2;
+  transition: .25s;
+}
+
+.t7-tool-button:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 7px 25px #ffffff25;
+}
+
+.t7-tool-button i {
+  font-size: 17px;
+}
+
+.t7-tool-decoration {
+  position: absolute;
+  width: 150px;
+  height: 150px;
+  border: 1px solid #ffffff12;
+  border-radius: 50%;
+  right: -65px;
+  bottom: -85px;
+  box-shadow: 0 0 0 20px #ffffff05,
+              0 0 0 40px #ffffff04;
+  animation: t7Rotate 12s linear infinite;
+}
+
+/* PLATFORMS */
+
+.t7-platform-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 30px 0 16px;
+  animation: t7Enter .8s ease .25s both;
+}
+
+.t7-platform-heading h3 {
+  font-size: 16px;
+  margin: 0;
+}
+
+.t7-platform-heading span {
+  font-size: 9px;
+  color: #777;
+  letter-spacing: 1px;
+}
+
+.t7-platform-list {
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+}
+
+.t7-platform {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding: 14px;
+  border: 1px solid #ffffff20;
+  border-radius: 17px;
+  background: transparent;
+  transition: .25s ease;
+  animation: t7Enter .65s ease both;
+}
+
+.t7-platform:nth-child(1) { animation-delay: .2s; }
+.t7-platform:nth-child(2) { animation-delay: .3s; }
+.t7-platform:nth-child(3) { animation-delay: .4s; }
+.t7-platform:nth-child(4) { animation-delay: .5s; }
+
+.t7-platform:hover {
+  border-color: #ffffff70;
+  transform: translateX(5px);
+  background: #ffffff08;
+}
+
+.t7-platform-icon {
+  width: 43px;
+  height: 43px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 13px;
+  background: #ffffff10;
+}
+
+.t7-platform-icon i {
+  font-size: 25px;
+  color: #fff;
+}
+
+.t7-platform-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+}
+
+.t7-platform-info strong {
+  font-size: 13px;
+  color: #fff;
+}
+
+.t7-platform-info span {
+  font-size: 10px;
+  color: #888;
+}
+
+.t7-platform button {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  border: 1px solid #ffffff35;
+  background: transparent;
+  color: #fff;
+  border-radius: 10px;
+  padding: 9px 11px;
+  font-size: 10px;
+  cursor: pointer;
+  transition: .2s;
+}
+
+.t7-platform button i {
+  font-size: 15px;
+}
+
+.t7-platform button:hover {
+  background: #fff;
+  color: #000;
+}
+
+.t7-platform button.copied {
+  background: #fff;
+  color: #000;
+}
+
+/* FOOTER */
+
+.t7-link-footer {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  text-align: center;
+  justify-content: center;
+  margin-top: 23px;
+  padding-top: 17px;
+  border-top: 1px solid #ffffff20;
+  color: #888;
+  font-size: 10px;
+  animation: t7Enter .8s ease .6s both;
+}
+
+.t7-link-footer i {
+  color: #fff;
+  font-size: 17px;
+}
+
+/* ANIMATIONS */
+
+@keyframes t7Enter {
+  from {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes t7Float {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+@keyframes t7Rotate {
+  to {
+    transform: rotate(360deg);
+  }
+}
+</style>
+
+<script>
+(() => {
+  "use strict";
+
+  // ADD YOUR LINKS HERE
+  const T7_LINKS = {
+    roblox: "https://www.roblox.com/",
+    tiktok: "https://www.tiktok.com/",
+    instagram: "https://www.instagram.com/",
+    facebook: "https://www.facebook.com/"
+  };
+
+  window.t7CopyLink = async function(platform, button) {
+    const link = T7_LINKS[platform];
+
+    if (!link) return;
+
+    const original = button.innerHTML;
+
+    try {
+      await navigator.clipboard.writeText(link);
+    } catch (error) {
+      const textarea = document.createElement("textarea");
+      textarea.value = link;
+      textarea.style.position = "fixed";
+      textarea.style.opacity = "0";
+      document.body.appendChild(textarea);
+      textarea.select();
+
+      const copied = document.execCommand("copy");
+      textarea.remove();
+
+      if (!copied) {
+        button.innerHTML = '<i class="bx bx-error"></i><span>Failed</span>';
+        return;
+      }
+    }
+
+    button.classList.add("copied");
+    button.innerHTML = '<i class="bx bx-check"></i><span>Copied!</span>';
+
+    setTimeout(() => {
+      button.innerHTML = original;
+      button.classList.remove("copied");
+    }, 1800);
+  };
+})();
+</script>
+
 <div class="ksjwu">
     <img src="./toq/D4D69894-9B1B-4DEB-A2DA-DE194EEF5576.png" width="160" height="auto"/>
   </div>
@@ -5207,7 +5729,6 @@ obstaculo.x -= velocidadeAtual * delta;
       <div style="font-size: 40px;" onclick="">
             <div style="padding: 10px;">
     <h2 style="font-size:35px;">Games</h2>
-    <p style="opacity: 0.6; font-size: 12px;">Play and have fun to the fullest with our games.</p>
     </div>
 
         <!--ion-icon name="chevron-back-outline"></ion-icon-->
@@ -5216,10 +5737,9 @@ obstaculo.x -= velocidadeAtual * delta;
          <div style="display:flex;">
                   <div style="margin-top:20px;  width:60px; height: 40px; background:; overflow:;">
     </div>
-        <img src="" id="gamesinits" width="45" height="45" onclick="" style="border-radius: 100px; border: 2px solid #9331e4; margin:10px; margin-right:; padding: 2px;"/>
+        <img src="" id="gamesinits" width="45" height="45" onclick="" style="border-radius: 100px; border: 2px solid #7C5CFF; margin:10px; margin-right:; padding: 2px;"/>
       </div>
     </div>
-    <br>
     <br>
   <br>
   <br>
@@ -5236,20 +5756,162 @@ obstaculo.x -= velocidadeAtual * delta;
 <br>
   </div>
   <div class="criacaodegamws">
+    <p style="opacity: 0.6; font-size: 12px;">Play and have fun to the fullest with our games.</p>
     <img src="./bot/dc737439-53a8-a315-cc6e-bcb6c03e7b42.jpeg" width="320" alt="" />
- <h2>Estamos trabalhando nesse sistema de jogos</h2>
- <p>T7 está trabalhando aqui, fique ligado em atualizacoes que podem ser em um piscar de olhos.</p>
-<br>
-<p>3 jogos Hentai vao ser tragos para os usuarios adultos, vamos trazendo um por um.</p>
-<br>
-<br>
-<center>
-<p style="color: #888; font-size: 11px; font-weight: 500;">de T7 para você — Feito com ❤️ para você<br>
-T7 © 2026 — Todos os direitos reservados.
-</p>
 
-</center>
+
+<div class="t7-hentai">
+  <!--div class="t7-hentai-icon">
+    <i class="bx bx-game"></i>
+  </div-->
+
+  <div class="t7-hentai-tag">
+    <span class="t7-hentai-dot"></span>
+    IN DEVELOPMENT
   </div>
+
+  <h2>Hentai Games Are Coming!</h2>
+
+  <p>
+    T7 is working on bringing a new collection of Hentai games
+    to the platform. We're developing a dedicated gaming
+    experience with exciting content and a unique interface.
+  </p>
+
+  <div class="t7-hentai-info">
+    <div>
+      <i class="bx bx-joystick"></i>
+      <span>New game collection</span>
+    </div>
+
+    <div>
+      <i class="bx bx-code-alt"></i>
+      <span>Currently in development</span>
+    </div>
+
+    <div>
+      <i class="bx bx-refresh"></i>
+      <span>Updates coming soon</span>
+    </div>
+  </div>
+
+  <div class="t7-hentai-footer">
+    <strong>Stay tuned!</strong>
+    <span>
+      T7 is working behind the scenes.
+      New features may arrive in the blink of an eye.
+    </span>
+  </div>
+</div>
+
+<style>
+.t7-hentai {
+  background: transparent;
+  border: none;
+  padding: 20px 0;
+  color: #fff;
+  font-family: Arial, sans-serif;
+  max-width: 430px;
+  margin: 15px auto;
+}
+
+.t7-hentai-icon {
+  font-size: 32px;
+  margin-bottom: 18px;
+  color: #fff !important;
+}
+
+.t7-hentai-icon i {
+  color: #fff !important;
+}
+
+.t7-hentai-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #fff;
+  font-size: 10px;
+  font-weight: bold;
+  letter-spacing: 1px;
+}
+
+.t7-hentai-dot {
+  width: 7px;
+  height: 7px;
+  background: #fff;
+  border-radius: 50%;
+  animation: t7pulse 1.4s infinite;
+}
+
+.t7-hentai h2 {
+  font-size: 23px;
+  margin: 17px 0 10px;
+  color: #fff;
+}
+
+.t7-hentai p {
+  color: #c5c5c5;
+  font-size: 13px;
+  line-height: 1.7;
+  margin-bottom: 22px;
+}
+
+.t7-hentai-info {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  padding: 0;
+}
+
+.t7-hentai-info div {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: #fff;
+  font-size: 12px;
+}
+
+.t7-hentai-info i {
+  color: #fff !important;
+  font-size: 19px;
+}
+
+.t7-hentai-info span {
+  color: #c5c5c5;
+}
+
+.t7-hentai-footer {
+  border-top: 1px solid #333;
+  margin-top: 20px;
+  padding-top: 17px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.t7-hentai-footer strong {
+  color: #fff;
+  font-size: 14px;
+}
+
+.t7-hentai-footer span {
+  color: #aaa;
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+@keyframes t7pulse {
+  50% {
+    opacity: .3;
+  }
+}
+</style>
+<br>
+<br>
+<br>
+<br>
+  </div>
+  
   <div style="text-align: center; display:none; opacity:0.4;">
     <div >
       <img src="./trs/IMG_7489.png" width="150" height="160" style=""/>
@@ -5333,13 +5995,13 @@ T7 © 2026 — Todos os direitos reservados.
       class="t7-painel-fechar"
       onclick="t7StoryFecharPainel()"
       aria-label="Fechar">
-      <i class="bx bx-x"></i>
+      <i class="bx bx-x" style="color: #fff; font-size:45px;"></i>
     </button>
   </div>
 
   <div class="t7-story-section-title">
     <span>Suas publicações</span>
-    <i class="bx bx-images"></i>
+    <i class="bx bx-images" style="color: #888;"></i>
   </div>
 
   <div id="t7StoryPainelLista"></div>
@@ -5457,7 +6119,7 @@ T7 © 2026 — Todos os direitos reservados.
   position: absolute;
   right: 0;
   bottom: 0;
-  background: #ec4899;
+  background: #7C5CFF;
   color: white;
   width: 21px;
   height: 21px;
@@ -5564,7 +6226,7 @@ T7 © 2026 — Todos os direitos reservados.
 #t7StoryPainel {
   position: fixed;
   inset: 0;
-  background: #101010;
+  background: #000;
   color: white;
   padding: 22px 16px 40px;
   overflow-y: auto;
@@ -5573,6 +6235,7 @@ T7 © 2026 — Todos os direitos reservados.
   z-index: 100001;
   box-sizing: border-box;
   overscroll-behavior: contain;
+  z-index:999999;
 }
 
 #t7StoryPainel.active {
@@ -5609,11 +6272,12 @@ T7 © 2026 — Todos os direitos reservados.
   width: 46px;
   height: 46px;
   border-radius: 15px;
-  background: #ec48991a;
-  border: 1px solid #ec489933;
+  background: #281E4C99;
+  border: 1px solid #888;
   display: grid;
   place-items: center;
-  color: #ec4899;
+ /* color: #ec4899;*/
+ color: #fff;
   font-size: 23px;
 }
 
@@ -5631,13 +6295,15 @@ T7 © 2026 — Todos os direitos reservados.
 }
 
 .t7-painel-fechar {
-  background: #242424;
-  color: white;
-  border: 1px solid #353535;
-  border-radius: 50%;
-  width: 39px;
-  height: 39px;
-  font-size: 23px;
+  color: white !important;
+border: none;
+  border-radius: 100px;
+  background:transparent;
+  /*
+  height: 49px;*/
+  width: 50px;
+  fill: #fff !important;
+  font-size: 27px;
   display: grid;
   place-items: center;
   cursor: pointer;
@@ -5757,7 +6423,8 @@ T7 © 2026 — Todos os direitos reservados.
 
 .t7-story-info span i {
   font-size: 15px;
-  color: #ec4899;
+  color: #fff;
+  /*color: #ec4899;*/
 }
 
 .t7-story-open {
@@ -5803,7 +6470,8 @@ T7 © 2026 — Todos os direitos reservados.
 
 .t7-story-viewers-title i {
   font-size: 17px;
-  color: #ec4899;
+  /*color: #ec4899;*/
+  color: #fff;
 }
 
 .t7-story-viewers-title small {
@@ -5868,7 +6536,7 @@ T7 © 2026 — Todos os direitos reservados.
   text-align: center;
   padding: 45px 15px;
   font-size: 13px;
-  background: #191919;
+  background: #000;
   border: 1px dashed #333;
   border-radius: 16px;
 }
@@ -5908,6 +6576,7 @@ T7 © 2026 — Todos os direitos reservados.
   box-shadow: 0 5px 25px #0006;
   white-space: nowrap;
   pointer-events: none;
+  z-index: 99999999;
 }
 
 #t7StoryToast.active {
@@ -6598,14 +7267,38 @@ T7 © 2026 — Todos os direitos reservados.
     }
 
     if (story.mediaType === "video") {
-      const video = document.createElement("video");
+  //    const video = document.createElement("video");
 
-      video.src = story.media;
-      video.autoplay = true;
-      video.controls = true;
-      video.playsInline = true;
+//      video.src = story.media;
+    //  video.autoplay = true;
+  //    video.controls = true;
+  //    video.playsInline = true;
 
-      video.onended = () => window.t7StoryProximo();
+const video = document.createElement("video");
+
+video.src = story.media;
+video.autoplay = true;
+video.muted = true;
+video.loop = false;
+video.playsInline = true;
+video.controls = false;
+video.preload = "auto";
+
+video.setAttribute("autoplay", "");
+video.setAttribute("muted", "");
+video.setAttribute("playsinline", "");
+
+video.onended = () => {
+  t7StoryProximo();
+};
+
+storyContent.innerHTML = "";
+storyContent.appendChild(video);
+
+video.play().catch(error => {
+  console.warn("Não foi possível iniciar o vídeo automaticamente:", error);
+});
+     // video.onended = () => window.t7StoryProximo();
 
       E.conteudo.appendChild(video);
     } else {
@@ -6753,7 +7446,7 @@ T7 © 2026 — Todos os direitos reservados.
       vazio.className = "t7-story-vazio";
 
       vazio.innerHTML = `
-        <i class="bx bx-images"></i>
+        <i class="bx bx-images" style="color:#fff;"></i>
         <strong>Nenhum Story publicado</strong>
         Suas fotos e vídeos publicados aparecerão aqui.
       `;
@@ -7450,8 +8143,8 @@ carregarUsuarioGitHub();
 </style>
 
 <div class="t7-pix-container">
-           <div class="" onclick="pixR()" style="display: flex; position:fixed; top: 5px;
-    left: 0; right: 0; background:; height: 55px; z-index: 999999999;
+           <div class="" onclick="" style="display: flex; position:fixed; top: 5px;
+    left: 0; right: 0; background:#000; height: 55px; z-index: 999999999;
     font-size: 35px;">
            <div style="font-size:35px;">
              <ion-icon name="chevron-back-outline"></ion-icon>
@@ -8291,21 +8984,6 @@ color: #7C5CFF;
 }
 
 </style>
-<center>
-      <div class="wap" style="margin-top:-40%; border-bottom:; width:80%;">
-      <div class="" style="border-radius: 5px; width: 100%;">
-       <img src="./trs/14a34c1f-08fe-5020-6383-61a36c018e54.jpeg" width="210"/>
-       <p style="color: #3193e4; text-decoration: underline; font-size: 11px;">Start a purchase with vedendor by WhatsApp</p>
-     </div>
-      </div>
-</center>
-
-<br>
-<br>
-<br>
-<br>
-<br>
-<br>
 <br>
 <script>
 function assinarPremium() {
@@ -9041,7 +9719,7 @@ By accessing or using this website, you agree to these terms.
     <div class="coisxmsem" style="padding:0px 10px;">
       <div style="display: flex;">
        <span class="nobre">Anônimo</span>
-       <div class="seloV" style="margin-left:1px;"></div>
+       <div class="seloV" style="margin-left:1px; margin-top:1px;"></div>
       </div>
       <p class="nobreid" style="font-size :11px; opacity:0.6;">id: ...</p>
   <p class="grana" style="margin-left:; font-size: 11px; opacity: 0.6;">$ 0,00</p>
@@ -9076,6 +9754,20 @@ By accessing or using this website, you agree to these terms.
         <p><ion-icon name="chevron-forward-outline"></ion-icon></p>
       </div>
     </div>
+        <div class="coisxmem" onclick="salvas()">
+      <div style="display:flex;">
+          <div class="zx" style="">
+            <box-icon style="fill:#fff;" type='solid' name='bookmark-plus'></box-icon>
+        </div>
+        <div style="margin:5px 10px;">
+       <span>Mensagens Salvas</span>
+        </div>
+      </div>
+ <div style="margin-left:10px; margin-top: 5px;">
+        <p><ion-icon name="chevron-forward-outline"></ion-icon></p>
+      </div>
+    </div>
+
     <div class="coisxmem" id="kskefoooo" style="display: none;" onclick="admin()">
       <div style="display:flex;">
           <div class="zx" style="background: #232323;">
@@ -10262,7 +10954,7 @@ document.querySelector(".uaifi").style.background = "#7C5CFF";
 
       }
 function pix(){
-        document.querySelector(".emcimadacasa").style.display = "block";
+        document.querySelector(".t7-link-center").style.display = "block";
         document.querySelector(".painel").style.display = "none";
       document.querySelector(".uaifi").style.display = "none";
       if(document.querySelector(".plan").classList.toggle("ativo")){
@@ -10271,7 +10963,7 @@ function pix(){
       }
 
 function pixR(){
-        document.querySelector(".emcimadacasa").style.display = "none";
+  document.querySelector(".t7-link-center").style.display = "none";
         document.querySelector(".painel").style.display = "block";
       document.querySelector(".uaifi").style.display = "flex";
       }
@@ -14603,6 +15295,20 @@ document.querySelector(".iframemdm").style.display = "block";
        document.querySelector(".Servidores").style.display = "none";
         document.querySelector(".contador-mensagens").textContent = "0"
         document.querySelector(".contador-mensagens").style.display = "none"
+}
+
+function salvas() {
+  document.querySelector(".iframemdmSalvas").style.display = "block";
+  document.querySelector(".painel").style.display = "none";
+  document.querySelector(".Servidores").style.display = "none";
+  document.querySelector(".uaifi").style.display = "none";
+}
+
+function salvasVoltar() {
+  document.querySelector(".iframemdmSalvas").style.display = "none";
+  document.querySelector(".painel").style.display = "block";
+//  document.querySelector(".Servidores").style.display = "block";
+  document.querySelector(".uaifi").style.display = "flex";
 }
 
 function admin(){
