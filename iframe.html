@@ -1,0 +1,2063 @@
+<!DOCTYPE html>
+<!--
+https://rule34vault.com/post/38240
+-->
+<html>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title></title>
+</head>
+
+<body>
+
+
+<div id="t7-presentation">
+
+  <style>
+    #t7-presentation {
+      --purple: #a855f7;
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      width: 100%;
+      height: 100%;
+      overflow-y: auto;
+      background: #000;
+      color: #fff;
+      font-family: Arial, sans-serif;
+      scrollbar-width: none;
+    }
+
+    #t7-presentation::-webkit-scrollbar {
+      display: none;
+    }
+
+    #t7-presentation * {
+      box-sizing: border-box;
+    }
+
+    .t7-presentation-content {
+      width: 100%;
+      max-width: 520px;
+      min-height: 100%;
+      margin: auto;
+      padding: 35px 22px 40px;
+      text-align: center;
+    }
+
+    .t7-presentation-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 9px 14px;
+      border: 1px solid #a855f735;
+      border-radius: 30px;
+      background: #a855f711;
+      color: #d8b4fe;
+      font-size: 9px;
+      letter-spacing: 2px;
+    }
+
+    .t7-presentation-label span {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #c084fc;
+      box-shadow: 0 0 12px #c084fc;
+    }
+
+    /* DESTAQUE EM VÍDEO */
+
+    .t7-presentation-art {
+      position: relative;
+      height: 225px;
+      margin: 25px -22px 20px;
+      overflow: hidden;
+      background: #050505;
+    }
+
+    .t7-presentation-art video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: .58;
+      filter: grayscale(.35) contrast(1.15);
+      -webkit-mask-image: linear-gradient(
+        to bottom,
+        transparent,
+        #000 15%,
+        #000 75%,
+        transparent
+      );
+      mask-image: linear-gradient(
+        to bottom,
+        transparent,
+        #000 15%,
+        #000 75%,
+        transparent
+      );
+    }
+
+    .t7-presentation-art::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: linear-gradient(
+        to bottom,
+        #000 0%,
+        transparent 25%,
+        transparent 65%,
+        #000 100%
+      );
+    }
+
+    /* TÍTULO */
+
+    .t7-presentation-title {
+      margin: 0;
+      font-size: clamp(42px, 11vw, 58px);
+      font-weight: 1000;
+      line-height: .95;
+      letter-spacing: -2px;
+    }
+
+    .t7-presentation-title span {
+      display: block;
+      background: linear-gradient(
+        90deg,
+        #f3e8ff,
+        #a855f7,
+        #e879f9
+      );
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .t7-presentation-subtitle {
+      margin-top: 14px;
+      color: #a78bb8;
+      font-size: 9px;
+      letter-spacing: 4px;
+    }
+
+    .t7-presentation-description {
+      max-width: 350px;
+      margin: 22px auto;
+      color: #999;
+      font-size: 12px;
+      line-height: 1.9;
+    }
+
+    /* SOBRE O GAME */
+
+    .t7-about {
+      margin-top: 38px;
+      text-align: left;
+    }
+.t7-about-image {
+  position: relative;
+  width: calc(100% + 44px);
+  height:560px;
+  margin: 0 -22px;
+  overflow: hidden;
+  background: #000;
+}
+
+.t7-about-image img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  object-position: center top;
+  opacity: .9;
+  filter: none;
+  transform: scale(1.02);
+}
+
+/* DEGRADÊ PRETO NAS BORDAS */
+.t7-about-image::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(
+      to bottom,
+      #000 0%,
+      transparent 22%,
+      transparent 68%,
+      #000 100%
+    ),
+    linear-gradient(
+      to right,
+      #000 0%,
+      transparent 12%,
+      transparent 88%,
+      #000 100%
+    );
+}
+    .t7-about-tag {
+      display: inline-block;
+      margin-top: 22px;
+      color: #c084fc;
+      font-size: 9px;
+      letter-spacing: 3px;
+    }
+
+    .t7-about h2 {
+      margin: 10px 0 13px;
+      color: #fff;
+      font-size: 25px;
+      line-height: 1.2;
+      font-weight: 900;
+    }
+
+    .t7-about h2 span {
+      color: #b66aff;
+    }
+
+    .t7-about p {
+      margin: 0;
+      color: #999;
+      font-size: 12px;
+      line-height: 1.9;
+    }
+
+    .t7-about-year {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 18px;
+      padding: 9px 13px;
+      border-radius: 8px;
+      background: #a855f715;
+      border: 1px solid #a855f733;
+      color: #d8b4fe;
+      font-size: 10px;
+      letter-spacing: 1px;
+    }
+
+    /* CARDS */
+
+    .t7-presentation-features {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 9px;
+      margin: 30px 0;
+    }
+
+    .t7-presentation-feature {
+      padding: 17px 6px;
+      border: 1px solid #ffffff12;
+      border-radius: 13px;
+      background: linear-gradient(145deg, #17121d, #080808);
+    }
+
+    .t7-presentation-feature i {
+      font-size: 24px;
+      color: #c084fc;
+    }
+
+    .t7-presentation-feature strong {
+      display: block;
+      margin-top: 10px;
+      font-size: 9px;
+      color: #eee;
+    }
+
+    .t7-presentation-feature small {
+      display: block;
+      margin-top: 5px;
+      color: #777;
+      font-size: 8px;
+    }
+
+    /* BOTÃO */
+
+    .t7-presentation-footer {
+      margin-top: 25px;
+      color: #625768;
+      font-size: 8px;
+      letter-spacing: 2px;
+    }
+
+    #t7-presentation.t7-presentation-exit {
+      animation: t7PresentationExit .45s ease forwards;
+      pointer-events: none;
+    }
+
+    @keyframes t7PresentationExit {
+      to {
+        opacity: 0;
+        transform: scale(1.03);
+        visibility: hidden;
+      }
+    }
+  </style>
+
+  <div class="t7-presentation-content">
+
+    <div class="t7-presentation-label">
+      <span></span>
+      T7 ORIGINAL EXPERIENCE
+    </div>
+    <br>
+    <br>
+    <h1 class="t7-presentation-title">
+      DARK
+      <span>GENSHIN</span>
+    </h1>
+
+    <div class="t7-presentation-subtitle">
+      ADULT ANIME GAME
+    </div>
+
+    <p class="t7-presentation-description">
+      Enter a dark anime-inspired world. Discover animated
+      scenes, unique interactions and an immersive gaming
+      experience created for adult players.
+    </p>
+
+    <!-- SOBRE O PROJETO -->
+
+    <div class="t7-about">
+
+    <div class="t7-presentation-art">
+      <video id="t7-presentation-video"
+        muted autoplay loop playsinline preload="auto">
+        <source src="./game/file_0_0.mp4" type="video/mp4">
+      </video>
+    </div>
+
+      <!--div class="t7-about-image">
+        <img src="./game/IMG_7877.webp" alt="T7 Game">
+      </div-->
+
+      <span class="t7-about-tag">
+        THE STORY BEHIND THE GAME
+      </span>
+      <h2>
+        A WORLD CREATED<br>
+        <span>TO BE EXPERIENCED.</span>
+      </h2>
+
+      <p>
+        Developed as an original T7 experience, this game
+        brings together visual storytelling, animated scenes
+        and interactive elements in a dark anime-inspired
+        atmosphere.
+
+        <br><br>
+
+        Created in 2026, the project represents a new
+        experience focused on visual presentation,
+        creativity and immersive gameplay.
+      </p>
+
+      <div class="t7-about-year">
+        <i class="bx bx-calendar"></i>
+        CREATED IN 2026
+      </div>
+
+    </div>
+
+    <div class="t7-presentation-features">
+
+      <div class="t7-presentation-feature">
+        <i class="bx bx-movie-play"></i>
+        <strong>ANIMATED</strong>
+        <small>Visual scenes</small>
+      </div>
+
+      <div class="t7-presentation-feature">
+        <i class="bx bx-game"></i>
+        <strong>INTERACTIVE</strong>
+        <small>Game mechanics</small>
+      </div>
+
+      <div class="t7-presentation-feature">
+        <i class="bx bx-moon"></i>
+        <strong>DARK WORLD</strong>
+        <small>Unique atmosphere</small>
+      </div>
+
+    </div>
+
+<center>
+<button id="t7-play-now" type="button">
+  <canvas id="t7-play-canvas" width="320" height="80"></canvas>
+</button>
+</center>
+<style>
+#t7-play-now {
+  width: 320px;
+  height: 80px;
+  max-width: 100%;
+  padding: 0;
+  border: none;
+  background: transparent;
+  display: block;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform .15s ease;
+}
+
+#t7-play-now:active {
+  transform: scale(.96);
+}
+
+#t7-play-canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+</style>
+
+<script>
+(() => {
+  const canvas = document.getElementById("t7-play-canvas");
+  const ctx = canvas.getContext("2d");
+
+  const texto = "PLAY NOW";
+  const cor = "#16c96b";
+
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+  // Sombra inferior 3D
+  ctx.fillStyle = "#064523";
+  ctx.beginPath();
+  ctx.roundRect(12, 12, 296, 58, 13);
+  ctx.fill();
+
+  // Base
+  ctx.fillStyle = "#08783c";
+  ctx.beginPath();
+  ctx.roundRect(12, 7, 296, 58, 13);
+  ctx.fill();
+
+  // Degradê verde
+  const grad = ctx.createLinearGradient(0, 5, 0, 65);
+  grad.addColorStop(0, "#86ffc0");
+  grad.addColorStop(.35, cor);
+  grad.addColorStop(1, "#07843e");
+
+  ctx.fillStyle = grad;
+  ctx.beginPath();
+  ctx.roundRect(12, 5, 296, 58, 13);
+  ctx.fill();
+
+  // Borda iluminada
+  ctx.strokeStyle = "#c5ffdc";
+  ctx.lineWidth = 2;
+  ctx.beginPath();
+  ctx.roundRect(13, 6, 294, 56, 12);
+  ctx.stroke();
+
+  // Reflexo superior
+  ctx.fillStyle = "#ffffff45";
+  ctx.beginPath();
+  ctx.roundRect(22, 10, 276, 10, 5);
+  ctx.fill();
+
+  // Detalhes laterais
+  ctx.fillStyle = "#ffffff55";
+  ctx.fillRect(25, 30, 4, 4);
+  ctx.fillRect(291, 30, 4, 4);
+
+  // Ícone Play
+  ctx.fillStyle = "#ffffff";
+  ctx.beginPath();
+  ctx.moveTo(83, 25);
+  ctx.lineTo(83, 47);
+  ctx.lineTo(101, 36);
+  ctx.closePath();
+  ctx.fill();
+
+  // Texto
+  ctx.textAlign = "center";
+  ctx.textBaseline = "middle";
+  ctx.font = "bold 25px Arial";
+
+  ctx.fillStyle = "#07512b";
+  ctx.fillText(texto, 176, 39);
+
+  ctx.fillStyle = "#ffffff";
+  ctx.fillText(texto, 176, 36);
+})();
+</script>
+
+    <div class="t7-presentation-footer">
+      T7 EXPERIENCE · 18+
+    </div>
+
+  </div>
+
+
+</div>
+
+
+
+<div id="t7-game">
+
+  <!-- FUNDO DESFOCADO -->
+  <video id="t7Background" muted playsinline preload="auto">
+    <source src="./game/file_0_0.mp4" type="video/mp4">
+  </video>
+
+  <!-- VÍDEO PRINCIPAL -->
+  <video id="t7Video" playsinline preload="auto">
+    <source src="./game/file_0_0.mp4" type="video/mp4">
+  </video>
+
+  <!-- CAMERA -->
+  <div id="t7-camera">
+    <div class="t7-camera-top">
+      <div class="t7-rec">
+        <span class="t7-rec-dot"></span>
+        <span id="t7-rec-label">REC</span>
+      </div>
+      <div class="t7-camera-mode">● LIVE CAMERA</div>
+      <div id="t7-camera-time">00:00</div>
+    </div>
+
+    <div class="t7-camera-frame">
+      <span class="t7-corner tl"></span>
+      <span class="t7-corner tr"></span>
+      <span class="t7-corner bl"></span>
+      <span class="t7-corner br"></span>
+      <div class="t7-focus"><span></span></div>
+    </div>
+
+    <div class="t7-camera-bottom">
+      <div class="t7-camera-info">
+        <span>4K</span>
+        <span>60 FPS</span>
+        <span>● AUTO</span>
+      </div>
+      <div id="t7-record-state">WAITING TO RECORD</div>
+    </div>
+  </div>
+
+  <div id="t7-touch"></div>
+
+  <!-- BOTÃO HOME: LADO DIREITO -->
+  <canvas id="t7HomeOpen" class="t7-home-open"
+    width="320" height="80"
+    role="button" tabindex="0"
+    aria-label="Open home"></canvas>
+
+  <!-- HOME LATERAL -->
+  <div id="t7-home-overlay">
+    <div id="t7-home-panel">
+
+      <div class="t7-home-header">
+        <div>
+          <span class="t7-home-label">T7 GAME CENTER</span>
+          <h2>HOME</h2>
+        </div>
+        <button id="t7HomeClose" aria-label="Close home">×</button>
+      </div>
+
+      <div class="t7-home-divider"></div>
+
+      <div class="t7-home-section">
+        <span class="t7-home-section-title">AVAILABLE GAMES</span>
+
+        <!-- GAME 01 -->
+        <button class="t7-game-card" id="t7HomeGame1"
+          aria-label="Play game one">
+          <video class="t7-card-video" muted playsinline loop autoplay
+            preload="auto">
+            <source src="./game/file_0_0.mp4" type="video/mp4">
+          </video>
+          <div class="t7-card-shade"></div>
+          <div class="t7-card-content">
+            <span class="t7-card-number">01 / T7 GAME</span>
+            <strong>GAME 01</strong>
+            <span class="t7-card-play">▶ PLAY</span>
+          </div>
+        </button>
+
+        <!-- GAME 02 -->
+        <button class="t7-game-card" id="t7HomeGame2"
+          aria-label="Play game two">
+          <video class="t7-card-video" muted playsinline loop autoplay
+            preload="auto">
+            <source src="./game/file_0_2.mp4" type="video/mp4">
+          </video>
+          <div class="t7-card-shade"></div>
+          <div class="t7-card-content">
+            <span class="t7-card-number">02 / T7 GAME</span>
+            <strong>GAME 02</strong>
+            <span class="t7-card-play">▶ PLAY</span>
+          </div>
+        </button>
+      </div>
+
+      <div class="t7-home-divider"></div>
+
+      <div class="t7-home-section">
+        <span class="t7-home-section-title">MORE OPTIONS</span>
+
+        <canvas id="t7HomeContinue" class="t7-pixel-button t7-home-button"
+          width="320" height="80"
+          role="button" tabindex="0"
+          aria-label="Continue game"></canvas>
+
+        <canvas id="t7HomeRestart" class="t7-pixel-button t7-home-button"
+          width="320" height="80"
+          role="button" tabindex="0"
+          aria-label="Restart game"></canvas>
+      </div>
+
+      <div class="t7-home-footer">
+        <span>T7 EXPERIENCE</span>
+        <span>VERSION 1.0</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- TROCAR VÍDEO: LADO ESQUERDO -->
+  <div id="t7-switch-games">
+    <canvas id="t7SwitchGame" class="t7-pixel-button t7-switch-button"
+      width="320" height="80" role="button" tabindex="0"
+      aria-label="Switch game"></canvas>
+
+    <canvas id="t7BackGame" class="t7-pixel-button t7-switch-button"
+      width="320" height="80" role="button" tabindex="0"
+      aria-label="Back game"></canvas>
+  </div>
+
+  <!-- START -->
+  <div id="t7-start-screen">
+    <canvas id="t7Start" class="t7-pixel-button"
+      width="320" height="80" role="button" tabindex="0"
+      aria-label="Start game"></canvas>
+  </div>
+
+  <!-- GAME OVER -->
+  <div id="t7-game-over">
+    <div class="t7-over-content">
+      <div>
+        <img src="./game/IMG_7872.gif" alt=""
+          width="70" height="70"
+          style="border-radius:100px;"/>
+      </div>
+
+      <h1>GAME OVER</h1>
+      <p>YOU LOST THIS ROUND</p>
+
+      <canvas id="t7Replay" class="t7-pixel-button"
+        width="320" height="80" role="button" tabindex="0"
+        aria-label="Play again"></canvas>
+    </div>
+  </div>
+
+  <!-- ROTAÇÃO -->
+  <div id="t7-rotate">
+    <div class="t7-phone">
+      <div class="t7-phone-inner"></div>
+    </div>
+    <h2>ROTATE YOUR PHONE</h2>
+    <p>Turn your device horizontally to play</p>
+  </div>
+
+  <div id="t7-status">READY</div>
+
+  <div id="t7-progress">
+    <div id="t7-progress-bar"></div>
+  </div>
+
+</div>
+
+<style>
+#t7-game {
+  position: fixed;
+  inset: 0;
+  z-index: 999999;
+  background: #000;
+  overflow: hidden;
+  font-family: Arial, sans-serif;
+  color: #fff;
+  display: none;
+}
+
+#t7Background {
+  position: absolute;
+  inset: -5%;
+  width: 110%;
+  height: 110%;
+  object-fit: cover;
+  z-index: 0;
+  pointer-events: none;
+  filter: blur(20px) brightness(.85) saturate(1.05);
+  opacity: .95;
+  transform: scale(1.08);
+}
+
+#t7Video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center;
+  z-index: 1;
+  background: transparent;
+  pointer-events: none;
+}
+
+/* CAMERA */
+#t7-camera {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  padding: 17px 20px;
+  box-sizing: border-box;
+  pointer-events: none;
+  display: none;
+  color: white;
+  text-shadow: 0 1px 5px #000;
+}
+
+#t7-camera.active {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.t7-camera-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 10px;
+  font-weight: bold;
+  letter-spacing: 2px;
+}
+
+.t7-rec {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  background: #0007;
+  padding: 7px 11px;
+  border-radius: 5px;
+  border: 1px solid #ffffff35;
+}
+
+.t7-rec-dot {
+  width: 9px;
+  height: 9px;
+  background: #ff263f;
+  border-radius: 50%;
+  box-shadow: 0 0 12px #ff263f;
+  animation: t7RecBlink .9s infinite;
+}
+
+.t7-camera-mode {
+  background: #0007;
+  padding: 7px 10px;
+  border-radius: 5px;
+  color: #ddd;
+  font-size: 9px;
+}
+
+#t7-camera-time {
+  font-size: 12px;
+  letter-spacing: 2px;
+  background: #0007;
+  padding: 7px 10px;
+  border-radius: 5px;
+  font-variant-numeric: tabular-nums;
+}
+
+.t7-camera-frame {
+  position: absolute;
+  inset: 55px 22px 55px;
+}
+
+.t7-corner {
+  position: absolute;
+  width: 25px;
+  height: 25px;
+  border-color: #ffffffb0;
+  border-style: solid;
+}
+
+.t7-corner.tl {
+  top: 0;
+  left: 0;
+  border-width: 2px 0 0 2px;
+}
+
+.t7-corner.tr {
+  top: 0;
+  right: 0;
+  border-width: 2px 2px 0 0;
+}
+
+.t7-corner.bl {
+  bottom: 0;
+  left: 0;
+  border-width: 0 0 2px 2px;
+}
+
+.t7-corner.br {
+  bottom: 0;
+  right: 0;
+  border-width: 0 2px 2px 0;
+}
+
+.t7-focus {
+  position: absolute;
+  width: 34px;
+  height: 34px;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  border: 1px solid #ffffff80;
+  opacity: .75;
+}
+
+.t7-focus::before,
+.t7-focus::after {
+  content: "";
+  position: absolute;
+  background: #ffffff90;
+}
+
+.t7-focus::before {
+  width: 1px;
+  height: 48px;
+  left: 50%;
+  top: -8px;
+}
+
+.t7-focus::after {
+  height: 1px;
+  width: 48px;
+  top: 50%;
+  left: -8px;
+}
+
+.t7-focus span {
+  position: absolute;
+  width: 5px;
+  height: 5px;
+  background: #fff;
+  border-radius: 50%;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.t7-camera-bottom {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 9px;
+  padding-bottom: 10px;
+}
+
+.t7-camera-info {
+  display: flex;
+  gap: 12px;
+  font-size: 9px;
+  letter-spacing: 2px;
+  font-weight: bold;
+  color: #eee;
+}
+
+.t7-camera-info span {
+  background: #0008;
+  padding: 6px 9px;
+  border-radius: 4px;
+}
+
+#t7-record-state {
+  background: #0009;
+  padding: 7px 13px;
+  border: 1px solid #ffffff35;
+  border-radius: 4px;
+  font-size: 9px;
+  font-weight: bold;
+  letter-spacing: 2px;
+  color: #ff5265;
+  transition: color .2s;
+}
+
+#t7-camera.paused .t7-rec-dot {
+  animation: none;
+  background: #888;
+  box-shadow: none;
+}
+
+#t7-camera.paused #t7-rec-label {
+  color: #aaa;
+}
+
+#t7-camera.paused #t7-record-state {
+  color: #ff5265;
+}
+
+#t7-camera.recording #t7-record-state {
+  color: #ff4058;
+}
+
+#t7-camera.automatic #t7-record-state {
+  color: #b98aff;
+}
+
+@keyframes t7RecBlink {
+  0%, 100% { opacity: 1; box-shadow: 0 0 12px #ff263f; }
+  50% { opacity: .2; box-shadow: 0 0 2px #ff263f; }
+}
+
+/* TOQUE */
+#t7-touch {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  touch-action: none;
+  display: none;
+}
+
+/* BOTÕES CANVAS */
+.t7-pixel-button {
+  display: block;
+  width: 240px;
+  height: 60px;
+  image-rendering: auto;
+  cursor: pointer;
+  outline: none;
+  touch-action: manipulation;
+  transition: transform .12s ease;
+  filter: drop-shadow(0 5px 12px #8b35ff55);
+}
+
+.t7-pixel-button:active {
+  transform: translateY(3px) scale(.97);
+  filter: drop-shadow(0 2px 5px #8b35ff66);
+}
+
+/* START */
+#t7-start-screen {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #0007;
+}
+
+/* TROCA DE VÍDEOS - LADO ESQUERDO */
+#t7-switch-games {
+  position: absolute;
+  z-index: 12;
+  top: 12px;
+  left: 12px;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  pointer-events: auto;
+  display: none !important;
+
+}
+
+.t7-switch-button {
+  width: 125px;
+  height: 38px;
+}
+
+#t7BackGame {
+  display: none;
+}
+
+/* HOME - LADO DIREITO */
+.t7-home-open {
+  position: absolute;
+  z-index: 14;
+  top: 20px;
+  right: 90px;
+  width: 125px;
+  height: 38px;
+  display: none;
+  cursor: pointer;
+  filter: drop-shadow(0 3px 8px #8b35ff66);
+}
+/* OVERLAY HOME */
+#t7-home-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 25;
+  background: #0009;
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity .28s ease, visibility .28s ease;
+}
+
+#t7-home-overlay.open {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+/* PAINEL AGORA ABRE PELA DIREITA */
+#t7-home-panel {
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: auto;
+  width: min(360px, 88vw);
+  height: 100%;
+  box-sizing: border-box;
+  padding: 25px 20px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background:
+    radial-gradient(ellipse at 85% 0%, #7125a933, transparent 48%),
+    linear-gradient(160deg, #15101e, #08080d 65%);
+  border-left: 1px solid #b66aff35;
+  box-shadow: -20px 0 70px #000a;
+  transform: translateX(105%);
+  transition: transform .38s cubic-bezier(.2,.8,.2,1);
+}
+
+#t7-home-overlay.open #t7-home-panel {
+  transform: translateX(0);
+}
+
+.t7-home-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 23px;
+}
+
+.t7-home-label {
+  display: block;
+  color: #b98aff;
+  font-size: 9px;
+  letter-spacing: 3px;
+  font-weight: bold;
+  margin-bottom: 7px;
+}
+
+.t7-home-header h2 {
+  margin: 0;
+  font-size: 29px;
+  letter-spacing: 4px;
+  font-weight: 900;
+  text-shadow: 0 0 20px #a855f755;
+}
+
+#t7HomeClose {
+  width: 38px;
+  height: 38px;
+  border: 1px solid #ffffff25;
+  border-radius: 12px;
+  background: #ffffff0c;
+  color: white;
+  font-size: 27px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.t7-home-divider {
+  height: 1px;
+  background: linear-gradient(90deg, #a855f766, #ffffff10, transparent);
+  margin: 20px 0;
+}
+
+.t7-home-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 13px;
+}
+
+.t7-home-section-title {
+  width: 100%;
+  color: #a9a0b5;
+  font-size: 9px;
+  font-weight: bold;
+  letter-spacing: 2.5px;
+  margin-bottom: 3px;
+}
+
+/* CARDS DE VÍDEO */
+.t7-game-card {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 125px;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid #b879ff55;
+  border-radius: 15px;
+  background: #10091b;
+  box-shadow: 0 8px 25px #0008, 0 0 15px #a855f722;
+  cursor: pointer;
+  text-align: left;
+  isolation: isolate;
+  transition: transform .2s ease, border-color .2s ease;
+}
+
+.t7-game-card:active {
+  transform: scale(.97);
+  border-color: #d9b4ff;
+}
+
+.t7-card-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  z-index: -2;
+  opacity: .85;
+  pointer-events: none;
+}
+
+.t7-card-shade {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(90deg, #090510eF 0%, #09051099 48%, #09051020 100%),
+    linear-gradient(0deg, #09051088, transparent 70%);
+}
+
+.t7-card-content {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 15px 17px;
+  box-sizing: border-box;
+  color: #fff;
+  pointer-events: none;
+}
+
+.t7-card-number {
+  font-size: 8px;
+  font-weight: bold;
+  letter-spacing: 2px;
+  color: #d4b0ff;
+  margin-bottom: 7px;
+}
+
+.t7-card-content strong {
+  font-size: 20px;
+  letter-spacing: 2px;
+  text-shadow: 0 2px 8px #000;
+}
+
+.t7-card-play {
+  margin-top: 9px;
+  padding: 5px 10px;
+  border: 1px solid #ffffff55;
+  border-radius: 20px;
+  background: #a855f755;
+  font-size: 8px;
+  font-weight: bold;
+  letter-spacing: 1.5px;
+}
+
+.t7-home-button {
+  width: 240px;
+  height: 60px;
+  max-width: 100%;
+}
+
+.t7-home-footer {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  color: #70677d;
+  font-size: 8px;
+  letter-spacing: 1.5px;
+  margin-top: 35px;
+}
+
+/* GAME OVER */
+#t7-game-over {
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  -webkit-backdrop-filter: blur(7px);
+  backdrop-filter: blur(7px);
+  pointer-events: none;
+  padding: 20px;
+}
+
+#t7-game-over.show {
+  display: flex;
+  animation: t7OverFade .7s ease both;
+  pointer-events: auto;
+}
+
+.t7-over-content {
+  width: min(100%, 390px);
+  box-sizing: border-box;
+  padding: 30px 22px 26px;
+  border: 1px solid #ffffff20;
+  border-radius: 22px;
+  background: linear-gradient(145deg, rgba(28,13,48,.82), rgba(5,5,10,.88));
+  box-shadow: 0 20px 70px #0009, 0 0 35px #a855f722, inset 0 1px 0 #ffffff18;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  animation: t7OverPop .5s cubic-bezier(.2,.8,.2,1) both;
+}
+
+.t7-over-content h1 {
+  font-size: clamp(35px, 8vw, 55px);
+  font-weight: 1000;
+  letter-spacing: 3px;
+  line-height: 1;
+  margin: 0;
+  color: #fff;
+  text-shadow: 0 0 12px #a855f7, 0 0 30px #a855f766;
+}
+
+.t7-over-content p {
+  font-size: 10px;
+  letter-spacing: 3px;
+  line-height: 1.6;
+  color: #d7baff;
+  margin: 16px 0 25px;
+}
+
+.t7-over-content .t7-pixel-button {
+  margin: 0 auto;
+}
+
+@media (max-height: 430px) {
+  .t7-over-content { padding: 15px 22px; }
+  .t7-over-content h1 { font-size: 35px; }
+  .t7-over-content p { margin: 10px 0 12px; }
+}
+
+/* STATUS */
+#t7-status {
+  position: absolute;
+  z-index: 8;
+  top: 15px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 10px;
+  letter-spacing: 3px;
+  font-weight: bold;
+  color: #fff;
+  pointer-events: none;
+}
+
+/* PROGRESSO */
+#t7-progress {
+  position: absolute;
+  z-index: 8;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 4px;
+  background: #ffffff30;
+  pointer-events: none;
+}
+
+#t7-progress-bar {
+  height: 100%;
+  width: 0%;
+  background: #a855f7;
+  box-shadow: 0 0 10px #a855f7;
+}
+
+/* ROTAÇÃO */
+#t7-rotate {
+  position: absolute;
+  inset: 0;
+  z-index: 30;
+  background: #050505;
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.t7-phone {
+  width: 45px;
+  height: 75px;
+  border: 3px solid #a855f7;
+  border-radius: 9px;
+  position: relative;
+  margin-bottom: 30px;
+  animation: t7PhoneRotate 2s ease-in-out infinite;
+  box-shadow: 0 0 20px #a855f755;
+}
+
+.t7-phone-inner {
+  position: absolute;
+  inset: 5px;
+  border-radius: 4px;
+  background: #a855f733;
+}
+
+#t7-rotate h2 {
+  font-size: 17px;
+  letter-spacing: 3px;
+}
+
+#t7-rotate p {
+  color: #888;
+  font-size: 12px;
+}
+
+@keyframes t7PhoneRotate {
+  0%, 20% { transform: rotate(0deg); }
+  60%, 85% { transform: rotate(90deg); }
+  100% { transform: rotate(90deg); }
+}
+
+@keyframes t7OverFade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes t7OverPop {
+  from { opacity: 0; transform: scale(.75) translateY(15px); }
+  to { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+@media (orientation: portrait) {
+  #t7-rotate { display: flex; }
+
+  #t7-start-screen,
+  #t7-touch,
+  #t7-game-over,
+  #t7-status,
+  #t7-progress,
+  #t7-camera,
+  #t7-switch-games,
+  #t7HomeOpen,
+  #t7-home-overlay {
+    visibility: hidden;
+  }
+}
+</style>
+
+<script>
+(() => {
+  const video = document.getElementById("t7Video");
+  const backgroundVideo = document.getElementById("t7Background");
+
+  const touch = document.getElementById("t7-touch");
+  const startScreen = document.getElementById("t7-start-screen");
+  const gameOver = document.getElementById("t7-game-over");
+  const status = document.getElementById("t7-status");
+  const progress = document.getElementById("t7-progress-bar");
+
+  const camera = document.getElementById("t7-camera");
+  const recLabel = document.getElementById("t7-rec-label");
+  const recordState = document.getElementById("t7-record-state");
+  const cameraTime = document.getElementById("t7-camera-time");
+
+  const startButton = document.getElementById("t7Start");
+  const replayButton = document.getElementById("t7Replay");
+
+  const switchGames = document.getElementById("t7-switch-games");
+  const switchButton = document.getElementById("t7SwitchGame");
+  const backButton = document.getElementById("t7BackGame");
+
+  /* HOME */
+  const homeOpen = document.getElementById("t7HomeOpen");
+  const homeOverlay = document.getElementById("t7-home-overlay");
+  const homeClose = document.getElementById("t7HomeClose");
+
+  const homeGame1 = document.getElementById("t7HomeGame1");
+  const homeGame2 = document.getElementById("t7HomeGame2");
+  const homeContinue = document.getElementById("t7HomeContinue");
+  const homeRestart = document.getElementById("t7HomeRestart");
+
+  const GAME_ORIGINAL = "./game/file_0_0.mp4";
+  const GAME_ALTERNATIVO = "./game/file_0_2.mp4";
+
+  let gameAtual = 0;
+
+  const TEMPO_SEM_MOVIMENTO = 180;
+  const MOVIMENTO_MINIMO = 1.5;
+  const TEMPO_AUTOMATICO = 33;
+  const TEMPO_GAME_OVER = 3;
+
+  let dedoAtivo = false;
+  let reproduzindo = false;
+  let timerPausa = null;
+  let xAnterior = 0;
+  let yAnterior = 0;
+  let idGesto = 0;
+
+  let jogoIniciado = false;
+  let gameOverAtivado = false;
+  let modoAutomatico = false;
+  let homeAberta = false;
+
+  /* SINCRONIZAR FUNDO */
+  function sincronizarFundo() {
+    if (backgroundVideo.readyState < 2) return;
+
+    const diferenca = Math.abs(
+      backgroundVideo.currentTime - video.currentTime
+    );
+
+    if (diferenca > 0.35) {
+      try {
+        backgroundVideo.currentTime = video.currentTime;
+      } catch (error) {}
+    }
+  }
+
+  video.addEventListener("play", () => {
+    sincronizarFundo();
+    backgroundVideo.play().catch(() => {});
+  });
+
+  video.addEventListener("pause", () => {
+    backgroundVideo.pause();
+    sincronizarFundo();
+  });
+
+  video.addEventListener("timeupdate", sincronizarFundo);
+  backgroundVideo.addEventListener("loadeddata", sincronizarFundo);
+
+  /* PRÉVIAS DOS CARDS */
+  const previews = document.querySelectorAll(".t7-card-video");
+
+  function iniciarPreviews() {
+    previews.forEach(preview => {
+      preview.muted = true;
+      preview.loop = true;
+      preview.playsInline = true;
+
+      const promessa = preview.play();
+
+      if (promessa && promessa.catch) {
+        promessa.catch(() => {});
+      }
+    });
+  }
+
+  iniciarPreviews();
+
+  document.addEventListener("visibilitychange", () => {
+    if (!document.hidden && homeOverlay.classList.contains("open")) {
+      iniciarPreviews();
+    }
+  });
+
+  /* DESENHAR BOTÕES */
+  function desenharBotao(canvas, texto, cor) {
+    const ctx = canvas.getContext("2d");
+
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+    ctx.fillStyle = "#16072d";
+    ctx.beginPath();
+    ctx.roundRect(12, 12, 296, 58, 13);
+    ctx.fill();
+
+    ctx.fillStyle = "#351064";
+    ctx.beginPath();
+    ctx.roundRect(12, 7, 296, 58, 13);
+    ctx.fill();
+
+    const grad = ctx.createLinearGradient(0, 5, 0, 65);
+    grad.addColorStop(0, "#c084fc");
+    grad.addColorStop(.35, cor);
+    grad.addColorStop(1, "#5720a0");
+
+    ctx.fillStyle = grad;
+    ctx.beginPath();
+    ctx.roundRect(12, 5, 296, 58, 13);
+    ctx.fill();
+
+    ctx.strokeStyle = "#e9d5ff";
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.roundRect(13, 6, 294, 56, 12);
+    ctx.stroke();
+
+    ctx.fillStyle = "#ffffff35";
+    ctx.beginPath();
+    ctx.roundRect(22, 10, 276, 10, 5);
+    ctx.fill();
+
+    ctx.fillStyle = "#ffffff35";
+    ctx.fillRect(25, 30, 4, 4);
+    ctx.fillRect(291, 30, 4, 4);
+
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+    ctx.font = texto.length > 10
+      ? "bold 17px Arial"
+      : "bold 23px Arial";
+
+    ctx.fillStyle = "#351064";
+    ctx.fillText(texto, 162, 38);
+
+    ctx.fillStyle = "#ffffff";
+    ctx.fillText(texto, 160, 35);
+  }
+
+  desenharBotao(startButton, "START GAME", "#873be8");
+  desenharBotao(replayButton, "PLAY AGAIN", "#a855f7");
+
+  desenharBotao(switchButton, "SWITCH GAME", "#873be8");
+  desenharBotao(backButton, "BACK GAME", "#a855f7");
+
+  desenharBotao(homeOpen, "T7 HOME", "#873be8");
+  desenharBotao(homeContinue, "CONTINUE", "#873be8");
+  desenharBotao(homeRestart, "RESTART", "#a855f7");
+
+  function atualizarBotaoGame() {
+    if (gameAtual === 0) {
+      switchButton.style.display = "block";
+      backButton.style.display = "none";
+    } else {
+      switchButton.style.display = "none";
+      backButton.style.display = "block";
+    }
+  }
+
+  atualizarBotaoGame();
+
+  /* PAUSAR JOGO */
+  function pausar() {
+    clearTimeout(timerPausa);
+    video.pause();
+    backgroundVideo.pause();
+    reproduzindo = false;
+  }
+
+  /* ABRIR HOME */
+  function abrirHome() {
+    if (homeAberta) return;
+
+    homeAberta = true;
+
+    clearTimeout(timerPausa);
+
+    dedoAtivo = false;
+    idGesto++;
+
+    pausar();
+
+    if (jogoIniciado && !gameOverAtivado) {
+      atualizarCamera("paused");
+      status.textContent = "GAME PAUSED";
+    }
+
+    homeOverlay.classList.add("open");
+    iniciarPreviews();
+  }
+
+  /* FECHAR HOME */
+  function fecharHome() {
+    homeAberta = false;
+    homeOverlay.classList.remove("open");
+
+    if (jogoIniciado && !gameOverAtivado) {
+      status.textContent = "MOVE YOUR FINGER";
+      atualizarCamera("paused");
+    }
+  }
+
+  homeOpen.addEventListener("click", abrirHome);
+  homeClose.addEventListener("click", fecharHome);
+
+  homeOverlay.addEventListener("click", event => {
+    if (event.target === homeOverlay) {
+      fecharHome();
+    }
+  });
+
+  /* TROCAR VÍDEO */
+  function trocarVideo(game) {
+    gameAtual = game;
+
+    const arquivo = game === 1
+      ? GAME_ALTERNATIVO
+      : GAME_ORIGINAL;
+
+    clearTimeout(timerPausa);
+
+    idGesto++;
+
+    dedoAtivo = false;
+    reproduzindo = false;
+
+    jogoIniciado = false;
+    gameOverAtivado = false;
+    modoAutomatico = false;
+
+    video.pause();
+    backgroundVideo.pause();
+
+    video.src = arquivo;
+    backgroundVideo.src = arquivo;
+
+    atualizarBotaoGame();
+
+    startScreen.style.display = "flex";
+    gameOver.classList.remove("show");
+
+    touch.style.display = "none";
+    switchGames.style.display = "none";
+    homeOpen.style.display = "none";
+
+    camera.classList.remove("active");
+    atualizarCamera("waiting");
+
+    cameraTime.textContent = "00:00";
+    progress.style.width = "0%";
+    status.textContent = "READY";
+
+    video.addEventListener("loadedmetadata", function preparar() {
+      video.removeEventListener("loadedmetadata", preparar);
+      video.currentTime = 0;
+      sincronizarFundo();
+    });
+
+    backgroundVideo.addEventListener("loadedmetadata", function prepararFundo() {
+      backgroundVideo.removeEventListener("loadedmetadata", prepararFundo);
+      backgroundVideo.currentTime = 0;
+    });
+
+    video.load();
+    backgroundVideo.load();
+
+    fecharHome();
+  }
+
+  switchButton.addEventListener("click", () => trocarVideo(1));
+  backButton.addEventListener("click", () => trocarVideo(0));
+
+  /* SELEÇÃO DOS CARDS */
+  homeGame1.addEventListener("click", () => trocarVideo(0));
+  homeGame2.addEventListener("click", () => trocarVideo(1));
+
+  /* CONTINUAR */
+  homeContinue.addEventListener("click", () => {
+    fecharHome();
+
+    if (jogoIniciado && !gameOverAtivado) {
+      if (modoAutomatico) {
+        reproduzindo = false;
+        reproduzir();
+        atualizarCamera("automatic");
+      } else {
+        status.textContent = "MOVE YOUR FINGER";
+      }
+    } else {
+      iniciarJogo();
+    }
+  });
+
+  /* REINICIAR */
+  homeRestart.addEventListener("click", () => {
+    fecharHome();
+    iniciarJogo();
+  });
+
+  /* TECLADO */
+  [
+    [switchButton, () => trocarVideo(1)],
+    [backButton, () => trocarVideo(0)],
+    [homeOpen, abrirHome],
+    [homeContinue, () => {
+      fecharHome();
+      if (jogoIniciado && !gameOverAtivado) {
+        if (modoAutomatico) {
+          reproduzindo = false;
+          reproduzir();
+        } else {
+          status.textContent = "MOVE YOUR FINGER";
+        }
+      } else {
+        iniciarJogo();
+      }
+    }],
+    [homeRestart, () => {
+      fecharHome();
+      iniciarJogo();
+    }],
+    [startButton, iniciarJogo],
+    [replayButton, iniciarJogo]
+  ].forEach(([elemento, acao]) => {
+    elemento.addEventListener("keydown", event => {
+      if (event.key === "Enter" || event.key === " ") {
+        event.preventDefault();
+        acao();
+      }
+    });
+  });
+
+  /* CÂMERA */
+  function atualizarCamera(estado) {
+    camera.classList.remove("recording", "paused", "automatic");
+
+    if (estado === "recording") {
+      camera.classList.add("recording");
+      recLabel.textContent = "REC";
+      recordState.textContent = "● RECORDING";
+    }
+
+    if (estado === "paused") {
+      camera.classList.add("paused");
+      recLabel.textContent = "PAUSED";
+      recordState.textContent = "RECORDING PAUSED";
+    }
+
+    if (estado === "automatic") {
+      camera.classList.add("recording", "automatic");
+      recLabel.textContent = "REC";
+      recordState.textContent = "● AUTOMATIC RECORDING";
+    }
+
+    if (estado === "waiting") {
+      camera.classList.add("paused");
+      recLabel.textContent = "READY";
+      recordState.textContent = "WAITING TO RECORD";
+    }
+  }
+
+  function atualizarRelogio() {
+    const segundos = Math.floor(video.currentTime || 0);
+    const minutos = Math.floor(segundos / 60);
+    const resto = segundos % 60;
+
+    cameraTime.textContent =
+      String(minutos).padStart(2, "0") + ":" +
+      String(resto).padStart(2, "0");
+  }
+
+  /* REPRODUZIR */
+  async function reproduzir() {
+    if (
+      !jogoIniciado ||
+      gameOverAtivado ||
+      homeAberta ||
+      (!dedoAtivo && !modoAutomatico) ||
+      reproduzindo
+    ) return;
+
+    const gestoAtual = idGesto;
+    reproduzindo = true;
+
+    status.textContent = modoAutomatico
+      ? "FINAL SEQUENCE"
+      : "PLAYING";
+
+    try {
+      await video.play();
+
+      if (
+        gestoAtual !== idGesto ||
+        gameOverAtivado ||
+        homeAberta ||
+        (!dedoAtivo && !modoAutomatico)
+      ) {
+        if (!modoAutomatico) pausar();
+      }
+    } catch (error) {
+      reproduzindo = false;
+      status.textContent = "TAP AND MOVE";
+    }
+  }
+
+  function renovarMovimento() {
+    clearTimeout(timerPausa);
+    atualizarCamera("recording");
+
+    timerPausa = setTimeout(() => {
+      if (
+        dedoAtivo &&
+        !modoAutomatico &&
+        !gameOverAtivado
+      ) {
+        pausar();
+        atualizarCamera("paused");
+        status.textContent = "KEEP MOVING";
+      }
+    }, TEMPO_SEM_MOVIMENTO);
+
+    reproduzir();
+  }
+
+  /* INICIAR JOGO */
+  function iniciarJogo() {
+    clearTimeout(timerPausa);
+
+    idGesto++;
+
+    dedoAtivo = false;
+    reproduzindo = false;
+
+    jogoIniciado = true;
+    gameOverAtivado = false;
+    modoAutomatico = false;
+
+    video.pause();
+    backgroundVideo.pause();
+
+    if (video.readyState >= 1) {
+      video.currentTime = 0;
+    }
+
+    try {
+      if (backgroundVideo.readyState >= 1) {
+        backgroundVideo.currentTime = 0;
+      }
+    } catch (error) {}
+
+    atualizarCamera("waiting");
+    cameraTime.textContent = "00:00";
+
+    gameOver.classList.remove("show");
+    startScreen.style.display = "none";
+    touch.style.display = "block";
+
+    atualizarBotaoGame();
+    switchGames.style.display = "flex";
+
+    homeOpen.style.display = "block";
+    homeAberta = false;
+    homeOverlay.classList.remove("open");
+
+    camera.classList.add("active");
+
+    status.textContent = "MOVE YOUR FINGER";
+    progress.style.width = "0%";
+
+    if (screen.orientation && screen.orientation.lock) {
+      screen.orientation.lock("landscape").catch(() => {});
+    }
+
+    const elemento = document.documentElement;
+
+    if (elemento.requestFullscreen) {
+      elemento.requestFullscreen().catch(() => {});
+    }
+  }
+
+  /* GAME OVER */
+  function mostrarGameOver() {
+    if (gameOverAtivado) return;
+
+    gameOverAtivado = true;
+    dedoAtivo = false;
+
+    idGesto++;
+
+    clearTimeout(timerPausa);
+
+    touch.style.display = "none";
+    switchGames.style.display = "none";
+
+    atualizarCamera("paused");
+    status.textContent = "GAME OVER";
+
+    gameOver.classList.add("show");
+  }
+
+  /* MODO AUTOMÁTICO */
+  function iniciarModoAutomatico() {
+    if (modoAutomatico || gameOverAtivado) return;
+
+    modoAutomatico = true;
+    dedoAtivo = false;
+
+    idGesto++;
+
+    clearTimeout(timerPausa);
+    touch.style.display = "none";
+
+    atualizarCamera("automatic");
+    status.textContent = "FINAL SEQUENCE";
+
+    reproduzindo = false;
+    reproduzir();
+  }
+
+  /* BOTÕES PRINCIPAIS */
+  startButton.addEventListener("click", iniciarJogo);
+  replayButton.addEventListener("click", iniciarJogo);
+
+  /* MOVIMENTO DO DEDO */
+  touch.addEventListener("pointerdown", event => {
+    if (
+      !jogoIniciado ||
+      gameOverAtivado ||
+      modoAutomatico ||
+      homeAberta
+    ) return;
+
+    event.preventDefault();
+
+    dedoAtivo = true;
+    idGesto++;
+
+    xAnterior = event.clientX;
+    yAnterior = event.clientY;
+
+    pausar();
+    atualizarCamera("paused");
+
+    try {
+      touch.setPointerCapture(event.pointerId);
+    } catch (error) {}
+  });
+
+  touch.addEventListener("pointermove", event => {
+    if (!dedoAtivo || gameOverAtivado || modoAutomatico || homeAberta) return;
+
+    event.preventDefault();
+
+    const dx = Math.abs(event.clientX - xAnterior);
+    const dy = Math.abs(event.clientY - yAnterior);
+
+    xAnterior = event.clientX;
+    yAnterior = event.clientY;
+
+    if (dx >= MOVIMENTO_MINIMO || dy >= MOVIMENTO_MINIMO) {
+      renovarMovimento();
+    }
+  });
+
+  function soltarDedo() {
+    if (!dedoAtivo || modoAutomatico) return;
+
+    dedoAtivo = false;
+    idGesto++;
+
+    pausar();
+    atualizarCamera("paused");
+
+    if (!gameOverAtivado) {
+      status.textContent = "MOVE YOUR FINGER";
+    }
+  }
+
+  touch.addEventListener("pointerup", soltarDedo);
+  touch.addEventListener("pointercancel", soltarDedo);
+  touch.addEventListener("lostpointercapture", soltarDedo);
+
+  /* CONTROLE DO VÍDEO */
+  video.addEventListener("timeupdate", () => {
+    if (!jogoIniciado || !video.duration) return;
+
+    const restante = video.duration - video.currentTime;
+
+    atualizarRelogio();
+    sincronizarFundo();
+
+    const porcentagem =
+      (video.currentTime / video.duration) * 100;
+
+    progress.style.width = porcentagem + "%";
+
+    if (
+      !modoAutomatico &&
+      !gameOverAtivado &&
+      video.currentTime >= TEMPO_AUTOMATICO
+    ) {
+      iniciarModoAutomatico();
+    }
+
+    if (!gameOverAtivado && restante <= TEMPO_GAME_OVER) {
+      mostrarGameOver();
+    }
+  });
+
+  video.addEventListener("ended", () => {
+    backgroundVideo.pause();
+
+    if (!gameOverAtivado) {
+      mostrarGameOver();
+    }
+
+    status.textContent = "GAME OVER";
+  });
+
+  video.addEventListener("error", () => {
+    status.textContent = "VIDEO ERROR";
+  });
+
+})();
+</script>
+
+
+  <script>
+    (() => {
+      const presentation = document.getElementById("t7-presentation");
+      const preview = document.getElementById("t7-presentation-video");
+      const playButton = document.getElementById("t7-play-now");
+      const gamemxndnn = document.getElementById("t7-game");
+
+      /* REPRODUZ SOMENTE A PRIMEIRA METADE */
+
+      let previewHalf = 0;
+
+      preview.addEventListener("loadedmetadata", () => {
+        previewHalf = preview.duration / 2;
+        preview.currentTime = 0;
+        preview.play().catch(() => {});
+      });
+
+      preview.addEventListener("timeupdate", () => {
+        if (previewHalf > 0 && preview.currentTime >= previewHalf) {
+          preview.currentTime = 0;
+          preview.play().catch(() => {});
+        }
+      });
+
+      /* BOTÃO PLAY NOW */
+
+      playButton.addEventListener("click", () => {
+        const game = document.getElementById("t7-game");
+
+        presentation.classList.add("t7-presentation-exit");
+
+        preview.pause();
+          gamemxndnn.style.display = "block";
+
+        setTimeout(() => {
+          presentation.style.display = "none";
+
+          if (game) {
+            game.classList.remove("t7-intro-hidden");
+          }
+        }, 450);
+      });
+
+    })();
+  </script>
+
+</body>
+
+</html>
